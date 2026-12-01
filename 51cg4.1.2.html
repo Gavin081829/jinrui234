@@ -448,25 +448,20 @@ function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="no
 const graphic=(src,cls='')=>'<img class="'+cls+'" alt="" src="'+src+'">';
 
 const navItems=[
- ['home','吃瓜','#83e9ad','M3 9h18c-1 7-4 10-9 10S4 16 3 9Z M4 9c4-3 12-3 16 0 M8 12l1 1m3-2v2m4-1-1 1'],
- ['video','视频','#8edcff','M3 8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z M10 8l5 4-5 4Z'],
- ['community','社区','#c6adff','M4 6q8-5 16 0v9q-3 4-9 3l-4 3v-4q-4-1-4-5V9q0-2 1-3Z M8 11h.1m4 0h.1m4 0h.1'],
- ['tasks','福利','#ffd68e','M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z M3 7h18v4H3Z M12 8v13m0-14C5 8 6 1 9 3l3 4m0 0c7 1 6-6 3-4Z'],
- ['meet','找伴','#ffbd96','M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z M17 10h2a2 2 0 0 1 0 4h-2 M3 21h16 M8 3q-2 2 0 4m4-5q-2 2 0 4'],
- ['me','我的','#ffaad9','M8 5q4-3 8 0l2 4q2 7-2 10-4 3-8 0-4-3-2-10Z M9 12h.1m5.9 0h.1 M10 15q2 2 4 0']
+ ['home','吃瓜','🍉'],['video','视频','🎬'],['community','社区','💬'],
+ ['tasks','福利','🎁'],['meet','品茶','🍵'],['me','我的','👤']
 ];
-const cartoonNavIcon=(color,path)=>`<svg aria-hidden="true" viewBox="0 0 24 24" style="--nav-art:${color}"><path d="${path}" fill="currentColor" fill-opacity=".19" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const profileNavPages=['home','video','community','wishWall','me'];
 const perks=[
  ['adFree','会员免广告','免看常规广告','会员有效期内，跳过常规开屏广告和视频贴片广告。'],
- ['idColor','ID 变色','专属彩色 ID','会员有效期内，个人主页和评论区的用户 ID 以会员专属颜色显示。'],
+ ['idColor','ID 变色','专属彩色 ID','会员权益生效时，用户 ID 在评论区、用户资料页和社区发布中显示已选颜色，未选择时使用套餐默认色。权益到期后恢复普通样式。'],
  ['crown','精选与热点','专享内容','浏览会员精选视频及热点专题。'],
  ['video','视频解锁优惠','9 折 · 免费 1 次','视频解锁享 9 折，并可免费解锁 1 次金币视频。'],
- ['ticket','找伴解锁折扣','9.5 折','找伴解锁享 9.5 折。'],
+ ['ticket','品茶解锁折扣','9.5 折','品茶解锁享 9.5 折。'],
  ['tasks','会员专属活动','专享活动','参与不定期开放的会员活动。'],
  ['star','自定义收藏夹','分类收藏','创建收藏夹，分类保存喜欢的内容。'],
  ['flag','会员专属标识','头像框与昵称','评论区可显示专属头像框及彩色昵称。'],
- ['me','头像昵称修改','每项每月 10 次','每月可修改头像 10 次、昵称 10 次，次数分别计算。'],
+ ['me','头像／昵称修改','每月合计 10 次','头像和昵称修改共用每月 10 次额度。'],
  ['calendar','会员有效期','','会员有效期以所购套餐为准。']
 ];
 const planDuration=item=>item.days===null?'永久有效':item.days?'有效期 '+item.days+' 天':'有效期待配置';
@@ -479,21 +474,29 @@ const officialHistoryArticle={
 const stories=['夜色片场｜本周影视新鲜事','今日吃瓜｜热门话题速览','周末片单｜三部值得收藏的短片','51原创｜幕后创作手记',officialHistoryArticle.title];
 const officialArticleIndex=stories.length-1;
 const plans=[
- {name:'尝鲜月卡',price:50,originalPrice:68,days:30,level:'VIP',tone:'rose'},
- {name:'追瓜季卡',price:128,originalPrice:168,days:90,level:'VIP',tone:'lavender'},
- {name:'资深年卡',price:368,originalPrice:468,days:365,level:'VIP',tone:'gold',recommended:true},
- {name:'黑金永久卡',price:599,originalPrice:799,days:null,level:'VIP',tone:'obsidian'},
- {name:'畅看卡',price:198,originalPrice:268,days:90,level:'SVIP',tone:'blue'}
+ {name:'尝鲜月卡',price:50,originalPrice:68,days:30,level:'VIP',tone:'rose',idColor:'#FF91BF'},
+ {name:'追瓜季卡',price:128,originalPrice:168,days:90,level:'VIP',tone:'lavender',idColor:'#BEB1FF'},
+ {name:'资深年卡',price:368,originalPrice:468,days:365,level:'VIP',tone:'gold',idColor:'#FFD483',recommended:true},
+ {name:'黑金永久卡',price:599,originalPrice:799,days:null,level:'VIP',tone:'obsidian',idColor:'#FFDFA2'},
+ {name:'畅看卡',price:198,originalPrice:268,days:90,level:'SVIP',tone:'blue',idColor:'#97D9FF'}
 ];
 let purchasedPlan=null;
 const perkExpiry=new Map();
+const memberOrders=new Map();
+const membershipIdColor=()=>[...memberOrders].reverse().find(([item,date])=>date>Date.now()&&planPerks(item).includes('idColor'))?.[0].idColor;
+const memberActive=(id,now=Date.now())=>id?(perkExpiry.get(id)??0)>now:membershipExpiry()>now;
 const planPerks=item=>item.level==='SVIP'?['adFree','idColor','video','drama']:perks.filter(([id])=>id!=='calendar').map(([id])=>id);
 const expiryText=value=>value===Infinity?'永久有效':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(value);
 const membershipExpiry=()=>Math.max(...perkExpiry.values());
-const membershipStatus=()=>purchasedPlan?'会员到期时间 · '+expiryText(membershipExpiry()):'当前未开通会员';
+const membershipStatus=()=>purchasedPlan?(memberActive()?'会员到期时间 · ':'会员已到期 · ')+expiryText(membershipExpiry()):'当前未开通会员';
 function grantMembership(item,now=Date.now()){
- const expires=item.days===null?Infinity:now+item.days*86400000;
- for(const id of planPerks(item))perkExpiry.set(id,Math.max(expires,perkExpiry.get(id)??0));
+ const current=memberOrders.get(item)??0;
+ memberOrders.delete(item);
+ memberOrders.set(item,item.days===null?Infinity:Math.max(now,current)+item.days*86400000);
+ perkExpiry.clear();
+ for(const [activePlan,expires] of memberOrders){
+  for(const id of planPerks(activePlan))perkExpiry.set(id,Math.max(expires,perkExpiry.get(id)??0));
+ }
  purchasedPlan=item;
 }
 function membershipDates(){
@@ -660,7 +663,7 @@ function memberPage(){
   </header>
   <div class="member-scroll">
    <button type="button" class="member-profile" data-act="member-profile" aria-label="查看会员账号信息">
-    <span class="member-profile-avatar"><img src="${media.avatar}" alt=""></span>
+    <span class="member-profile-avatar${memberActive()?' has-member-frame':''}"><img src="${media.avatar}" alt=""></span>
     <span class="member-profile-copy">
      <span class="member-profile-line"><strong>阳光方鸡</strong></span>
      <span class="member-profile-prompt">${membershipStatus()}</span>
@@ -693,6 +696,16 @@ function modal(title,html){$('dialog').innerHTML=`<div class="bar"><strong>${tit
 
 const profileThemes={default:{name:'默认'},rose:{name:'玫瑰粉',dark:'#ffacd4',light:'#a51461'},gold:{name:'香槟金',dark:'#ffda91',light:'#805011'},violet:{name:'星雾紫',dark:'#d5b8ff',light:'#5d3298'}};
 const PROFILE_ID='669202635';
+const medalTabs={all:'全部',activity:'活跃勋章',spending:'消费勋章',creation:'创作勋章'};
+const medalRules=[
+ {id:'first-support',name:'初次相遇',category:'spending',symbol:'heart',condition:'完成首笔充值或首次送礼',any:[['recharge_total_times',1],['gift_send_count',1]]},
+ {id:'supporter',name:'尊贵支持者',category:'spending',symbol:'crown',condition:'累计成功充值 300 元（示例）',any:[['recharge_total_amount',300]]},
+ {id:'together',name:'风雨同舟',category:'spending',symbol:'star',condition:'连续订阅会员 12 个月',any:[['vip_subscribe_months',12]]},
+ {id:'first-original',name:'初露锋芒',category:'creation',symbol:'file',condition:'首篇原创帖审核通过（示例）',any:[['approved_original_count',1]]}
+];
+let medalTab='all';
+const filledSignIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm12 7H5v2h14V9Zm-1.3 4.7-1.4-1.4-5 5-2.6-2.6-1.4 1.4 4 4 6.4-6.4Z"/></svg>';
+const filledMedalIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M19 8a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-7-4 1.1 2.5 2.7.2-2 1.7.6 2.6L12 9.7l-2.4 1.4.6-2.6-2-1.8 2.7-.2L12 4ZM5.9 14.6a9 9 0 0 0 5.2 2.4l-2.5 5-2.4-2.7-3.6.1 3.3-4.8Zm12.2 0 3.3 4.8-3.6-.1-2.4 2.7-2.5-5a9 9 0 0 0 5.2-2.4Z"/></svg>';
 let profileNight=true, profileName='彪壮小松鼠';
 try{
  profileNight=localStorage.getItem('51-profile-night')!=='off';
@@ -703,47 +716,54 @@ function saveProfilePreference(key,value){
 }
 function profileIdentity(){
  const growth=window.Growth?.inventory();
- const usableColor=purchasedPlan||growth?.paid;
+ const usableColor=memberActive('idColor')||growth?.paid;
  const theme=usableColor?profileThemes[growth?.color]:null;
- return {growth,usableColor,tone:theme?.[profileNight?'dark':'light']};
+ return {growth,usableColor,tone:theme?.[profileNight?'dark':'light']||(memberActive('idColor')?membershipIdColor():undefined)};
 }
+function userId(id=PROFILE_ID){
+ const tone=String(id)===PROFILE_ID?profileIdentity().tone:undefined;
+ return `<span class="account-id"${tone?` style="--account-id-color:${tone}"`:''}>ID: ${escapeText(id)}</span>`;
+}
+const currentAppPage=()=>page;
+const refreshAppPage=()=>render(false);
 function profileHeader(){
- const {tone}=profileIdentity();
+ const {growth}=profileIdentity();
+ const medals=growth?.medals.filter(m=>m.worn).slice(0,2)||[];
  return `<section class="profile-hero">
   <header class="profile-topbar"><h1>我的</h1>
     <div class="profile-header-tools" role="group" aria-label="个人中心顶部工具">
-     ${checkinButton()}
-     <button type="button" data-act="info|通知" aria-label="通知" title="通知"><span aria-hidden="true">💌</span></button>
      <button type="button" data-act="profile-night" aria-label="${profileNight?'切换白天模式':'切换夜间模式'}" title="${profileNight?'切换白天模式':'切换夜间模式'}"><span aria-hidden="true">${profileNight?'🌞':'🌙'}</span></button>
+     <button type="button" class="profile-filled-tool" data-act="open-growth" aria-label="${window.Growth?.hasSignedToday()?'已签到':'签到'}" title="签到">${filledSignIcon}</button>
+     <button type="button" data-act="info|通知" aria-label="通知" title="通知"><span aria-hidden="true">📣</span></button>
     </div>
   </header>
   <div class="profile-account">
-   <span class="profile-reference-avatar" aria-hidden="true"></span>
+   <button type="button" class="profile-reference-avatar" data-act="profile-public" aria-label="查看我的资料"></button>
    <div class="profile-reference-copy">
-    <div class="profile-name-line"><b${tone?` style="color:${tone}"`:''}>${escapeText(profileName)}</b><span class="profile-reference-level">✦ LV.1</span><span class="profile-reference-up">✹ UP主</span></div>
-    <p${tone?` style="color:${tone}"`:''}>ID:${PROFILE_ID}</p>
+    <div class="profile-name-line"><b>${escapeText(profileName)}</b>${medals.map(m=>`<button type="button" class="profile-equipped-medal" data-act="open-backpack" title="${m.name}" aria-label="${m.name}">${m.art}</button>`).join('')}<span class="profile-reference-up">✹ UP主</span></div>
+    <p>${userId()}</p>
    </div>
    ${btn('编辑资料','profile-edit','profile-edit')}
   </div>
   <div class="profile-membership-strip">
-   <div><strong>${purchasedPlan?'已开通 '+purchasedPlan.name:'当前未开通会员'}</strong><small>${purchasedPlan?'查看会员权益':'解锁你的会员权益'}</small></div>
-   ${btn(purchasedPlan?'会员中心':'立即开通','member','profile-member-open')}
+   <div><strong>${memberActive()?'已开通 '+purchasedPlan.name:purchasedPlan?'会员已到期':'当前未开通会员'}</strong><small>${memberActive()?'查看会员权益':'解锁你的会员权益'}</small></div>
+   ${btn(memberActive()?'会员中心':'立即开通','member','profile-member-open')}
    <span class="profile-reference-crown" aria-hidden="true"></span>
   </div>
  </section>`;
 }
 function profilePage(){
  const quick=[
-  ['file','浏览记录','open-history'],['star','我的收藏','info|我的收藏'],['bag','我的购买','info|我的购买'],['bag','我的背包','open-backpack'],
-  ['file','找伴订单','info|找伴订单'],['heart','我的关注','info|我的关注'],['me','我的订阅','island-mine'],['chat','评论回复','info|评论回复']
+  ['file','浏览记录','open-history'],['star','我的收藏','info|我的收藏'],['bag','我的购买','info|我的购买'],['medal','勋章墙','open-backpack'],
+  ['file','品茶订单','info|品茶订单'],['heart','我的关注','info|我的关注'],['me','我的订阅','island-mine'],['chat','评论回复','info|评论回复']
  ];
  return `<div class="profile-view${profileNight?'':' profile-day'}">
   ${profileHeader()}
   <div class="profile-action-row">
    ${btn('<span class="profile-action-art coin-art" aria-hidden="true"></span><span class="profile-action-copy"><strong>金币充值</strong><small>我的余额 <b>'+profileCoinBalance()+'</b> 金币</small></span><span class="profile-action-go" aria-hidden="true">GO</span>','profile-coins','profile-action coin-action')}
-   ${btn('<span class="profile-action-art melon-art" aria-hidden="true"></span><span class="profile-action-copy"><strong>我的社区</strong><small>查看社区内容</small></span>','community','profile-action community-action')}
+   ${btn('<span class="profile-action-art melon-art" aria-hidden="true"></span><span class="profile-action-copy"><strong>我的社区</strong><small>收益与订阅管理</small></span>','open-my-community','profile-action community-action')}
   </div>
-  <nav class="profile-shortcuts" aria-label="个人中心快捷导航">${quick.map(([symbol,label,action])=>btn(`<span class="profile-shortcut-icon shortcut-${symbol}">${icon(symbol)}</span><span>${label}</span>`,action)).join('')}</nav>
+  <nav class="profile-shortcuts" aria-label="个人中心快捷导航">${quick.map(([symbol,label,action])=>btn(`<span class="profile-shortcut-icon shortcut-${symbol}">${symbol==='medal'?filledMedalIcon:icon(symbol)}</span><span>${label}</span>`,action)).join('')}</nav>
   <div class="profile-view-content">
    ${btn('<span><strong>博主入驻</strong><small>申请认证，开启创作</small></span><span class="creator-entry-cta">立即入驻 ›</span>','creator-entry','profile-creator-entry')}
    <section class="profile-utility" aria-labelledby="profile-tools-title">
@@ -758,25 +778,37 @@ function profilePage(){
  </div>`;
 }
 function backpackPage(){
- const {growth,usableColor,tone}=profileIdentity();
+ const {growth,usableColor}=profileIdentity();
  const selected=usableColor?growth?.color||'default':'default';
+ const medals=growth?.medals||[];
+ const filtered=medals.filter(m=>medalTab==='all'||m.category===medalTab);
  return `<div class="profile-view backpack-view${profileNight?'':' profile-day'}">
-  <header class="backpack-header">${btn(icon('back')+'<span class="sr-only">返回</span>','screen-back')}<h1>我的背包</h1></header>
-  <section class="backpack-panel"><div class="backpack-heading"><h2>已获得的勋章</h2><span>${growth?.medals.length||0} 枚</span></div>
-   <div class="backpack-medals">${growth?.medals.map(m=>btn(`<span class="inventory-medal-art">${m.art}</span><strong>${m.name}</strong><small>${m.worn?'佩戴中':'点击佩戴'}</small>`,'backpack-medal|'+m.level,'backpack-medal'+(m.worn?' equipped':''))).join('')||'<p>暂无已获得的勋章</p>'}</div>
-  </section>
+  <header class="backpack-header">${btn(icon('back')+'<span class="sr-only">返回</span>','screen-back')}<h1>勋章墙</h1></header>
   <section class="backpack-panel">
-   <div class="backpack-heading"><h2>昵称与 ID 变色</h2><span>会员权益</span></div>
-   <div class="backpack-color-preview"${tone?` style="color:${tone}"`:''}><strong>${escapeText(profileName)}</strong><span>ID:${PROFILE_ID}</span></div>
-   <div class="backpack-colors" role="group" aria-label="选择昵称和 ID 颜色">
-    ${Object.entries(profileThemes).map(([key,theme])=>`<button type="button" data-act="backpack-color|${key}" aria-pressed="${key===selected}" ${usableColor?'':'disabled'} style="--swatch:${theme[profileNight?'dark':'light']||'currentColor'}"><i></i>${theme.name}</button>`).join('')}
-   </div>
-   ${usableColor?'':btn('查看会员权益','member','backpack-unlock')}
+   <nav class="medal-tabs" aria-label="勋章分类">${Object.entries(medalTabs).map(([key,label])=>`<button type="button" data-act="medal-tab|${key}" aria-pressed="${key===medalTab}">${label}</button>`).join('')}</nav>
+   <p class="medal-auto-note">达到获取条件后，系统将自动发放勋章。</p>
+   <div class="backpack-heading"><span>已获得 ${filtered.filter(m=>m.owned).length} / ${filtered.length}</span><span>佩戴 ${medals.filter(m=>m.worn).length} / 2</span></div>
+   <div class="backpack-medals">${filtered.map(m=>btn(`<span class="inventory-medal-art">${m.art}</span><strong>${m.name}</strong><small>${m.worn?'佩戴中':m.owned?'点击佩戴':'未获得'}</small>${m.owned?'':`<span class="medal-condition">${escapeText(m.condition)}</span>`}`,'backpack-medal|'+m.level,'backpack-medal'+(m.worn?' equipped':m.owned?'':' locked'))).join('')}</div>
   </section>
+  ${medalTab==='all'?`<section class="backpack-panel" id="id-color-settings">
+   <div class="backpack-heading id-color-heading"><h2>ID 变色</h2><span>应用于评论区、用户资料页和社区发布</span></div>
+   <div class="backpack-color-preview"><strong>${escapeText(profileName)}</strong>${userId()}</div>
+   <div class="backpack-colors" role="group" aria-label="选择 ID 颜色">
+    ${Object.entries(profileThemes).map(([key,theme])=>`<button type="button" data-act="backpack-color|${key}" aria-pressed="${key===selected}" ${usableColor?'':'disabled'} style="--swatch:${theme[profileNight?'dark':'light']||(memberActive('idColor')?membershipIdColor():undefined)||'currentColor'}"><i></i>${theme.name}</button>`).join('')}
+   </div>
+  </section>`:''}
  </div>`;
 }
 
+const feedHeaderObserver=new ResizeObserver(entries=>{
+ const header=entries[0].target;
+ if(header.isConnected)measureFeedHeader(header);
+});
+function measureFeedHeader(header){
+ $('screen').style.setProperty('--feed-header-height',header.getBoundingClientRect().height+'px');
+}
 function render(reset=true){
+ $('app').querySelector('.feed-to-top')?.remove();
  const islandScroll=page==='island'&&!reset?$('screen').querySelector('.island-detail-scroll')?.scrollTop:0;
 const pages={
 
@@ -786,16 +818,41 @@ member:memberPage,
 
 tasks:()=>`<header class="bar gridbg"><b>福利 · 每日任务</b>${btn('返回','return-profile','pink')}</header><div class="pad"><section class="card copy"><h3>每日瓜报</h3><p>领取今日签到奖励。</p>${btn(claimed?'已签到':'签到领 5 积分','claim','rose')}</section>${claimed?`<section class="card copy"><h3>额外奖励</h3>${btn(extra?'已领取':'模拟看广告再领 5 积分','reward','rose')}</section>`:''}</div>`
 };
- $('screen').innerHTML=(newPages[page]||pages[page])();
+ const screen=$('screen');
+ screen.innerHTML=(newPages[page]||pages[page])();
+ const composer=$('post-comment-form');
+ if(page==='postDetail'){
+  if(!composer)screen.insertAdjacentHTML('afterend',postCommentComposer());
+ }else if(composer){
+  clearCommentMedia(composer);
+  composer.remove();
+ }
+ feedHeaderObserver.disconnect();
+ const feedHeader=screen.querySelector('.feed-sticky-header');
+ if(feedHeader){
+  measureFeedHeader(feedHeader);
+  feedHeaderObserver.observe(feedHeader,{box:'border-box'});
+ }
  if(islandScroll)$('screen').querySelector('.island-detail-scroll').scrollTop=islandScroll;
  const hideNav=!profileNavPages.includes(page);
  $('nav').hidden=hideNav;
  $('nav').style.display=hideNav?'none':'';
- $('nav').innerHTML=navItems.map(([key,label,color,path])=>{
-  const content='<b>'+cartoonNavIcon(color,path)+'</b>'+label;
-  return (profileNavPages.includes(key)||key==='tasks')?btn(content,key==='tasks'?'open-growth':key,(key===page||(page==='wishWall'&&key==='community'))?'on':''):`<button type="button" disabled>${content}</button>`;
+ $('nav').innerHTML=navItems.map(([key,label,symbol])=>{
+  const content='<b aria-hidden="true">'+symbol+'</b>'+label;
+  return profileNavPages.includes(key)?btn(content,key,(key===page||(page==='wishWall'&&key==='community'))?'on':''):`<button type="button" disabled>${content}</button>`;
  }).join('');
+ const list=$('screen').querySelector(page==='home'?'.feed-home-news':page==='video'?'.video-grid':page==='community'?'.community-islands, .pad':':not(*)');
+ if(list){
+  const cards=[...list.children].filter(el=>el.matches('article, .island-tile, button[data-act^="island-open"]'));
+  for(let pass=0;pass<3;pass++)for(const card of cards)list.append(card.cloneNode(true));
+ }
+ if(list||page==='wishWall'){
+  const topButton=document.createElement('button');
+  topButton.type='button';topButton.className=page==='wishWall'?'feed-to-top wish-to-top':'feed-to-top';topButton.dataset.act='feed-top';topButton.setAttribute('aria-label','返回顶部');topButton.textContent='↑';topButton.hidden=true;
+  $('app').append(topButton);
+ }
  if(reset)$('screen').scrollTop=0;
+ updateFeedTop();
  observeShopIntroduction();
  if(page==='member'){
   cancelAnimationFrame(memberWheelFrame);
@@ -805,6 +862,11 @@ tasks:()=>`<header class="bar gridbg"><b>福利 · 每日任务</b>${btn('返回
  }
  if(islandScroll)paintIslandParallax($('screen').querySelector('.island-detail-scroll'));
 }
+function updateFeedTop(){
+ const control=$('app').querySelector('.feed-to-top');
+ if(control)control.hidden=$('screen').scrollTop<(page==='community'||page==='wishWall'?1:180);
+}
+$('screen').addEventListener('scroll',updateFeedTop);
 function go(p){if(p==='community'&&page!=='community'&&page!=='wishWall')state.communityTab='推荐';if(p==='member')backPage=page;page=p;render()}
 $('app').addEventListener('click',e=>{
 const item=e.target.closest('[data-act]');if(!item)return;
@@ -821,18 +883,71 @@ const [a,v,mediaIndex]=item.dataset.act.split('|');
 if($('dialog').open)$('dialog').close();render(false);return}
 switch(a){
 case 'back':go(backPage);break;
+case 'open-my-community':
+ communityStatus=0;communityFilter=1;enterScreen('myCommunity');break;
+case 'my-community-settings':
+ modal('订阅设置',`<form id="community-price-form" class="community-price-form"><p>设置各档订阅价格。填 0 表示暂未开通该档套餐。</p>${communityPlans.map((label,index)=>`<label>${label}<input type="number" min="0" max="999999" step="1" name="plan${index}" value="${communityPrices[index]}" required>金币</label>`).join('')}<button type="submit" class="rose wide">保存</button></form>`);break;
+case 'my-community-income':
+ modal('收益明细','<p class="copy muted">暂无收益记录</p>');break;
+case 'my-community-withdraw':
+ notice('暂无可提现余额');break;
+case 'my-community-status':
+ communityStatus=Number(v);render(false);break;
+case 'my-community-filter':
+ modal('内容类型',`<div class="pad">${group(communityAccess,communityAccess[communityFilter],'my-community-access')}</div>`);break;
+case 'my-community-access':
+ communityFilter=communityAccess.indexOf(v);$('dialog').close();render(false);break;
+case 'feed-top':$('screen').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});break;
+case 'video-refresh':videoBatch++;render(false);break;
+case 'post-comment-sort':commentSort=v;render(false);break;
+case 'gua-stickers':modal('瓜瓜表情',`<div class="gua-picker">${guaStickers.map((label,index)=>btn(guaSticker(index),'send-gua|'+index)).join('')}</div>`);break;
+case 'send-gua':if(guaStickers[v]){addPostComment('',Number(v));$('dialog').close();render(false)}break;
 case 'home-search':
  enterScreen('homeSearch');$('home-search-query')?.focus();break;
 case 'home-channel':
- if(homeChannels[Number(v)]){homeChannel=Number(v);render(false)}break;
+ if(homeChannels[Number(v)]){
+  if($('dialog').open)$('dialog').close();
+  homeChannel=Number(v);render(false);
+ }break;
+case 'home-channel-more':
+ modal('首页分类','<div class="tabs">'+homeChannels.map((label,index)=>btn(label,'home-channel|'+index,index===homeChannel?'on':'')).join('')+'</div>');break;
 case 'home-promo':
  if(homePromotions[Number(v)]){homePromotion=Number(v);render(false)}break;
 case 'home-feed':
  homeFeatured=v==='featured';render(false);break;
 case 'home-featured':
  homeFeatured=true;render(false);break;
-case 'post-feed-sort':
- postFeedSort=v;render(false);break;
+case 'community-publish':
+ enterScreen('communityPublish');break;
+case 'publish-preview': {
+ const form=$('community-publish-form');
+ if(form.reportValidity()){
+  const draft=readPublishForm(form);
+  if(draft)modal('预览',publishedPostContent(draft,true));
+ }
+ break;
+}
+case 'post-jump-comments':
+ $('screen').querySelector('.post-comments').scrollIntoView({block:'start'});break;
+case 'post-react':
+ if(postReactions.get(state.post)===v)postReactions.delete(state.post);
+ else postReactions.set(state.post,v);
+ $('screen').querySelector('.post-detail-stats').outerHTML=postStats();break;
+case 'post-favorite': {
+ const saved=!favoritePosts.has(state.post);
+ if(saved)favoritePosts.add(state.post);
+ else favoritePosts.delete(state.post);
+ const button=$('post-comment-form').querySelector('.post-favorite');
+ button.setAttribute('aria-pressed',String(saved));
+ button.querySelector('span').textContent=saved?'220':'219';
+ break;
+}
+case 'post-tip':
+ modal('打赏',postGiftOptions());break;
+case 'comment-file':
+ $('post-comment-form').elements[v].click();break;
+case 'comment-media-remove':
+ clearCommentMedia($('post-comment-form'));break;
 case 'video-channel':
  videoChannel=Number(v);render(false);break;
 case 'video-sort':
@@ -935,11 +1050,21 @@ case 'island-subscribe-confirm':{
  persistDramaHistory();$('dialog').close();render(false);notice('订阅成功');break;
 }
 case 'open-backpack':
- enterScreen('backpack');break;
-case 'backpack-medal':
- if(window.Growth?.equipMedal(v==='collector'?v:Number(v))){render(false);notice('勋章已佩戴')}break;
+ medalTab='all';enterScreen('backpack');break;
+case 'medal-tab':
+ if(Object.hasOwn(medalTabs,v)){medalTab=v;render(false)}break;
+case 'backpack-medal':{
+ const medal=profileIdentity().growth?.medals.find(m=>String(m.level)===v);
+ if(!medal)break;
+ if(!medal.owned){modal(medal.name,`<p class="copy">${medal.condition}</p>`);break}
+ const result=window.Growth.toggleMedal(medal.level);
+ if(result==='full'){notice('最多佩戴 2 枚，请先卸下一枚');break}
+ render(false);notice(result==='removed'?'已卸下勋章':'勋章已佩戴');break;
+}
+case 'profile-public':
+ modal('用户资料',`<div class="copy"><strong>${escapeText(profileName)}</strong><p>${userId()}</p></div>`);break;
 case 'backpack-color':
- if(profileIdentity().usableColor&&Object.hasOwn(profileThemes,v)&&window.Growth?.setColor(v)){render(false);notice('昵称与 ID 颜色已应用')}break;
+ if(profileIdentity().usableColor&&Object.hasOwn(profileThemes,v)&&window.Growth?.setColor(v)){render(false);notice('ID 颜色已应用')}break;
 case 'profile-coins':
  modal('金币充值',`<p class="copy">我的余额 <strong>${profileCoinBalance()} 金币</strong></p>`);
  break;
@@ -952,10 +1077,16 @@ case 'member-profile':
 case 'member-perk':{
  const [symbol,title,,description]=perks[Number(v)];
  const selected=plans[plan];
- const unlocked=Boolean(purchasedPlan);
+ const unlocked=memberActive();
+ if(symbol==='idColor'){
+  modal(title,`<div class="copy member-id-explanation"><div>${userId()}</div><p>${description}</p></div>${profileIdentity().usableColor?btn('设置 ID 颜色','member-id-settings','rose wide'):''}`);
+  break;
+ }
  modal(title,`<p class="copy">${symbol==='calendar'?planDuration(selected):description}</p><p class="copy muted">${unlocked?'已解锁':'开通后解锁'}</p>`);
  break;
 }
+case 'member-id-settings':
+ $('dialog').close();medalTab='all';enterScreen('backpack');$('id-color-settings').scrollIntoView({block:'nearest'});break;
 case 'pay':{
  const selected=plans[plan];
  if(selected.price===null)break;
@@ -1051,7 +1182,7 @@ const historyTabs=[
  {id:'article',label:'文章',kinds:['story'],empty:'暂无文章浏览记录'},
  {id:'video',label:'视频',kinds:['video','drama'],empty:'暂无视频浏览记录'},
  {id:'community',label:'社区',kinds:['post'],empty:'暂无社区浏览记录'},
- {id:'meet',label:'找伴',kinds:['person'],empty:'暂无找伴浏览记录'}
+ {id:'meet',label:'品茶',kinds:['person'],empty:'暂无品茶浏览记录'}
 ];
 const historyStorageKey='51cg-browsing-history-v1';
 const historyTimeFormat=new Intl.DateTimeFormat('zh-CN',{
@@ -1128,21 +1259,242 @@ const backStack=[];
 const pageTitle=(title,right='')=>`<header class="bar screen-title">${btn(icon('back'),'screen-back','back-key')}<strong>${title}</strong>${right||'<span></span>'}</header>`;
 const tabRow=(items,current,key)=>`<div class="tabs">${group(items,current,'choose-'+key)}</div>`;
 function communityHeader(selected=state.communityTab){
- return `<header class="row between community-top">${tabRow(['订阅','推荐','兴趣圈','关注','心愿墙'],selected,'communityTab')}${btn(icon('search'),selected==='心愿墙'?'wish-focus-search':'community-search')}</header>`;
+ return `<header class="row between community-top feed-sticky-header">${tabRow(['订阅','推荐','兴趣圈','关注','心愿墙'],selected,'communityTab')}${btn(icon('search'),selected==='心愿墙'?'wish-focus-search':'community-search')}${btn('发贴','community-publish','community-publish-entry')}</header>`;
 }
 
 const peopleGrid=()=>`<div class="tile-grid">${(state.shopSort==='最新上架'?[3,2,1,0]:[0,1,2,3]).filter(i=>state.shopType==='全部'||(state.shopType==='会所'?i%2===1:i%2===0)).map(i=>`<article><button class="portrait" data-act="person|${i}">${graphic(media.people[i])}<span class="tag top-tag">人气 4000</span><span class="tag alt-tag">${i%2?'上门':'有房'}</span></button><b>${city} · ${['小鹿','阿宁','林夏','晴晴'][i]}</b><small class="pink">精选资料</small><small>摄影 · 探店</small></article>`).join('')}</div>`;
 const videoGrid=(ids=videos.map((_,i)=>i))=>`<div class="tile-grid video-grid">${ids.map(i=>`<article><button class="video-thumb" data-act="open-video|${i}">${graphic(media.covers[i%2])}<span class="tag top-tag">${i===0?'VIP':'视频'}</span><span class="play-meta">▷ 1.6万 <span>${i%2?'07:11':'29:43'}</span></span></button><b>${videos[i]}</b><small class="publish-time"><svg class="publish-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>2天前</small></article>`).join('')}</div>`;
 const placeholder=(vertical=false)=>`<button class="player-placeholder ${vertical?'vertical':''}" data-act="demo-play" aria-label="${vertical?'竖屏':'横屏'}视频占位"><span class="play-dot">${icon('play')}</span><span>${vertical?'竖屏视频 · 9:16':'横屏视频 · 16:9'}</span></button>`;
-const author=()=>`<div class="row post-author">${graphic(media.avatar,'avatar')}<div class="grow"><b>小辣椒5588</b><small>10月20日</small></div>${btn(state.follow?'已关注':'关注TA','follow','outline-pink')}</div>`;
-const topics=()=>'<div class="post-tags"><span>生活灵感</span><span>帖子／店铺详情</span><span>AI胶友</span></div>';
-let postFeedSort='hot';
-function relatedPostFeed(){
- const items=posts.map((title,id)=>({title,id,heat:[93,75,88][id]??0,free:id!==1})).filter(item=>item.id!==state.post&&(postFeedSort!=='free'||item.free));
- items.sort((a,b)=>postFeedSort==='hot'?b.heat-a.heat:b.id-a.id);
- return `<section class="creator-feed post-related"><div class="creator-feed-head"><h2>动态（${items.length}）</h2><div class="creator-feed-sort" aria-label="动态筛选">${[['hot','最热'],['latest','最新'],['free','免费']].map(([id,label])=>`<button type="button" data-act="post-feed-sort|${id}" aria-pressed="${postFeedSort===id}">${label}</button>`).join('')}</div></div>${items.map(item=>btn(escapeText(item.title),'open-post|'+item.id,'feed-search-match')).join('')||'<p class="muted">暂无动态</p>'}</section>`;
+const author=()=>`<div class="row post-author">${graphic(media.avatar,'avatar')}<div class="grow"><b>小辣椒5588</b> <span class="post-author-level">LV.5</span><small>11-30 13:07</small></div>${btn(state.follow?'已关注':'关注Ta','follow','outline-pink')}</div>`;
+const topics=()=>'<div class="post-tags"><span>#生活灵感</span><span>#达人原创</span><span>#周末放映</span></div>';
+const postThumbIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 21H3V10h4m0 11h10a2 2 0 0 0 2-1.6l2-8A2 2 0 0 0 19 9h-5l1-4a2 2 0 0 0-2-2l-6 7z"/></svg>';
+const postReactions=new Map();
+function postStats(){
+ const reaction=postReactions.get(state.post);
+ return `<div class="post-detail-stats">
+ <span aria-label="浏览 2.2 万">${icon('eye')}2.2万</span>
+ <button type="button" data-act="post-jump-comments" aria-label="查看评论">${icon('chat')}${postComments[state.post].length}</button>
+ <button type="button" data-act="post-react|like" aria-label="点赞" aria-pressed="${reaction==='like'}">${postThumbIcon}${441+Number(reaction==='like')}</button>
+ <button type="button" class="post-dislike" data-act="post-react|dislike" aria-label="点踩" aria-pressed="${reaction==='dislike'}">${postThumbIcon}</button>
+ </div>`;
 }
+const communityPlans=['月卡','季卡','年卡'];
+const communityStatuses=['已发布','待审核','未通过','视频处理中'];
+const communityAccess=['全部','免费','订阅专享'];
+let communityPrices=[0,0,0];
+try{
+ const saved=JSON.parse(localStorage.getItem('51-community-plan-prices'));
+ if(Array.isArray(saved)&&saved.length===3&&saved.every(value=>Number.isSafeInteger(value)&&value>=0))communityPrices=saved;
+}catch{}
+let communityStatus=0, communityFilter=1;
+function myCommunityPage(){
+ return `<section class="my-community">
+  ${pageTitle('我的社区',btn('订阅设置','my-community-settings','community-settings'))}
+  <section class="community-dashboard" aria-label="收益概览"><div class="community-metrics">${['钱包余额','订阅总收益','帖子收益'].map(label=>`<div><span>${label}</span><strong>0</strong></div>`).join('')}</div>
+   <div class="community-money-actions">${btn('收益明细','my-community-income')}${btn('提现','my-community-withdraw','rose')}</div>
+  </section>
+  <section class="community-dashboard community-metrics" aria-label="订阅套餐">${communityPlans.map((label,index)=>`<div><span>${label}</span><strong>${communityPrices[index]} 金币</strong></div>`).join('')}</section>
+  <div class="community-post-controls"><div role="group" aria-label="帖子状态">${communityStatuses.map((label,index)=>`<button type="button" aria-pressed="${communityStatus===index}" data-act="my-community-status|${index}">${label}</button>`).join('')}</div>${btn(communityAccess[communityFilter]+' ▾','my-community-filter')}</div>
+  <div class="community-empty" role="status"><span aria-hidden="true">🐼</span><p>暂无数据</p></div>
+ </section>`;
+}
+$('dialog').addEventListener('submit',event=>{
+ if(event.target.id!=='community-price-form')return;
+ event.preventDefault();
+ const form=new FormData(event.target);
+ communityPrices=communityPlans.map((_,index)=>Number(form.get('plan'+index)));
+ try{localStorage.setItem('51-community-plan-prices',JSON.stringify(communityPrices))}catch{}
+ $('dialog').close();render(false);notice('订阅设置已保存');
+});
+const videoTags=[['短剧','都市'],['都市','访谈'],['电影','幕后'],['短剧','都市'],['访谈','幕后'],['都市','短剧']];
+let videoBatch=0;
+function videoRecommendations(){
+ const ids=videos.map((_,id)=>id).filter(id=>id!==state.video);
+ const matches=id=>videoTags[id].filter(tag=>videoTags[state.video].includes(tag)).length;
+ const ranked=ids.sort((a,b)=>matches(b)-matches(a)||a-b);
+ const start=(videoBatch*2)%ranked.length;
+ return videoGrid([...ranked,...ranked].slice(start,start+2));
+}
+const guaStickers=['瓜瓜捂嘴','瓜瓜点赞','瓜瓜围观'];
+const guaFaces=['•ᴗ•','^ᴗ^','⊙ᴗ⊙'];
+const guaSticker=index=>`<span class="gua-sticker" role="img" aria-label="${guaStickers[index]}"><b>${guaFaces[index]}</b><small>${guaStickers[index]}</small></span>`;
+const postComments=posts.map(()=>[
+ {name:'瓜友小满',text:'这次的分享很有意思。',likes:6},
+ {name:'瓜友小宇',text:'来围观一下。',likes:2,sticker:2}
+]);
+let commentSort='hot';
+const favoritePosts=new Set();
+let commentMedia;
+function addPostComment(text,sticker,media){
+ postComments[state.post].push({name:'我',text,sticker,media,likes:0});
+ commentSort='latest';
+}
+function commentMediaView(attachment,preview=false){
+ if(!attachment)return '';
+ return attachment.kind==='video'
+  ? `<video src="${attachment.url}" ${preview?'muted':'controls'} playsinline preload="metadata" aria-label="评论视频"></video>`
+  : `<img src="${attachment.url}" alt="评论图片">`;
+}
+function clearCommentMedia(form){
+ if(commentMedia)URL.revokeObjectURL(commentMedia.url);
+ commentMedia=undefined;
+ form.elements.image.value='';
+ form.elements.video.value='';
+ form.querySelector('.comment-preview').hidden=true;
+ form.querySelector('.comment-preview-media').replaceChildren();
+}
+$('app').addEventListener('change',event=>{
+ const input=event.target;
+ if(input.form?.id!=='post-comment-form'||input.type!=='file')return;
+ const file=input.files[0];
+ if(!file)return;
+ if(!file.type.startsWith(input.name+'/')){
+  input.value='';
+  notice(input.name==='image'?'请选择图片文件':'请选择视频文件');
+  return;
+ }
+ clearCommentMedia(input.form);
+ commentMedia={kind:input.name,url:URL.createObjectURL(file)};
+ input.form.querySelector('.comment-preview-media').innerHTML=commentMediaView(commentMedia,true);
+ input.form.querySelector('.comment-preview').hidden=false;
+});
+$('app').addEventListener('submit',event=>{
+ const form=event.target;
+ if(form.id!=='post-comment-form')return;
+ event.preventDefault();
+ const text=form.elements.comment.value.trim();
+ if(!text&&!commentMedia){notice('请输入评论或添加图片、视频');return}
+ addPostComment(text,undefined,commentMedia);
+ commentMedia=undefined;
+ clearCommentMedia(form);
+ form.reset();
+ setPostCommentExpanded(form,false);
+ render(false);
+ $('screen').querySelector('.post-comments').scrollIntoView({block:'start'});
+});
+function setPostCommentExpanded(form,expanded){
+ form.querySelector('.comment-compose-actions').hidden=!expanded;
+ form.elements.comment.setAttribute('aria-expanded',String(expanded));
+}
+$('app').addEventListener('focusin',event=>{
+ const field=event.target;
+ if(field.name==='comment'&&field.form?.id==='post-comment-form')setPostCommentExpanded(field.form,true);
+});
+$('app').addEventListener('click',event=>{
+ const field=event.target;
+ if(field.name==='comment'&&field.form?.id==='post-comment-form')setPostCommentExpanded(field.form,true);
+});
+$('app').addEventListener('keydown',event=>{
+ const form=event.target.closest('#post-comment-form');
+ if(event.key!=='Escape'||!form||form.querySelector('.comment-compose-actions').hidden)return;
+ event.preventDefault();
+ form.elements.comment.focus();
+ setPostCommentExpanded(form,false);
+});
+function postGiftOptions(){
+ return `<div class="gift-row">${['😋','😘','💗','🎁'].map((x,i)=>btn(x+'<small>'+[1,5,10,20][i]+' 金币</small>','demo-gift')).join('')}</div>`;
+}
+function postCommentComposer(){
+ return `<form id="post-comment-form">
+  <div class="comment-preview" hidden><span class="comment-preview-media"></span><button type="button" data-act="comment-media-remove" aria-label="移除附件">×</button></div>
+  <div class="comment-compose-row">
+   <input name="comment" maxlength="200" placeholder="一起来拍砖灌水" aria-label="评论内容" aria-expanded="false" aria-controls="post-comment-actions">
+   <button type="button" class="post-favorite" data-act="post-favorite" aria-label="收藏" aria-pressed="${favoritePosts.has(state.post)}">${icon('star')}<span>${favoritePosts.has(state.post)?220:219}</span></button>
+   <button type="button" class="post-tip" data-act="post-tip" aria-label="打赏"><span aria-hidden="true">¥</span></button>
+  </div>
+  <div id="post-comment-actions" class="comment-compose-row comment-compose-actions" hidden>
+   <button type="button" data-act="gua-stickers" aria-label="瓜瓜表情">😊</button>
+   <button type="button" data-act="comment-file|image" aria-label="添加图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></button>
+   <button type="button" data-act="comment-file|video" aria-label="添加视频">${icon('video')}</button>
+   <button type="submit">发送</button>
+  </div>
+  <input type="file" name="image" accept="image/*" hidden>
+  <input type="file" name="video" accept="video/*" hidden>
+ </form>`;
+}
+function postCommentsView(){
+ const comments=[...postComments[state.post]].reverse();
+ if(commentSort==='hot')comments.sort((a,b)=>b.likes-a.likes);
+ return `<section class="post-comments"><header><strong>共 ${comments.length} 条评论</strong><div>${btn('最热','post-comment-sort|hot',commentSort==='hot'?'on':'')}${btn('最新','post-comment-sort|latest',commentSort==='latest'?'on':'')}</div></header>
+ ${comments.map(comment=>`<article>${graphic(media.avatar,'avatar')}<div><b>${comment.name==='我'?escapeText(profileName):comment.name}</b> ${userId(comment.name==='我'?PROFILE_ID:comment.name==='瓜友小满'?'669202836':'669202837')}${comment.text?'<p>'+escapeText(comment.text)+'</p>':''}${commentMediaView(comment.media)}${comment.sticker!==undefined?guaSticker(comment.sticker):''}<small>赞 ${comment.likes}</small></div></article>`).join('')}</section>`;
+}
+function postVideoPlaceholder(image,ratio){
+ return `<figure class="post-native-cover ${ratio==='9:16'?'portrait-cover':''}" aria-label="${ratio} 视频占位">${graphic(image)}<span class="post-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.8a1 1 0 0 0-1.5.86v12.68a1 1 0 0 0 1.5.86l10.36-6.34a1 1 0 0 0 0-1.72Z"/></svg></span><figcaption>${icon('video')}${ratio} 视频</figcaption></figure>`;
+}
+const publishedPosts=new Map();
+const publishTopics=['生活灵感','达人原创','周末放映','热门话题'];
+function communityPublishPage(){
+ return `<section class="head">${pageTitle('发贴')}</section>
+ <form id="community-publish-form" class="community-publish-form">
+  <section class="publish-editor">
+   <input name="title" aria-label="标题" placeholder="请输入标题（最多50字）" maxlength="50" required>
+   <textarea name="body" aria-label="正文" placeholder="请输入正文（支持多段落、换行等）" maxlength="500" required></textarea>
+   <output data-body-count>0/500</output>
+   <div class="publish-media" data-publish-media></div>
+  </section>
+  <div class="publish-upload"><label>${icon('video')} 媒体上传<input type="file" name="media" accept="image/*,video/*" multiple></label><output data-media-count>0/9</output></div>
+  <section class="publish-topics"><strong>话题</strong><div>${publishTopics.map(topic=>`<label><input type="checkbox" name="topic" value="${topic}"><span>#${topic}</span></label>`).join('')}</div></section>
+  <label class="publish-option">订阅帖子类型<select name="access"><option value="">请选择订阅帖子类型</option><option>免费</option><option>订阅专享</option></select></label>
+  <label class="publish-option">发帖关联品茶<select name="association"><option value="">选择店铺或者帖子</option><option>店铺 · ${escapeText(shop.name)}</option>${posts.slice(0,2).map(title=>`<option>帖子 · ${escapeText(title)}</option>`).join('')}</select></label>
+  <footer class="publish-footer">${btn('预览','publish-preview')}<button type="submit">发布</button></footer>
+ </form>`;
+}
+const publishFiles=new WeakMap();
+function readPublishForm(form){
+ const data=new FormData(form);
+ const title=data.get('title').trim(),body=data.get('body').trim();
+ if(!title||!body){notice('请输入标题和正文');return null}
+ return {title,body,topics:data.getAll('topic'),access:data.get('access'),association:data.get('association'),media:publishFiles.get(form)||[]};
+}
+function publishedPostContent(post,showTitle=false){
+ return `${showTitle?'<h3>'+escapeText(post.title)+'</h3>':''}<div class="post-tags">${post.topics.map(topic=>'<span>#'+escapeText(topic)+'</span>').join('')}</div><p class="publish-body-text">${escapeText(post.body)}</p>${post.access?'<p>'+escapeText(post.access)+'</p>':''}${post.association?'<p>关联品茶 · '+escapeText(post.association)+'</p>':''}<div class="publish-media">${post.media.map(file=>commentMediaView(file)).join('')}</div>`;
+}
+$('app').addEventListener('input',event=>{
+ const field=event.target;
+ if(field.name==='body'&&field.form?.id==='community-publish-form')field.form.querySelector('[data-body-count]').textContent=field.value.length+'/500';
+});
+$('app').addEventListener('change',event=>{
+ const field=event.target,form=field.form;
+ if(field.name!=='media'||form?.id!=='community-publish-form')return;
+ const files=(publishFiles.get(form)||[]).slice();
+ if(files.length+field.files.length>9)notice('最多上传 9 个媒体文件');
+ for(const file of field.files){
+  if(files.length===9)break;
+  const kind=file.type.split('/')[0];
+  if(kind==='image'||kind==='video')files.push({kind,url:URL.createObjectURL(file)});
+ }
+ publishFiles.set(form,files);
+ field.value='';
+ function renderMedia(){
+  form.querySelector('[data-media-count]').textContent=files.length+'/9';
+  const list=form.querySelector('[data-publish-media]');
+  list.innerHTML=files.map(file=>`<div>${commentMediaView(file,true)}<button type="button" aria-label="移除媒体">×</button></div>`).join('');
+  list.querySelectorAll('button').forEach((button,index)=>button.onclick=()=>{
+   URL.revokeObjectURL(files.splice(index,1)[0].url);
+   renderMedia();
+  });
+ }
+ renderMedia();
+});
+$('app').addEventListener('submit',event=>{
+ const form=event.target;
+ if(form.id!=='community-publish-form')return;
+ event.preventDefault();
+ const post=readPublishForm(form);
+ if(!post)return;
+ const index=posts.length;
+ posts.push(post.title);
+ postComments.push([]);
+ publishedPosts.set(index,post);
+ backStack.pop();
+ state.communityTab='推荐';
+ state.topic='原创大瓜';
+ go('community');
+ notice('发布成功');
+});
 const newPages={
+ communityPublish:communityPublishPage,
+ myCommunity:myCommunityPage,
  shop:()=>`<section class="head">${pageTitle(shop.name,btn(icon('pin')+' '+city,'cities','pink'))}</section>
   <div class="shop-detail-content">
    ${graphic(shop.cover,'shop-detail-cover')}
@@ -1157,9 +1509,10 @@ const newPages={
    <div class="pad"><div class="row between">${tabRow(['综合','最新上架'],state.shopSort,'shopSort')}${btn(state.shopType+' ⌄','shop-type','muted')}</div>${peopleGrid()}</div>
   </div>`,
 
- videoDetail:()=>`<div class="video-stage">${pageTitle(videos[state.video])}${placeholder()}<div class="bar compact muted"><span>0:00 / 29:43</span><span>高清 · 倍速</span></div></div>${tabRow(['简介','评论'],state.videoDetailTab,'videoDetailTab')}<div class="pad">${state.videoDetailTab==='评论'?'<p class="copy muted">暂无演示评论</p>':`<h3>${videos[state.video]}</h3><div class="row muted"><span>◉ 677　▤ 15</span>${btn(state.saved?'已收藏':'☆ 收藏','save-video')}${btn('分享','share-video')}</div>${topics()}<div class="video-promo"><b>专题推荐</b><small>发现更多精选视频</small></div><h3>推荐视频</h3>${videoGrid()}`}</div>`,
- community:()=>state.communityTab==='订阅'?`${communityHeader()}<section class="community-islands" aria-label="创作者列表">${islandGrid(islands)}</section>`:`${communityHeader()}<section class="pad"><div class="community-banners">${['福利导航','成人导航'].map(x=>btn(x,'info|'+x)).join('')}</div>${tabRow(['热门大瓜','原创大瓜','兴趣癖好','其他分类'],state.topic,'topic')}<div class="topic-rail"><b>话题</b><span>#热门话题</span><span>#精彩讨论</span></div>${(state.communityTab==='关注'&&!state.follow?[]:state.topic==='热门大瓜'?[posts[1],posts[0]]:posts).map((p,i)=>`<article class="card copy">${author()}<p>${p}</p><button class="post-collage" data-act="open-post|${posts.indexOf(p)}" aria-label="打开帖子详情">${graphic(media.people[i+1])}${graphic(media.people[2])}${graphic(media.people[3])}</button>${topics()}${btn('◉ 1102万　▤ 2301　♡ 4456','open-post|'+posts.indexOf(p),'muted')}</article>`).join('')||'<p class="muted">暂无关注动态</p>'}</section>`,
- postDetail:()=>`<section class="head">${pageTitle('帖子详情')}</section><div class="pad"><h3>${posts[state.post]}</h3>${topics()}${author()}<p class="muted">◉ 1102万　▤ 2301　♡ 4456</p>${placeholder()}<p class="copy">分享周末见闻和拍摄花絮，欢迎在评论区交流。</p>${placeholder(true)}<div class="copy pink">喜欢这条内容？送个表情支持一下</div><div class="gift-row">${['😋','😘','💗','🎁'].map((x,i)=>btn(x+'<small>'+[1,5,10,20][i]+' 金币</small>','demo-gift')).join('')}</div>${relatedPostFeed()}</div>`,
+ videoDetail:()=>`<div class="video-stage">${pageTitle(videos[state.video])}${placeholder()}<div class="bar compact muted"><span>0:00 / 29:43</span><span>高清 · 倍速</span></div></div>${tabRow(['简介','评论'],state.videoDetailTab,'videoDetailTab')}<div class="pad">${state.videoDetailTab==='评论'?'<p class="copy muted">暂无演示评论</p>':`<h3>${videos[state.video]}</h3><div class="row muted"><span>◉ 677　▤ 15</span>${btn(state.saved?'已收藏':'☆ 收藏','save-video')}${btn('分享','share-video')}</div>${topics()}<div class="video-promo"><b>专题推荐</b><small>发现更多精选视频</small></div><div class="recommend-heading"><h3>推荐视频</h3>${btn('换一批','video-refresh')}</div>${videoRecommendations()}`}</div>`,
+ community:()=>state.communityTab==='订阅'?`${communityHeader()}<section class="community-islands" aria-label="创作者列表">${islandGrid(islands)}</section>`:`${communityHeader()}<section class="pad"><div class="community-banners">${['福利导航','成人导航'].map(x=>btn(x,'info|'+x)).join('')}</div><div class="feed-sticky-secondary community-categories">${tabRow(['热门大瓜','原创大瓜','兴趣癖好','其他分类'],state.topic,'topic')}</div><div class="topic-rail"><b>话题</b><span>#热门话题</span><span>#精彩讨论</span></div>${(state.communityTab==='关注'&&!state.follow?[]:state.topic==='热门大瓜'?[posts[1],posts[0],...posts.slice(2)]:posts).map((p,i)=>`<article class="card copy">${author()}<p>${escapeText(p)}</p><button class="post-collage" data-act="open-post|${(i<2&&state.topic==='热门大瓜'?1-i:i)}" aria-label="打开帖子详情">${graphic(media.people[(i+1)%media.people.length])}${graphic(media.people[2])}${graphic(media.people[3])}</button>${topics()}${btn('◉ 1102万　▤ 2301　♡ 4456','open-post|'+(i<2&&state.topic==='热门大瓜'?1-i:i),'muted')}</article>`).join('')||'<p class="muted">暂无关注动态</p>'}</section>`,
+ postDetail:()=>`<section class="head post-detail-header">${pageTitle('帖子详情')}</section><div class="pad post-detail-body"><h1>${escapeText(posts[state.post])}</h1>${publishedPosts.has(state.post)?'':topics()}${author()}${postStats()}${publishedPosts.has(state.post)?publishedPostContent(publishedPosts.get(state.post)):`<p class="copy">周末沿着老街走了一圈，原本只想找家小店喝咖啡，没想到拐过街角就碰上了落日。夕阳照在红砖墙上，路上的行人也慢了下来。随手拍了几段，整理出来跟大家分享。<br><br>竖屏这段记录了从巷口走到小店的路，横屏这段拍的是窗边的街景。你们更喜欢哪一段？也欢迎在评论区分享自己的周末去处。</p><div class="post-video-placeholders">${state.post===1?postVideoPlaceholder(creatorPhotos[0],'9:16')+postVideoPlaceholder(media.covers[0],'16:9'):postVideoPlaceholder(media.covers[0],'16:9')+postVideoPlaceholder(creatorPhotos[0],'9:16')}</div>`}<div class="copy pink">送个表情支持一下</div>${postGiftOptions()}${postCommentsView()}</div>`,
+
  history:historyPage
 };
 let shopIntroductionObserver;
@@ -1202,8 +1555,8 @@ $('app').addEventListener('click',e=>{
  if(!button)return;
  const [action,value]=button.dataset.act.split('|');
  const actions={
-  'open-video':()=>{state.video=Number(value);state.videoDetailTab='简介';track('video',state.video);if(page==='videoDetail')render();else enterScreen('videoDetail')},
-  'open-post':()=>{postFeedSort='hot';state.post=Number(value);track('post',state.post);enterScreen('postDetail')},
+  'open-video':()=>{state.video=Number(value);videoBatch=0;state.videoDetailTab='简介';track('video',state.video);if(page==='videoDetail')render();else enterScreen('videoDetail')},
+  'open-post':()=>{postFeedSort='hot';commentSort='hot';state.post=Number(value);track('post',state.post);enterScreen('postDetail')},
   'open-history':()=>{activeHistoryTab=historyTabs[0];enterScreen('history')},
   'history-tab':()=>{
    const next=historyTabs.find(tab=>tab.id===value);
@@ -1212,7 +1565,7 @@ $('app').addEventListener('click',e=>{
    render();
    $('screen').querySelector('.history-tabs button[aria-pressed="true"]')?.focus({preventScroll:true});
   },
-  'screen-back':()=>{const previous=backStack.pop();go(previous?.page||'me');$('screen').scrollTop=previous?.top||0},
+  'screen-back':()=>{const previous=backStack.pop();if(previous?.page==='member'){page='member';render()}else go(previous?.page||'me');$('screen').scrollTop=previous?.top||0},
    'shop-description':()=>{
     const description=$('shop-description');
     if(description&&!button.hidden)setShopIntroductionExpanded(description,button,button.getAttribute('aria-expanded')!=='true');
@@ -1280,7 +1633,7 @@ $('app').addEventListener('click',async event=>{
  if(action==='drama-fit'){drama.fit=drama.fit==='适应'?'填充':'适应';document.querySelector('.drama-backdrop video,.drama-backdrop img').style.objectFit=drama.fit==='适应'?'contain':'cover';dramaSettingsRefresh()}
  if(action==='drama-danmaku'){drama.danmaku=!drama.danmaku;close();render(false)}
  if(action==='drama-like'||action==='drama-favorite'){const set=action==='drama-like'?drama.likes:drama.favorites;set.has(drama.id)?set.delete(drama.id):set.add(drama.id);render(false)}
- if(action==='drama-comments')modal('评论',`<div class="comment-list">${drama.comments.length?drama.comments.map(t=>'<p>'+escapeText(t)+'</p>').join(''):'<p class="muted">暂无评论，来聊聊这集吧</p>'}</div><form id="drama-comment-form" class="row"><input name="comment" required maxlength="200" placeholder="说说你的看法" aria-label="评论内容"><button class="rose">发送</button></form>`);
+ if(action==='drama-comments')modal('评论',`<div class="comment-list">${drama.comments.length?drama.comments.map(t=>'<p>'+userId()+' · '+escapeText(t)+'</p>').join(''):'<p class="muted">暂无评论，来聊聊这集吧</p>'}</div><form id="drama-comment-form" class="row"><input name="comment" required maxlength="200" placeholder="说说你的看法" aria-label="评论内容"><button class="rose">发送</button></form>`);
  if(action==='drama-share'){enterScreen('inviteFriends')}
  if(action==='drama-feedback')modal('播放反馈',`<form id="drama-feedback-form"><label>遇到的问题<select name="issue"><option>无法播放</option><option>播放卡顿</option><option>画面或声音异常</option><option>其他</option></select></label><textarea name="detail" maxlength="500" placeholder="补充说明" aria-label="补充说明"></textarea><button class="rose wide">提交反馈</button></form>`);
  if(action==='drama-fullscreen'){toggleContainerFullscreen()}
@@ -1929,7 +2282,7 @@ newPages.dramaPlayer=()=>{
  const item=dramaCatalog[drama.id];
  html=html.replace('class="drama-player ','class="drama-player version-two-player ');
  html=html.replace('<span class="grow"></span>',`<strong class="v2-video-title">${escapeText(item.name)} · 第${drama.episode}集</strong>`);
- const introduction=detailV2Tab==='评论'?`<div class="v2-comment-list">${drama.comments.length?drama.comments.map(t=>'<p>'+escapeText(t)+'</p>').join(''):'<p>暂无评论，来聊聊这集吧</p>'}<form id="drama-comment-form" class="row"><input name="comment" required maxlength="200" placeholder="说说你的看法" aria-label="评论内容"><button class="rose">发送</button></form></div>`:`<div class="v2-introduction"><h2>${escapeText(item.name)}</h2><p>${escapeText(item.description)}</p><div class="v2-stats"><span class="v2-view-count">${cinemaSvg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}${displayedViews(item)}</span>${btn(softIcon('heart')+'<span>'+(drama.likes.has(drama.id)?'881':'880')+'</span>','drama-like',drama.likes.has(drama.id)?'pink':'')}${btn(softIcon('chat')+'<span>'+drama.comments.length+'</span>','drama-comments')}${btn(softIcon('star')+'<span>'+(drama.favorites.has(drama.id)?'已收藏':'收藏')+'</span>','drama-favorite',drama.favorites.has(drama.id)?'pink':'')}<span class="grow"></span>${btn(softIcon('share')+'<span>分享</span>','drama-share')}</div></div>`;
+ const introduction=detailV2Tab==='评论'?`<div class="v2-comment-list">${drama.comments.length?drama.comments.map(t=>'<p>'+userId()+' · '+escapeText(t)+'</p>').join(''):'<p>暂无评论，来聊聊这集吧</p>'}<form id="drama-comment-form" class="row"><input name="comment" required maxlength="200" placeholder="说说你的看法" aria-label="评论内容"><button class="rose">发送</button></form></div>`:`<div class="v2-introduction"><h2>${escapeText(item.name)}</h2><p>${escapeText(item.description)}</p><div class="v2-stats"><span class="v2-view-count">${cinemaSvg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}${displayedViews(item)}</span>${btn(softIcon('heart')+'<span>'+(drama.likes.has(drama.id)?'881':'880')+'</span>','drama-like',drama.likes.has(drama.id)?'pink':'')}${btn(softIcon('chat')+'<span>'+drama.comments.length+'</span>','drama-comments')}${btn(softIcon('star')+'<span>'+(drama.favorites.has(drama.id)?'已收藏':'收藏')+'</span>','drama-favorite',drama.favorites.has(drama.id)?'pink':'')}<span class="grow"></span>${btn(softIcon('share')+'<span>分享</span>','drama-share')}</div></div>`;
  return `<div class="drama-detail-v2">${switcher}${html}${inlineEpisodesV2()}<nav class="v2-detail-tabs">${['简介','评论'].map(t=>btn(t,'v2-detail-tab|'+t,detailV2Tab===t?'active':'')).join('')}</nav>${introduction}<div class="v2-recommendations"><h3>推荐视频</h3><div class="tile-grid">${dramaCatalog.map((x,i)=>i!==drama.id?shortCard(x,i):'').join('')}</div></div></div>`;
 };
 $('app').addEventListener('click',event=>{
@@ -1980,10 +2333,10 @@ newPages.video=()=>{
  ][videoSort];
  const ids=ordered.filter(id=>!videoChannel||[[0,3,5],[0,1,2],[1,4,5],[2,4]][videoChannel-1].includes(id));
  return `<section class="feed-home video-feed">
-  <header class="feed-home-top"><div class="feed-search-row"><strong>51吃瓜</strong>${rollingSearch(videos)}${checkinButton()}</div></header>
-  <nav class="feed-home-channels" aria-label="视频频道">${videoChannels.map((label,index)=>btn(label,'video-channel|'+index,index===videoChannel?'on':'')).join('')}</nav>
+  <div class="feed-sticky-header"><header class="feed-home-top"><div class="feed-search-row"><strong>51吃瓜</strong>${rollingSearch(videos)}${checkinButton()}</div></header>
+  <nav class="feed-home-channels" aria-label="视频频道">${videoChannels.map((label,index)=>btn(label,'video-channel|'+index,index===videoChannel?'on':'')).join('')}</nav></div>
   <section class="feed-home-promos"><button type="button" class="video-feed-banner" data-act="open-video|0">${graphic(media.covers[0])}<strong>本周精选 · 短剧推荐</strong></button></section>
-  <div class="video-sort" aria-label="视频排序">${videoSorts.map((label,index)=>btn(label,'video-sort|'+index,index===videoSort?'on':'')).join('')}</div>
+  <div class="video-sort feed-sticky-secondary" aria-label="视频排序">${videoSorts.map((label,index)=>btn(label,'video-sort|'+index,index===videoSort?'on':'')).join('')}</div>
   <div class="pad">${ids.length?videoGrid(ids):'<p class="muted">暂无符合条件的视频</p>'}</div>
  </section>`;
 };
@@ -2005,7 +2358,7 @@ newPages.home=()=>{
  const channel=homeChannels[homeChannel];
  const articles=homeArticles.filter(item=>homeFeatured?[0,2,3].includes(item.id):homeChannel===0||item.channel===channel);
  return `<div class="feed-home">
- <header class="feed-home-top">
+ <div class="feed-sticky-header"><header class="feed-home-top">
   <div class="feed-home-brand">
    <div class="home-switch" role="group" aria-label="首页内容">
     <button type="button" data-act="home-feed|all" aria-pressed="${!homeFeatured}">吃瓜</button>
@@ -2018,7 +2371,7 @@ newPages.home=()=>{
   </div>
   <div class="feed-search-row home-search-row">${rollingSearch(homeArticles.map(item=>stories[item.id]))}${btn('AI科技','ai-style','feed-tool home-ai')}</div>
  </header>
- ${homeFeatured?'':`<nav class="feed-home-channels" aria-label="首页分类">${homeChannels.map((label,index)=>btn(label,'home-channel|'+index,homeChannel===index?'on':'')).join('')}</nav>`}
+ ${homeFeatured?'':`<nav class="feed-home-channels" aria-label="首页分类">${homeChannels.map((label,index)=>btn(label,'home-channel|'+index,homeChannel===index?'on':'')).join('')}<button type="button" class="home-channel-more" data-act="home-channel-more" aria-label="更多分类" aria-haspopup="dialog">···</button></nav>`}</div>
  <section class="feed-home-promos" aria-label="广告轮播">
   ${btn(`<span class="feed-promo-copy"><small>广告</small><strong>${promo.title}</strong><span>${promo.subtitle}</span><b>查看详情 ›</b></span><span class="feed-promo-art" aria-hidden="true">${icon('spark')}</span>`,promo.action,'feed-promo '+promo.tone)}
   <div class="feed-promo-pages" aria-label="广告切换">${homePromotions.map((item,index)=>`<button type="button" data-act="home-promo|${index}" aria-label="${item.title}" aria-pressed="${index===homePromotion}"><span></span></button>`).join('')}</div>
@@ -2112,7 +2465,7 @@ newPages.island=()=>{
     <div class="island-hero-subscribers">${regular?'':islandSubscribers(item)}</div>
     <div class="island-profile">
      ${graphic(islandCover(item),'island-avatar')}
-     <div><div class="island-name"><h1>${escapeText(item.name)}</h1>${regular?'':islandMedals(item)}</div><p>用户 ID：${item.number}</p></div>
+     <div><div class="island-name"><h1>${escapeText(item.name)}</h1>${regular?'':islandMedals(item)}</div><p>${userId(item.number)}</p></div>
     </div>
     <div class="island-stats"><span><b>${(8-item.cover*.55).toFixed(1)}K</b> 粉丝</span><span><b>${(8.2-item.cover*.47).toFixed(1)}K</b> 点赞</span><span><b>${item.cover*2}</b> 关注</span></div>
     <p class="island-intro">${item.intro}</p>
@@ -2163,6 +2516,7 @@ const wishWall = (() => {
   data.commentExamplesAdded=true;save();
  }
  const own=w=>w.owner===viewer;
+ const wishUserIds={me:PROFILE_ID,friend:'669202837',reader:'669202838',editor:'669202839'};
  const authorName=w=>w.anonymous?'匿名瓜友':(w.owner==='me'?profileName:people[w.owner])||'瓜友';
  const typeOf=w=>categories.includes(w.category)?w.category:({'求瓜':'关键词','求资源':'合集','求帮助':'蹲后续','同城':'时间线'}[w.category]||'关键词');
  const participant=w=>own(w)||w.helper===viewer;
@@ -2235,7 +2589,7 @@ const wishWall = (() => {
    <div class="wish-card-top"><span class="wish-tag ${w.status}">${w.status==='collecting'?'征集中':labels[w.status]}</span>
     <div class="wish-metrics">${button(icon('heart')+' '+likes,'like-wish',w.id,'wish-icon-count'+(w.likedBy?.includes(viewer)?' liked':''))}${button(icon('chat')+' '+w.comments.length,'detail',w.id,'wish-icon-count')}</div></div>
    ${button('<strong>'+escapeText(w.title)+'</strong>','detail',w.id,'wish-card-title')}
-   <div class="wish-card-byline">${escapeText(authorName(w))}${own(w)?' · 我发布的':''} · ${daysAgo(w.createdAt)}</div>
+   <div class="wish-card-byline">${escapeText(authorName(w))}${w.anonymous?'':' · '+userId(wishUserIds[w.owner]||'—')}${own(w)?' · 我发布的':''} · ${daysAgo(w.createdAt)}</div>
    ${storyLink(w)}
    ${canSubmit(w)?`<div class="wish-card-foot"><div class="wish-actions">${button('有偿投稿','help',w.id,'wish-primary')}</div></div>`:''}
   </article>`;
@@ -2251,7 +2605,7 @@ const wishWall = (() => {
   const statuses=[['all','全部'],['collecting','征集中'],['fulfilled','已圆梦'],['ended','已结束']];
   return `<div class="wish-wall">${communityHeader('心愿墙')}
    <form id="wish-search" class="wish-search"><div>${icon('search')}<input name="q" type="search" maxlength="80" value="${escapeText(query)}" placeholder="搜搜有没有人提过你想看的瓜" aria-label="搜索心愿"></div><button type="submit">搜索</button></form>
-   <nav class="wish-status-tabs" aria-label="心愿状态">${statuses.map(([id,label])=>button(label,'status',id,statusFilter===id?'on':'')).join('')}</nav>
+   <nav class="wish-status-tabs feed-sticky-secondary" aria-label="心愿状态">${statuses.map(([id,label])=>button(label,'status',id,statusFilter===id?'on':'')).join('')}</nav>
    <div class="wish-list-tools">
     <div class="wish-sort" role="group" aria-label="排序">${[1,0].map(i=>button(sorts[i],'sort',String(i),sort===sorts[i]?'on':'')).join('')}</div>
    </div>
@@ -2264,13 +2618,13 @@ const wishWall = (() => {
   if(!w||!visible(w))return pageTitle('心愿详情')+'<p class="copy">心愿已下架或仅自己可见</p>';
   const comments=[...w.comments].sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||b.at-a.at);
   return `<div class="wish-wall wish-detail"><header class="wish-detail-head"><button type="button" data-act="wish-return|${w.id}" aria-label="返回心愿墙">${icon('back')}</button><strong>心愿详情</strong></header>
-   <article class="wish-detail-card"><div class="wish-card-top"><span class="wish-tag ${w.status}">${labels[w.status]}</span></div><h1>${escapeText(w.title)}</h1><p class="wish-card-byline">${escapeText(authorName(w))} · ${daysAgo(w.createdAt)}</p>
+   <article class="wish-detail-card"><div class="wish-card-top"><span class="wish-tag ${w.status}">${labels[w.status]}</span></div><h1>${escapeText(w.title)}</h1><p class="wish-card-byline">${escapeText(authorName(w))}${w.anonymous?'':' · '+userId(wishUserIds[w.owner]||'—')} · ${daysAgo(w.createdAt)}</p>
    ${w.description&&w.description!==w.title?`<p class="wish-description">${escapeText(w.description)}</p>`:''}${w.image?.startsWith('data:image/')?`<img class="wish-attachment" src="${escapeText(w.image)}" alt="心愿附图">`:''}
    <div class="wish-detail-action">${button(icon('heart')+' '+likeTotal(w),'like-wish',w.id,'wish-icon-count'+(w.likedBy?.includes(viewer)?' liked':''))}${canSubmit(w)?button('有偿投稿','help',w.id,'wish-primary'):''}</div>
    ${storyLink(w)}
    ${participant(w)&&(w.status!=='fulfilled'||!w.ratings?.[viewer])?`<details class="wish-manage"><summary>心愿管理</summary><div class="wish-actions">${actions(w)}${own(w)&&['collecting','in_progress'].includes(w.status)?button('结束心愿','end',w.id):''}</div></details>`:''}</article>
    <section class="wish-detail-card"><div class="wish-comments-head"><h2>全部评论（${comments.length}）</h2></div>
-    ${comments.map(c=>`<article class="wish-comment"><div class="wish-comment-meta"><i aria-hidden="true">${people[c.by][0]}</i><b>${people[c.by]}</b>${w.status!=='ended'?button(icon('heart')+' '+(c.likes||0),'like-comment',c.id,'wish-icon-count'):''}</div><p>${escapeText(c.text)}</p>${c.image?.startsWith('data:image/')?`<img src="${escapeText(c.image)}" alt="评论附图">`:''}
+    ${comments.map(c=>`<article class="wish-comment"><div class="wish-comment-meta"><i aria-hidden="true">${people[c.by][0]}</i><b>${c.by==='me'?escapeText(profileName):people[c.by]}</b>${userId(wishUserIds[c.by]||'—')}${w.status!=='ended'?button(icon('heart')+' '+(c.likes||0),'like-comment',c.id,'wish-icon-count'):''}</div><p>${escapeText(c.text)}</p>${c.image?.startsWith('data:image/')?`<img src="${escapeText(c.image)}" alt="评论附图">`:''}
     <div class="wish-comment-foot"><small>${daysAgo(c.at)}</small></div></article>`).join('')||'<p class="wish-muted">暂无评论</p>'}
     ${['ended','draft'].includes(w.status)?'<p class="wish-muted">当前评论区仅可浏览。</p>':`<form id="wish-form" data-mode="comment" data-id="${w.id}" class="wish-form wish-comment-compose"><label><span class="sr-only">评论</span><textarea name="text" maxlength="200" placeholder="写下你的评论"></textarea></label><button class="wish-primary">发送</button><p class="wish-error" aria-live="polite"></p></form>`}</section></div>`;
  }
@@ -2298,6 +2652,7 @@ const wishWall = (() => {
   const selected=w?typeOf(w):categories[0];
   const description=w?.description||w?.title||'';
   modal('发心愿',`<form id="wish-form" class="wish-form wish-publish-form copy" data-id="${w?.id||''}" data-mode="publish">
+   <div class="wish-publisher">${escapeText(viewer==='me'?profileName:people[viewer])} · ${userId(wishUserIds[viewer])}</div>
    <p class="wish-publish-hint">说清楚想看的内容方向，让大家一起点赞讨论。</p>
    <fieldset><legend>求瓜类型</legend><div class="wish-type-grid">${categories.map(c=>`<label><input name="category" type="radio" value="${c}" ${c===selected?'checked':''}><span>${c}</span></label>`).join('')}</div></fieldset>
    <label>我想看什么瓜<textarea name="description" maxlength="120" required placeholder="例如：想看舞台从筹备到演出的完整时间线。">${escapeText(description.slice(0,120))}</textarea></label>
@@ -2476,14 +2831,14 @@ const reviewScenarios=[
   ['文章','文章卡片左右各留 9 px，保持大横封面、两行标题、发布信息及互动数据的排列。浏览时间随右下角图标提供。'],
   ['视频','双列横封面，标识内容类型，封面下沿展示播放量和时长或集数。'],
   ['社区','单列帖子卡，展示作者头像、正文、竖版媒体和话题。'],
-  ['找伴','双列竖封面资料卡，显示资料类型、名称及浏览时间。'],
+  ['品茶','双列竖封面资料卡，显示资料类型、名称及浏览时间。'],
   ['排序与去重','每个 Tab 按最近浏览时间倒序。重复访问会更新原记录并移到顶部。无浏览数据时，评审场景展示演示记录。']
  ]},
- {id:'profile',title:'个人中心',path:'从「金币充值」查看余额，或进入「我的背包」管理勋章与会员颜色。',open(){
+ {id:'profile',title:'个人中心',path:'从「金币充值」查看余额，或进入「勋章墙」管理勋章与会员颜色。',open(){
   go('me');
  },notes:[
   ['金币余额','金币充值卡片和充值弹窗显示同一余额。'],
-  ['我的背包','获得的勋章与成长中心同步，开通演示会员后可更换昵称及 ID 颜色。']
+  ['勋章墙','获得的勋章与成长中心同步，开通演示会员后可更换ID 颜色。']
   ]},
   {id:'shop',title:'店铺详情',path:'点击「展开」查看完整店铺介绍，再点击「收起」恢复三行摘要。',open(){
    backStack.push({page:'me',top:0});go('shop');
@@ -2515,6 +2870,60 @@ reviewScenarios.push(
  {id:'regular-profile',title:'普通用户资料详情',path:'查看公开动态，也可以关注此用户。',open(){activeIslandId=regularProfile.id;islandSort='hot';enterScreen('island')},notes:[['普通用户','展示公开动态和关注操作。']]},
  {id:'video-feed',title:'视频模块优化',path:'切换频道和排序，点击视频进入详情。',open(){videoChannel=0;videoSort=0;go('video')},notes:[['视频首页','展示搜索热词轮播、签到入口、横幅和双列视频列表。']]}
 );
+reviewScenarios.push({
+ id:'my-community',title:'我的社区',path:'我的 → 我的社区 → 订阅设置',open(){communityStatus=0;communityFilter=1;enterScreen('myCommunity')},
+ notes:[['页面入口','从「我的」点击「我的社区」进入；返回时恢复来源页与浏览位置。页面右上角仅保留订阅设置。']]
+});
+const sceneRules={
+ member:[
+  ['时长叠加','以支付成功时间为起点。已有同一权益时，从当前有效期结束继续加购入时长；已过期时从本次支付成功时间重新起算。永久权益保持永久。'],
+  ['独立到期','不同权益单独记账。会员到期时间取全部权益中最晚的到期日；存在永久权益时显示永久有效。例：月卡还剩 20 天时开通覆盖同一权益的 365 天年卡，该权益还剩 385 天。仅月卡包含的权益仍按原到期日结束。'],
+  ['权限校验','免广告、ID 变色及专享内容需要在对应权益有效期间使用。前端展示按权益剩余时长更新，权益到期后恢复默认；服务端在访问时重新鉴权。'],
+  ['美元套餐配置','运营后台逐个美元套餐配置权益、时长、价格和 ID 变色色值。色值接受 #RRGGBB，留空使用默认样式。相同权益按最新有效配置应用，已有永久权益时普通套餐不覆盖其颜色。'],
+  ['支付结果','服务端以支付单号幂等入账，重复回调只开通一次。支付取消或失败不更新权益，成功后刷新会员状态并显示各项到期时间。原型卡片价格和配置为演示。']
+ ],
+ history:[['记录口径','进入内容详情后写入该类型记录；按类型和内容 ID 去重。内容下架或权限变化时按当前内容状态处理。'],['返回与空状态','点击记录进入对应内容，返回保留选中分类和浏览位置。无记录展示空态。']],
+ profile:[['导航与余额','金币充值打开余额与充值入口；我的社区打开收益和订阅管理。站内金币钱包和创作者收益余额独立展示。'],['装扮与页面状态','昵称编辑保存后更新头像旁资料；日夜切换记住本机设置；背包中只允许佩戴已获得的勋章，会员专属色到期后恢复普通展示。']],
+ shop:[['切换与空状态','按当前分类和排序重新展示成员；分类无结果显示空态。展开介绍后同页收起，返回保留来源页位置。']],
+ growth:[['签到口径','同一账号同一自然日只记一次，签到成功后更新连续进度、经验和入口状态。演示支持切换身份与模拟次日。'],['任务奖励','按任务配置校验次数，经验及装扮只领取一次。激励广告需完整播放才累计次数，退出或播放失败不记完成。']],
+ 'wish-wall':[['状态与排序','征集中、已圆梦、已结束按当前筛选展示。最热按互动量排序，同分按发布时间倒序；最新直接按发布时间倒序。'],['发布与履约','提交后列表可见。发起人从响应中选择接受对象并确认，完成后展示圆梦状态；详情用于浏览、评论和查看响应。']],
+ home:[['入口与搜索','吃瓜和会员精选在同页切换。热门搜索词每 3 秒轮播，点击打开搜索页，输入后展示匹配结果。签到进入成长中心，榜单打开热榜。'],['文章卡片','展示封面、标题、作者、日期、分类、标签和浏览、评论、点赞数。点击进入对应文章，返回保留浏览位置。']],
+ subscriptions:[['订阅列表','社区默认进入推荐，切到订阅后展示双列创作者卡片。封面和昵称指向同一资料页，返回保留来源。已订阅状态按当前账号判断。']],
+ 'subscription-profile':[['动态筛选','默认最热，按热度倒序；最新按发布时间倒序；免费只显示公开动态。数量是站内展示数据。'],['扣款与权限','确认前展示订阅价和余额，余额不足引导充值。成功后扣币并更新订阅状态；单条解锁只影响该内容。']],
+ 'regular-profile':[['公开资料','展示头像、昵称、用户 ID、互动指标及公开动态。可关注或取消关注，普通用户无付费订阅入口。'],['状态与范围','默认最热，可切换最新、免费。筛选无结果时展示空态；返回保留来源。']],
+ 'video-feed':[['频道与排序','默认推荐和最新更新。频道内可切换本周最热、最多观看、十分钟以上；条件交集无视频时展示空态。'],['播放与返回','卡片展示封面、标识、播放量及时长。点击进入视频详情并写入浏览记录；返回保留频道、排序和列表位置。搜索词每 3 秒向上轮播，签到复用首页入口。']],
+ 'my-community':[['订阅设置','右上角打开月卡、季卡、年卡设置。金币价格为非负整数，0 表示暂未开通。保存后刷新价格卡，关闭弹窗不提交。新价格用于后续订单。'],['收益与提现','展示可提现钱包余额、订阅总收益和帖子收益。收益明细为空时展示空态，可提现余额为 0 时提示无可用余额。'],['帖子管理','默认已发布和免费。可切换待审核、未通过、视频处理中，并按全部、免费、订阅专享筛选；当前条件无内容显示暂无数据。']]
+};
+reviewScenarios.push(
+ {id:'backpack',title:'勋章墙',path:'我的 → 勋章墙',open(){medalTab='all';enterScreen('backpack')},notes:[]},
+ {id:'community-publish',title:'社区发布',path:'社区 → 发贴',open(){enterScreen('communityPublish')},notes:[]},
+ {id:'post-detail',title:'社区详情',path:'社区 → 帖子详情',open(){state.post=1;commentSort='hot';enterScreen('postDetail')},notes:[]},
+ {id:'video-detail',title:'视频详情',path:'视频 → 视频详情',open(){state.video=0;videoBatch=0;state.videoDetailTab='简介';enterScreen('videoDetail')},notes:[]}
+);
+const orderedScenes=['home','video-feed','video-detail','subscriptions','subscription-profile','regular-profile','post-detail','community-publish','wish-wall','growth','shop','profile','member','history','backpack','my-community'];
+reviewScenarios.sort((a,b)=>orderedScenes.indexOf(a.id)-orderedScenes.indexOf(b.id));
+const conciseSceneNotes={
+ member:[
+  ['会员身份','展示头像、会员头像框、昵称与会员状态。'],
+  ['套餐选择','支持横滑或点击切换套餐，查看价格、时长和权益对比。'],
+  ['时长与权益','同套餐续购叠加时长。不同套餐各自计时，有效期间合并可用权益，一方到期后继续使用另一方包含的权益。会员中心展示最晚到期日。'],
+  ['会员免广告','后台可按套餐配置关联免广告权益。'],
+  ['会员 ID 变色','后台可针对具体套餐配置颜色值 #RRGGBB。'],
+  ['头像与昵称修改','头像与昵称共用每月修改额度。']
+ ],
+ history:[['浏览记录','新增浏览记录页，含文章、视频、社区、品茶四个 Tab，默认文章。按浏览时间倒序，点击跳转对应详情。']],
+ profile:[['顶部与余额','顶部新增昼夜模式切换。金币充值卡展示余额。'],['入口','新增我的浏览及勋章墙。博主入驻独立为横幅。'],['底部入口','投稿活动和求瓜采用图文卡片。']],
+ shop:[['位置选择','点击右上角选择位置。'],['介绍展开','完整显示时隐藏展开入口，超出三行时可展开查看，支持收起。']],
+ 'wish-wall':[['交互规则','与 H5 心愿墙保持一致。']],
+ home:[['首页切换','吃瓜和会员精选在同一内容区切换。'],['搜索与列表','热词每 3 秒轮播一次，列表滚动后右侧出现返回顶部按钮。']],
+ subscriptions:[['订阅列表','卡片展示封面、昵称、ID 和订阅人数，点击查看订阅资料。']],
+ 'subscription-profile':[['订阅资料','展示用户资料及动态。默认最热，可切换最新和免费。底部提供金币订阅及关注。']],
+ 'video-feed':[['搜索与签到','热词每 3 秒轮播一次，右上角提供签到。'],['返回顶部','列表滚动后右侧出现返回顶部按钮。']],
+ 'video-detail':[['推荐视频','点「换一批」展示下一组，首次按共同标签数倒序选取，同分按列表顺序补齐，浏览完循环。']],
+ 'post-detail':[['媒体','9:16 竖屏和 16:9 横屏占位均贴边铺满详情宽度，按对应比例显示。'],['评论','可切换最热和最新。底部默认展示简洁输入栏，点击后展开瓜瓜表情、图片、视频和发送按钮。']],
+ backpack:[['背包','展示已获得的头像框、勋章及身份装扮，有权限的装扮可以启用。']]
+};
+const hiddenScenePaths=new Set(['member','history','profile','shop','wish-wall','home','subscriptions','subscription-profile','video-feed']);
 let reviewIndex=-1;
 function openReviewScene(index){
  if(window.Growth) Growth.hide();
@@ -2530,8 +2939,8 @@ function openReviewScene(index){
  backPage='me';
  scene.open();
  $('review-scenes').querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
- $('review-notes').innerHTML=`<div class="review-scene-index">场景 ${index+1} · 优化说明</div>
- <h2>${scene.title}</h2><ol>${scene.notes.map(([title,detail],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><strong>${title}</strong><p>${detail}</p></div></li>`).join('')}</ol><p class="review-path">${scene.path}</p>`;
+ $('review-notes').innerHTML=`<div class="review-scene-index">场景 ${index+1} · 交互与规则</div>
+ <h2>${scene.title}</h2><ol>${(conciseSceneNotes[scene.id]??[...scene.notes,...sceneRules[scene.id]]).map(([title,detail],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><strong>${title}</strong><p>${detail}</p></div></li>`).join('')}</ol>${hiddenScenePaths.has(scene.id)?'':`<p class="review-path">${scene.path}</p>`}`;
  if(scene.id==='wish-wall'){
   $('review-notes').insertAdjacentHTML('beforeend',`<div class="wish-demo-roles"><span id="wish-demo-role">${wishWall.role()}</span><button type="button" data-wish-role="me">切换瓜友小满</button><button type="button" data-wish-role="friend">切换小宇</button></div>`);
  }
@@ -2568,7 +2977,7 @@ const AD_SECONDS=5;
 const day=()=>Math.floor((Date.now()+28800000)/86400000),today=()=>day()+u().offset;
 function u(){let id=db.id;if(!db.users[id]){let a=CONFIG.accounts[id];db.users[id]={lv:a.lv,xp:a.xp,count:a.count,start:a.count?day()-a.count+1:null,last:null,offset:0,tasks:[0,0,0],bonus:false,taskDay:day(),active:[day()],vipAds:0,vipUntil:0,avatarAds:0,avatarLast:null,avatarStart:null,collectorOwned:false,collectorWorn:false,frameOwned:false,frame:false,badge:0,newVIP:false}}const x=db.users[id];x.collectorOwned??=Boolean(x.avatarOwned);x.collectorWorn??=x.collectorOwned&&Boolean(x.avatar);return x}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(db))}catch{toast('浏览器未开放本地存储，本次进度仅在当前页面保留')}};
-function sync(){let x=u(),d=today();if(!x.badge)x.badge=CONFIG.milestones.filter(n=>n<=x.lv).at(-1)||1;if(x.taskDay!==d){x.tasks=[0,0,0];x.bonus=false;x.taskDay=d}if(!x.active.includes(d))x.active.push(d);if(x.start!==null&&d-x.start>=14){x.count=0;x.start=null}if(x.avatarStart!==null&&d-x.avatarStart>=7&&!x.collectorOwned){x.avatarAds=0;x.avatarStart=null;x.avatarLast=null}save()}
+function sync(){let x=u(),d=today();if(x.badge===0||x.badge===undefined)x.badge=CONFIG.milestones.filter(n=>n<=x.lv).at(-1)||1;if(x.taskDay!==d){x.tasks=[0,0,0];x.bonus=false;x.taskDay=d}if(!x.active.includes(d))x.active.push(d);if(x.start!==null&&d-x.start>=14){x.count=0;x.start=null}if(x.avatarStart!==null&&d-x.avatarStart>=7&&!x.collectorOwned){x.avatarAds=0;x.avatarStart=null;x.avatarLast=null}save()}
 const b=(text,act,cl='outline',disabled=false)=>`<button class="${cl}" data-g="${act}" ${disabled?'disabled':''}>${text}</button>`;
 const title=n=>CONFIG.titles[n-1],nextMedal=()=>CONFIG.milestones.find(n=>n>u().lv),medal=n=>`<span class="badge-art tier${n>=25?3:n>=10?2:1}">${ico(n===31?'crown':'shield')}</span>`;
 function toast(t){let el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;root.append(el);setTimeout(()=>el.remove(),2700)}
@@ -2605,7 +3014,7 @@ function names(){return db.id==0?['完成一次有效观看','浏览一篇热点
 const COLLECTOR_NAME='瓜田藏家限定';
 const collectorArt=()=>`<span class="collector-medal" aria-hidden="true"><span class="collector-rim"></span><span class="collector-laurel"></span><span class="collector-emblem"><i></i><i></i><i></i></span><span class="collector-engraving">瓜田藏家</span></span>`;
 function collectorPreview(){
- const worn=u().collectorWorn;
+ const worn=window.Growth.inventory().medals.some(m=>m.level==='collector'&&m.worn);
  show(`<div class="celebrate collector-preview">${collectorArt()}<h2>${COLLECTOR_NAME}</h2><p>活动限定勋章 · 永久拥有</p></div>${b(worn?'已佩戴':'立即佩戴','wearCollector','primary wide',worn)}${b('返回','close','wide')}`);
 }
 const adRewards={
@@ -2621,7 +3030,7 @@ function adcard(kind){
    <div><span class="tag">${av?'7 天活动 · 每天计 1 次':'主动领取后开始计时'}</span>
     <h3 class="reward-heading">${reward.title} <span class="ad-required">${reward.required} 次广告</span></h3>
    </div>
-   <span class="crest">${av?collectorArt():ico('crown')}</span>
+   <span class="crest">${av?collectorArt():'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2 6 5 4 5-7 5 7 5-4-2 12H4L2 6Zm2 14h16v2H4z"/></svg>'}</span>
   </div>
   <p class="mut">${av?'看满 3 次广告可领取永久限定勋章':'兑换 2 小时体验 VIP · 专属体验片库'}</p>
   ${available?b(av?'已获得 · 查看佩戴':'体验已生效 · 去看体验片库',av?'collectorPreview':'library','outline wide'):
@@ -2670,36 +3079,48 @@ function adDialog(){
  </section></div>`;
 }
 function tasks(){let x=u(),n=x.tasks.filter(v=>v>=2).length;return `<div class="row" style="margin-top:20px"><div><h2>今天，也有新收获</h2><p class="mut">完成任务赚经验，离新称号更近一点</p></div><span><b class="number pink">${n}</b><span class="mut"> / 3</span></span></div><section class="card">${names().map((t,i)=>`<div class="task row"><span class="taskglyph">${ico(i===0?'play':i===2?'bookmark':db.id==0?'article':'chat')}</span><div style="flex:1;min-width:0"><b>${t}</b><p class="mut">${x.tasks[i]===1?'审核中 · 请稍候':x.tasks[i]>=2?'1/1 已完成':'0/1'}</p></div><div class="rewardvalue">+${CONFIG.taskXP[i]}<small>经验</small></div>${b(['去完成','审核中','领取','已领取'][x.tasks[i]],(x.tasks[i]===2?'claim:':'task:')+i,x.tasks[i]===2?'primary':'outline',x.tasks[i]===1||x.tasks[i]===3)}</div>`).join('')}</section><section class="card row"><div><b>任意完成 2 项，再领 ${CONFIG.bonus} 经验</b><p class="mut">已完成 ${Math.min(2,n)}/2</p></div>${b(x.bonus?'已领取':'领取奖励','bonus',n>=2?'primary':'outline',n<2||x.bonus)}</section>${db.id==0?`<section class="card"><h3>新手礼 · 活跃 3 天领体验 VIP</h3><p class="mut">累计活跃 ${Math.min(3,x.active.length)}/3 天 · 每个账号一次</p>${b(x.newVIP?'已领取':'领取新手体验','newVIP','outline',x.active.length<3||x.newVIP)}</section>`:''}<div class="sectiontitle"><h2>限时活动</h2><span class="mut">装扮与体验权益</span></div>${db.id>=2?adcard('avatar')+adcard('vip'):adcard('vip')+adcard('avatar')}<section class="card row"><div><b>扩展任务 · 邀请好友</b><p class="mut">好友有效打开后完成</p></div>${b('分享预览','share')}</section>`}
-function levels(){let x=u();return `<div style="margin-top:20px"><h2>${x.lv===31?'已达最高等级':`当前称号 · ${title(x.lv)}`}</h2><p class="mut">${x.lv===31?'继续签到和参与活动，收藏更多限定装扮':'每一级都有自己的名字，每一步都算成长'}</p></div><section class="card"><div class="row"><h3>身份勋章</h3><span class="mut">${CONFIG.milestones.filter(n=>n<=x.lv).length}/7 已获得</span></div><p class="mut">按现有等级补发，可任选一枚佩戴</p><div class="medals">${CONFIG.milestones.map(n=>`<button class="medal ${n>x.lv?'locked':''}" data-g="badge:${n}"><span class="crest">${medal(n)}</span><b style="font-size:12px">${title(n)}</b><div class="mut">${x.badge===n&&!x.collectorWorn?'✓ 佩戴中':n<=x.lv?'已获得':'Lv.'+n+' 解锁'}</div></button>`).join('')}</div></section><div class="row"><h3>全部成长称号 <span class="mut">31 级</span></h3>${b('定位当前','locate','mut')}</div><p class="mut">示例升级门槛：每级 200 经验，正式以产品配置为准</p><section class="card level-list" id="gc-levels">${CONFIG.titles.map((t,i)=>`<div id="gc-lv${i+1}" class="level ${x.lv===i+1?'current':''}"><div><b class="pink">Lv.${i+1}</b>　${t} ${CONFIG.milestones.includes(i+1)?medal(i+1):''}</div><span class="mut">${i+1===x.lv?'当前等级':i+1<x.lv?'✓ 已达成':'Lv.'+(i+1)+' 解锁'}</span></div>`).join('')}</section>`}
+function levels(){let x=u();return `<div style="margin-top:20px"><h2>${x.lv===31?'已达最高等级':`当前称号 · ${title(x.lv)}`}</h2><p class="mut">${x.lv===31?'继续签到和参与活动，收藏更多限定装扮':'每一级都有自己的名字，每一步都算成长'}</p></div><section class="card"><div class="row"><h3>身份勋章</h3><span class="mut">${CONFIG.milestones.filter(n=>n<=x.lv).length}/7 已获得</span></div><p class="mut">按现有等级补发，可任选一枚佩戴</p><div class="medals">${CONFIG.milestones.map(n=>`<button class="medal ${n>x.lv?'locked':''}" data-g="badge:${n}"><span class="crest">${medal(n)}</span><b style="font-size:12px">${title(n)}</b><div class="mut">${window.Growth.inventory().medals.some(m=>m.level===n&&m.worn)?'✓ 佩戴中':n<=x.lv?'已获得':'Lv.'+n+' 解锁'}</div></button>`).join('')}</div></section><div class="row"><h3>全部成长称号 <span class="mut">31 级</span></h3>${b('定位当前','locate','mut')}</div><p class="mut">示例升级门槛：每级 200 经验，正式以产品配置为准</p><section class="card level-list" id="gc-levels">${CONFIG.titles.map((t,i)=>`<div id="gc-lv${i+1}" class="level ${x.lv===i+1?'current':''}"><div><b class="pink">Lv.${i+1}</b>　${t} ${CONFIG.milestones.includes(i+1)?medal(i+1):''}</div><span class="mut">${i+1===x.lv?'当前等级':i+1<x.lv?'✓ 已达成':'Lv.'+(i+1)+' 解锁'}</span></div>`).join('')}</section>`}
 function badgeHTML(n,fresh=false){let unlocked=n<=u().lv;return `<div class="celebrate"><span class="big">${medal(n)}</span><h2>${fresh?'获得身份勋章':title(n)}</h2><p>${fresh?title(n):`Lv.${n} ${unlocked?'已获得':'解锁'}`}</p></div><div class="preview"><span class="mut">个人主页展示</span><p>瓜友${Number(db.id)+1}　<span class="tag">${medal(n)} ${title(n)}</span></p></div><div class="preview"><span class="mut">评论区展示</span><p>🍉 瓜友${Number(db.id)+1} ${medal(n)}</p><span class="mut">今天也发现了精彩内容。</span></div>${b(unlocked?'立即佩戴':`到达 Lv.${n} 解锁`,'equip:'+n,'primary wide',!unlocked)}${b('稍后再说','close','wide')}`}
 function render(){const reviewOpen=root.querySelector('.review')?.open;root.innerHTML=`<div class="shell" ${adPlayback?'inert':''}><header class="head"><button type="button" class="mut growth-back" data-g="home" aria-label="返回">${ico('arrow')}</button><h1>签到与成长中心</h1>${b('规则','rules','mut growth-rules')}</header>${userHTML()}${signs()}<nav aria-label="成长中心页面">${[[1,'每日任务'],[2,'等级与勋章']].map(([id,label])=>b(label,'tab:'+id,id===tab?'on':'')).join('')}</nav>${(tab===2?levels:tasks)()}<details class="review" ${reviewOpen?'open':''}><summary>原型演示设置</summary><select aria-label="切换演示身份" id="gc-identity">${CONFIG.accounts.map((a,i)=>`<option value="${i}" ${i==db.id?'selected':''}>${a.name} Lv.${a.lv}</option>`).join('')}</select><div class="row"><span>演示日期 ${new Date(today()*86400000).toISOString().slice(0,10)} · 北京时间</span></div><div class="row">${b('模拟次日','next','')}${b('第 7 次签到','seventh','')}${b('重置演示','reset','')}</div></details></div>${adPlayback?adDialog():modal?`<div class="mask"><div class="sheet" role="dialog" aria-modal="true" aria-label="详情"><button class="close" data-g="close" aria-label="关闭">×</button>${modal}</div></div>`:''}`;if(adPlayback)root.querySelector('.reward-ad-sheet').focus({preventScroll:true});else if(modal)root.querySelector('.close').focus({preventScroll:true})}
 function locate(){setTimeout(()=>{let list=document.getElementById('gc-levels'),row=document.getElementById('gc-lv'+u().lv);if(list&&row)list.scrollTop=row.offsetTop-list.offsetTop-list.clientHeight/2+row.clientHeight/2},50)}
 function task(i){let x=u();if(i===0){show(`<h2>继续观看 · 瓜田每日精选</h2><div class="preview celebrate"><span class="big">▶</span><p>演示播放器 · 有效观看 5 秒</p><p class="pink" id="gc-watch">准备播放</p></div>${b('开始观看','watch','primary wide')}`)}else if(i===1&&db.id!=0){show(`<h2>热帖讨论 · 今日新鲜事</h2><p class="mut">聊聊你今天的新发现，发布有效评论即可完成。</p><textarea id="gc-comment" placeholder="输入至少 5 个字的友善评论" maxlength="200"></textarea>${b('提交评论','comment','primary wide')}`)}else if(i===1){show(`<h2>瓜田热点 · 生活里的小发现</h2><p class="scope">城市里新开了一座周末花园。与朋友慢慢散步、分享见闻，也能让普通的一天多一点惊喜。</p><div class="preview">今日话题：你最喜欢的周末去处是什么？</div>${b('已读完文章 · 返回任务','finish:1','primary wide')}`)}else show(`<h2>发现值得追更的内容</h2><div class="preview"><h3>瓜田观察日记</h3><p class="mut">每日精选 · 生活见闻</p></div>${b('☆ 收藏并返回','finish:2','primary wide')}`)}
 function rules(){show(`<h2>签到与成长规则</h2><p class="scope">① 以北京时间自然日计算，同一账号每天签到一次。<br>② 首次签到开启 14 个自然日窗口，累计完成 7 次可领终点奖励，漏签保留进度。到期未完成则重开本轮。<br>③「七日瓜友」头像框每账号只领一次，后续轮次第 7 次为 60 经验。<br>④ 所有等级经验均为原型示例，每级 200 经验；每日任务奖励集中于 GROWTH_CONFIG。<br>⑤ 广告播完后计入所选奖励的观看次数。「瓜田藏家限定」勋章活动从首次完整观看起算 7 天，每天最多计 1 次。<br>⑥ 体验 VIP 仅覆盖体验片库，金币视频与单独付费订阅仍按各自规则解锁。</p>${b('知道了','close','primary wide')}`)}
-function act(a){let [cmd,v]=a.split(':'),x=u();switch(cmd){case'home':root.style.display='none';close();for(const label of document.querySelectorAll('.compact-art-tool.checkin span'))label.textContent=x.last===today()?'已签到':'签到';return;case'close':close();return;case'tab':tab=+v;modal='';render();if(tab===2)locate();return;case'locate':locate();return;case'rules':rules();return;case'sign':if(x.last===today())return;if(x.count===7){x.count=0;x.start=null}if(x.start===null)x.start=today();x.last=today();x.count++;const earnsFrame=x.count===7&&!x.frameOwned;if(earnsFrame){x.frameOwned=true;x.frameEarnedCycle=x.start;queue.push(`<div class="celebrate"><span class="big">🎁</span><h2>获得七日瓜友头像框</h2><p>七次相聚，留下你的专属印记</p><div class="avatar framed" style="margin:25px auto">${anime()}</div></div>${b('立即佩戴','frame','primary wide')}${b('稍后再说','close','wide')}`)}else gain(CONFIG.signXP[x.count-1]);advance();toast('签到成功 · '+(earnsFrame?'头像框已到账':'+'+CONFIG.signXP[x.count-1]+' 经验'));return;case'frame':x.frame=true;save();close();toast('七日瓜友头像框已佩戴');return;case'badge':show(badgeHTML(+v));return;case'equip':if(+v<=x.lv){x.badge=+v;x.collectorWorn=false;save();close();toast('已佩戴「'+title(+v)+'」勋章')}return;case'task':task(+v);return;case'watch':{let n=5;show(`<div class="celebrate"><span class="big">▶</span><h2>正在观看精选内容</h2><p id="gc-watch" class="pink">有效观看剩余 5 秒</p></div><p class="mut">完整观看后自动完成任务，提前关闭不计入。</p>`);timer=setInterval(()=>{let el=document.getElementById('gc-watch');if(!el){clearInterval(timer);return}n--;el.textContent='有效观看剩余 '+n+' 秒';if(n<=0){clearInterval(timer);x.tasks[0]=2;save();close();toast('有效观看完成 · 返回领取经验')}},1000);return}case'comment':{let el=document.getElementById('gc-comment');if(!el||el.value.trim().length<5){toast('请输入至少 5 个字');return}x.tasks[1]=1;save();close();toast('评论已提交 · 审核中');setTimeout(()=>{x.tasks[1]=2;save();render();toast('评论审核通过 · 可领取经验')},2000);return}case'finish':x.tasks[+v]=2;save();close();toast('任务已完成 · 可领取经验');return;case'claim':if(x.tasks[+v]===2){x.tasks[+v]=3;gain(CONFIG.taskXP[+v]);advance();toast('经验已领取')}return;case'bonus':if(!x.bonus&&x.tasks.filter(n=>n>=2).length>=2){x.bonus=true;gain(CONFIG.bonus);advance();toast('额外 '+CONFIG.bonus+' 经验已到账')}return;case'next':x.offset++;close();sync();render();toast('已模拟次日 · 今日任务与签到已刷新');return;case'seventh':x.count=6;x.last=null;x.start=today()-6;tab=1;save();render();toast('已切换至第 7 次签到前，可点击立即签到');return;case'reset':show(`<h2>重置全部演示进度？</h2><p class="mut">清除四个身份的签到、经验、任务与装扮记录。</p>${b('确认重置','confirmReset','primary wide')}${b('保留进度','close','wide')}`);return;case'confirmReset':clearInterval(timer);db={id:1,users:{}};queue=[];modal='';tab=1;sync();render();return;case'ad':playRewardAd(v);return;case'adclaim':if(v==='vip'&&x.vipAds>=2){show(`<h2>领取 2 小时体验 VIP</h2><p class="scope">确认领取后立即开始计时，仅覆盖体验片库。金币视频与单独付费订阅继续按各自规则解锁。</p>${b('确认领取并开始计时','startVIP','primary wide')}`)}else if(v==='avatar'&&x.avatarAds>=adRewards.avatar.required&&!x.collectorOwned){x.collectorOwned=true;save();collectorPreview()}return;case'startVIP':if(x.vipAds<2)return;x.vipAds=0;x.vipUntil=Date.now()+7200000;save();show(`<h2>体验 VIP 已生效</h2><p>2 小时体验已开始，去发现更多内容。</p>${b('去看体验片库','library','primary wide')}`);return;case'library':show(`<h2>体验片库</h2><p class="mut">剩余 ${Math.max(0,Math.ceil((x.vipUntil-Date.now())/60000))} 分钟 · 演示片库</p><div class="preview">▶ 瓜田每日精选 · 可体验</div><div class="preview">🔒 金币视频 · 仍需金币解锁</div><div class="preview">🔒 专属订阅 · 按订阅规则解锁</div>${b('返回成长中心','close','primary wide')}`);return;case'collectorPreview':if(x.collectorOwned)collectorPreview();return;case'wearCollector':if(x.collectorOwned){x.collectorWorn=true;save();close();toast(COLLECTOR_NAME+'已佩戴')}return;case'newVIP':if(x.active.length>=3&&!x.newVIP){x.newVIP=true;x.vipUntil=Math.max(Date.now(),x.vipUntil)+7200000;save();render();toast('新手体验 VIP 已领取 · 有效 2 小时')}return;case'share':show(`<h2>分享卡预览</h2><div class="preview"><div class="celebrate"><span class="big">🍉</span></div><h3>发现生活里的新鲜事</h3><p class="mut">来瓜田，一起聊聊今天的精彩。</p></div><p class="scope">好友有效打开后完成。当前为预览演示，打开分享卡不计作有效邀请。</p>${b('完成预览','close','primary wide')}`);return}}
+function act(a){let [cmd,v]=a.split(':'),x=u();switch(cmd){case'home':root.style.display='none';close();for(const label of document.querySelectorAll('.compact-art-tool.checkin span'))label.textContent=x.last===today()?'已签到':'签到';if(currentAppPage()==='me')refreshAppPage();return;case'close':close();return;case'tab':tab=+v;modal='';render();if(tab===2)locate();return;case'locate':locate();return;case'rules':rules();return;case'sign':if(x.last===today())return;if(x.count===7){x.count=0;x.start=null}if(x.start===null)x.start=today();x.last=today();x.count++;const earnsFrame=x.count===7&&!x.frameOwned;if(earnsFrame){x.frameOwned=true;x.frameEarnedCycle=x.start;queue.push(`<div class="celebrate"><span class="big">🎁</span><h2>获得七日瓜友头像框</h2><p>七次相聚，留下你的专属印记</p><div class="avatar framed" style="margin:25px auto">${anime()}</div></div>${b('立即佩戴','frame','primary wide')}${b('稍后再说','close','wide')}`)}else gain(CONFIG.signXP[x.count-1]);advance();toast('签到成功 · '+(earnsFrame?'头像框已到账':'+'+CONFIG.signXP[x.count-1]+' 经验'));return;case'frame':x.frame=true;save();close();toast('七日瓜友头像框已佩戴');return;case'badge':show(badgeHTML(+v));return;case'equip':if(+v<=x.lv){if(window.Growth.inventory().medals.some(m=>m.level===+v&&m.worn)){close();return}const result=window.Growth.toggleMedal(+v);if(result==='full'){toast('最多佩戴 2 枚，请先在勋章墙卸下一枚');return}close();toast('已佩戴「'+title(+v)+'」勋章')}return;case'task':task(+v);return;case'watch':{let n=5;show(`<div class="celebrate"><span class="big">▶</span><h2>正在观看精选内容</h2><p id="gc-watch" class="pink">有效观看剩余 5 秒</p></div><p class="mut">完整观看后自动完成任务，提前关闭不计入。</p>`);timer=setInterval(()=>{let el=document.getElementById('gc-watch');if(!el){clearInterval(timer);return}n--;el.textContent='有效观看剩余 '+n+' 秒';if(n<=0){clearInterval(timer);x.tasks[0]=2;save();close();toast('有效观看完成 · 返回领取经验')}},1000);return}case'comment':{let el=document.getElementById('gc-comment');if(!el||el.value.trim().length<5){toast('请输入至少 5 个字');return}x.tasks[1]=1;save();close();toast('评论已提交 · 审核中');setTimeout(()=>{x.tasks[1]=2;save();render();toast('评论审核通过 · 可领取经验')},2000);return}case'finish':x.tasks[+v]=2;save();close();toast('任务已完成 · 可领取经验');return;case'claim':if(x.tasks[+v]===2){x.tasks[+v]=3;gain(CONFIG.taskXP[+v]);advance();toast('经验已领取')}return;case'bonus':if(!x.bonus&&x.tasks.filter(n=>n>=2).length>=2){x.bonus=true;gain(CONFIG.bonus);advance();toast('额外 '+CONFIG.bonus+' 经验已到账')}return;case'next':x.offset++;close();sync();render();toast('已模拟次日 · 今日任务与签到已刷新');return;case'seventh':x.count=6;x.last=null;x.start=today()-6;tab=1;save();render();toast('已切换至第 7 次签到前，可点击立即签到');return;case'reset':show(`<h2>重置全部演示进度？</h2><p class="mut">清除四个身份的签到、经验、任务与装扮记录。</p>${b('确认重置','confirmReset','primary wide')}${b('保留进度','close','wide')}`);return;case'confirmReset':clearInterval(timer);db={id:1,users:{}};queue=[];modal='';tab=1;sync();render();return;case'ad':playRewardAd(v);return;case'adclaim':if(v==='vip'&&x.vipAds>=2){show(`<h2>领取 2 小时体验 VIP</h2><p class="scope">确认领取后立即开始计时，仅覆盖体验片库。金币视频与单独付费订阅继续按各自规则解锁。</p>${b('确认领取并开始计时','startVIP','primary wide')}`)}else if(v==='avatar'&&x.avatarAds>=adRewards.avatar.required&&!x.collectorOwned){x.collectorOwned=true;save();collectorPreview()}return;case'startVIP':if(x.vipAds<2)return;x.vipAds=0;x.vipUntil=Date.now()+7200000;save();show(`<h2>体验 VIP 已生效</h2><p>2 小时体验已开始，去发现更多内容。</p>${b('去看体验片库','library','primary wide')}`);return;case'library':show(`<h2>体验片库</h2><p class="mut">剩余 ${Math.max(0,Math.ceil((x.vipUntil-Date.now())/60000))} 分钟 · 演示片库</p><div class="preview">▶ 瓜田每日精选 · 可体验</div><div class="preview">🔒 金币视频 · 仍需金币解锁</div><div class="preview">🔒 专属订阅 · 按订阅规则解锁</div>${b('返回成长中心','close','primary wide')}`);return;case'collectorPreview':if(x.collectorOwned)collectorPreview();return;case'wearCollector':if(x.collectorOwned){const result=window.Growth.toggleMedal('collector');if(result==='full'){toast('最多佩戴 2 枚，请先在勋章墙卸下一枚');return}close();toast(COLLECTOR_NAME+'已佩戴')}return;case'newVIP':if(x.active.length>=3&&!x.newVIP){x.newVIP=true;x.vipUntil=Math.max(Date.now(),x.vipUntil)+7200000;save();render();toast('新手体验 VIP 已领取 · 有效 2 小时')}return;case'share':show(`<h2>分享卡预览</h2><div class="preview"><div class="celebrate"><span class="big">🍉</span></div><h3>发现生活里的新鲜事</h3><p class="mut">来瓜田，一起聊聊今天的精彩。</p></div><p class="scope">好友有效打开后完成。当前为预览演示，打开分享卡不计作有效邀请。</p>${b('完成预览','close','primary wide')}`);return}}
 root.addEventListener('click',e=>{if(adPlayback)return;let el=e.target.closest('[data-g]');if(el&&!el.disabled)act(el.dataset.g);else if(e.target.classList.contains('mask'))close()});root.addEventListener('keydown',e=>{if(adPlayback){if(e.key==='Escape'||e.key==='Tab')e.preventDefault();return}if(e.key==='Escape'&&modal)close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.user[role=button]')){e.preventDefault();act('tab:2')}});root.addEventListener('change',e=>{if(adPlayback)return;if(e.target.id==='gc-identity'){clearInterval(timer);db.id=+e.target.value;modal='';queue=[];sync();render();if(tab===2)locate()}});
 document.getElementById('app').appendChild(root);
 window.Growth={hide(){if(adPlayback){clearInterval(adPlayback.timer);adPlayback=null;}root.style.display='none';},open(){root.style.display='block';document.getElementById('growth-entry').style.display='none';sync();render()},
  inventory(){
-  const x=u();
-  const medals=CONFIG.milestones.filter(level=>level<=x.lv).map(level=>({level,name:title(level),art:medal(level),worn:level===x.badge&&!x.collectorWorn}));
-  if(x.collectorOwned)medals.unshift({level:'collector',name:COLLECTOR_NAME,art:collectorArt(),worn:x.collectorWorn});
+  const x=u(),primary=x.collectorWorn?'collector':x.badge;
+  const medals=CONFIG.milestones.map(level=>({level,name:title(level),art:medal(level),category:'activity',owned:level<=x.lv,condition:'签到或做每日任务获取经验，升至 Lv.'+level}));
+  medals.push({level:'collector',name:COLLECTOR_NAME,art:collectorArt(),category:'activity',owned:x.collectorOwned,condition:'活动期间看满 3 次广告（每天计 1 次），达标后领取'});
+  const metrics=x.medalMetrics??(db.id===2?{
+   recharge_total_amount:360,recharge_total_times:3,vip_subscribe_months:6,gift_send_count:1,approved_original_count:1
+  }:{});
+  for(const rule of medalRules){
+   medals.push({level:rule.id,name:rule.name,art:icon(rule.symbol),category:rule.category,condition:rule.condition,owned:rule.any.some(([type,goal])=>(metrics[type]||0)>=goal)});
+  }
+  const worn=[...new Set([primary,...(x.extraMedals||[])])].filter(level=>medals.some(m=>m.level===level&&m.owned)).slice(0,2);
+  for(const item of medals)item.worn=worn.includes(item.level);
   return {paid:db.id===2,color:x.profileColor||'default',medals};
  },
- equipMedal(level){
-  const x=u();
-  if(level==='collector'){
-   if(!x.collectorOwned)return false;
-   x.collectorWorn=true;
-  }else{
-   if(!CONFIG.milestones.includes(level)||level>x.lv)return false;
-   x.collectorWorn=false;
-   x.badge=level;
-  }
-  save();return true;
+ toggleMedal(level){
+  const x=u(),inventory=this.inventory().medals;
+  const medals=inventory.filter(m=>m.worn);
+  const index=medals.findIndex(m=>m.level===level);
+  if(index===-1){
+   if(medals.length>=2)return 'full';
+   if(!inventory.some(m=>m.level===level&&m.owned))return;
+   medals.push({level});
+  }else medals.splice(index,1);
+  const legacy=medals.find(m=>typeof m.level==='number'||m.level==='collector');
+  x.collectorWorn=legacy?.level==='collector';
+  x.badge=typeof legacy?.level==='number'?legacy.level:null;
+  x.extraMedals=medals.filter(m=>m!==legacy).map(m=>m.level);
+  save();
+  return index===-1?'equipped':'removed';
  },
  setColor(color){u().profileColor=color;save();return true},
- hasSignedToday(){return u().last===today()},config:CONFIG};document.addEventListener('click',e=>{if(e.target.closest('#gc'))return;let el=e.target.closest('[data-act]');if(el&&['tasks','open-growth'].includes(el.dataset.act)){e.preventDefault();e.stopImmediatePropagation();window.Growth.open()}},true);sync();openReviewScene(4);
+ hasSignedToday(){return u().last===today()},config:CONFIG};document.addEventListener('click',e=>{if(e.target.closest('#gc'))return;let el=e.target.closest('[data-act]');if(el&&['tasks','open-growth'].includes(el.dataset.act)){e.preventDefault();e.stopImmediatePropagation();window.Growth.open()}},true);sync();openReviewScene(0);
 })();
 </script>
 <style id="growth-redesign">
@@ -3661,8 +4082,6 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 #app .member-wheel-item .tier-mascot{position:absolute;top:12%;right:1%;width:39%;max-width:122px;z-index:1;pointer-events:none;filter:drop-shadow(2px 8px 7px #381d2840)}
 .tier-mascot svg{width:100%;height:auto;overflow:visible}
 
-#app .post-related{padding:12px 0}
-#app .post-related .creator-feed-sort [aria-pressed=true]{color:var(--ios-tint);background:#42365e}
 #app .history-tabs button.on,#app .history-tabs button[aria-pressed=true]{color:var(--ios-tint);border-bottom-color:var(--ios-tint)}
 #app .member-wheel-item[data-tone=rose]{color:#fff3d6;background:linear-gradient(124deg,#433049,#755563)}
 #app .member-wheel-item[data-tone=rose] .member-offer-name{color:#ffedb5}
@@ -3726,6 +4145,127 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 .member-expiry dl{margin:8px 0}
 .member-expiry dl div{display:flex;justify-content:space-between;gap:6px;padding:3px 0}
 .member-expiry dd{margin:0}
+
+#app .my-community{min-height:100%;background:radial-gradient(ellipse at 95% 0,#592032,transparent 250px),#15121d;color:#f7eef8;padding-bottom:16px}
+#app .my-community .screen-title{grid-template-columns:64px 1fr 78px;background:#2e1727}
+#app .community-settings{color:#ffaad1;font-weight:750;white-space:nowrap;padding:0}
+.community-dashboard{margin:10px;padding:13px 10px;background:#160e1a;border:1px solid #78355466;border-radius:14px}
+.community-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.community-metrics>div+div{border-left:1px solid #ffffff14}
+.community-metrics span,.community-metrics strong{display:block}
+.community-metrics span{color:#e4cadd;font-size:12px}
+.community-metrics strong{margin-top:5px;font-size:16px}
+.community-money-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.community-money-actions button{min-height:36px;border-radius:18px;background:#432638;color:#fff;font-weight:700}
+#app .community-money-actions .rose{background:#d73a83;color:#fff}
+.community-post-controls{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:0 10px;color:#c5acc1}
+.community-post-controls>div{display:flex;gap:7px;overflow:auto;scrollbar-width:none}
+.community-post-controls button{font-size:11px;padding:7px 0;white-space:nowrap}
+.community-post-controls [aria-pressed=true]{color:#ff85be;border-bottom:2px solid currentColor;font-weight:750}
+.community-empty{display:grid;justify-items:center;margin-top:95px;color:#bfa9bf}
+.community-empty span{font-size:72px}
+.community-price-form{display:grid;gap:12px;padding:8px}
+.community-price-form label{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center}
+.community-price-form input{min-width:0;padding:7px;border:1px solid #73516b;border-radius:8px;background:#291f32;color:#fff}
+
+#app > #nav button b{margin-bottom:4px;font-size:17px;line-height:20px}
+#app > #nav button:not(.on) b{filter:grayscale(1);opacity:.85}
+#app > #nav button:disabled{opacity:.53;cursor:default}
+#app .feed-to-top{position:absolute;z-index:12;right:13px;bottom:78px;width:37px;height:37px;border-radius:50%;background:var(--ios-raised);color:var(--ios-tint);border:1px solid var(--ios-line);font-size:20px}
+#app .member-profile-avatar.has-member-frame{border:2px solid #ffce84;box-shadow:0 0 0 2px #e5a96158}
+.recommend-heading,.post-comments header{display:flex;justify-content:space-between;align-items:center}
+.recommend-heading button,.post-comments .on{color:var(--ios-tint)}
+
+#screen:has(.post-detail-body){background:#0e0e0e;color:#f3f3f5}
+#screen .post-detail-header,#screen .post-detail-header .screen-title{background:#0e0e0e;color:#f3f3f5;border:0}
+#screen .post-detail-header .screen-title strong{font-weight:500}
+#screen .post-detail-body{padding:12px 8px 16px}
+.post-detail-body h1{margin:0 0 8px;font-size:22px;line-height:1.32;font-weight:800}
+.post-detail-body .post-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.post-detail-body .post-tags span{background:#2c111e;color:#e3a4be;border:0;border-radius:999px;padding:6px 9px;font-size:13px}
+.post-detail-body .post-tags span:last-child{color:#ff5b9b;background:#330b1a}
+.post-detail-body .post-author{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+.post-detail-body .post-author img{width:39px;height:39px;border-radius:50%;object-fit:cover}
+.post-detail-body .post-author small{display:block;color:#9b9fb2;font-size:13px;margin-top:3px}
+.post-author-level{display:inline-block;vertical-align:middle;padding:1px 5px;border-radius:999px;background:#8866d7;color:white;font-size:10px;font-weight:700}
+#app .post-detail-body .post-author button{border:1px solid #ff4f9a;border-radius:999px;color:#ff65a7;background:transparent;padding:4px 9px;font-size:12px;line-height:1.4}
+.post-detail-stats{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:14px}
+#app .post-detail-stats :is(span,button){display:inline-flex;align-items:center;gap:5px;color:inherit;background:transparent;border:0;padding:0;min-height:26px}
+.post-detail-stats svg{width:20px;height:20px}
+#app .post-detail-stats button[aria-pressed=true]{color:#ff65a7}
+.post-dislike svg{transform:rotate(180deg)}
+.post-detail-body>p.copy{color:inherit;font-size:16px;line-height:1.75;margin:0 0 8px}
+#app .community-publish-entry{color:var(--ios-tint);white-space:nowrap;padding-inline:5px}
+.medal-auto-note{margin:10px 0;font-size:12px;color:inherit;opacity:.8}
+.community-publish-form{color:var(--ios-ink);background:var(--ios-base);min-height:calc(100% - 54px);display:flex;flex-direction:column}
+.publish-editor{background:var(--ios-surface);padding:0 12px 12px}
+#app .publish-editor :is(input,textarea){width:100%;padding:12px 0;color:inherit;border:0;background:transparent;border-radius:0;font:inherit}
+#app .publish-editor input{border-bottom:1px solid var(--ios-line)}
+#app .publish-editor textarea{min-height:130px;resize:vertical}
+.publish-editor output{display:block;text-align:right;color:var(--ios-secondary);font-size:12px}
+.publish-media{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.publish-media>div{position:relative}
+.publish-media :is(img,video){display:block;width:92px;height:92px;object-fit:cover;border-radius:9px}
+.publish-media button{position:absolute;right:3px;top:3px;background:#000b;color:white;border-radius:50%}
+.publish-upload,.publish-option{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.publish-upload,.publish-option,.publish-topics{padding:12px;border-bottom:1px solid var(--ios-line);font-size:13px}
+.publish-upload label{position:relative;border:1px solid var(--ios-glass-border);border-radius:20px;padding:5px 10px;display:inline-flex;align-items:center;gap:5px}
+.publish-upload input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.publish-upload label:focus-within{outline:2px solid var(--ios-tint)}
+.publish-upload svg{width:16px;height:16px}
+.publish-topics>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.publish-topics label{position:relative}
+.publish-topics input{position:absolute;opacity:0}
+.publish-topics span{display:block;border-radius:20px;padding:4px 8px;background:var(--ios-raised);color:var(--ios-tint)}
+.publish-topics input:checked+span{background:var(--ios-tint);color:var(--ios-on-tint)}
+.publish-topics input:focus-visible+span{outline:2px solid var(--ios-tint)}
+.publish-option select{max-width:58%;background:var(--ios-surface);color:var(--ios-secondary);border:0}
+.publish-footer{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 12px;margin-top:auto;background:var(--ios-base)}
+#app .publish-footer button{border-radius:24px;padding:10px 18px;background:var(--ios-raised);color:var(--ios-ink)}
+#app .publish-footer button[type=submit]{flex:1;background:var(--ios-tint);color:var(--ios-on-tint);font-weight:700}
+.publish-body-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.post-video-placeholders{display:grid;gap:10px;margin-inline:-8px}
+.post-native-cover{position:relative;text-align:center;background:#15111c;width:100%;aspect-ratio:16/9;margin:0;overflow:hidden}
+.post-native-cover.portrait-cover{aspect-ratio:9/16}
+.post-native-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.post-native-cover figcaption{position:absolute;bottom:8px;left:8px;padding:3px 7px;border-radius:5px;background:#000b;color:white;font-size:11px}
+.post-video-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;background:#09090bd9;border:1px solid #ffffff80;border-radius:50%;color:white}
+.post-native-cover .post-video-play svg{width:27px;height:27px}
+.post-native-cover figcaption{display:flex;align-items:center;gap:4px}
+.post-native-cover figcaption svg{width:14px;height:14px}
+.post-comments{margin-top:14px}
+.post-comments header button{padding:6px}
+.post-comments article{display:flex;gap:9px;padding:11px 0;border-bottom:1px solid var(--ios-line)}
+.post-comments article p{margin:5px 0}
+.post-comments article small{display:block;color:var(--ios-secondary)}
+#screen .feed-sticky-header{position:sticky;top:0;z-index:8}
+#screen .feed-sticky-secondary{position:sticky;top:var(--feed-header-height,0px);z-index:7;background:var(--ios-base)}
+.community-categories{margin-inline:-8px;padding-inline:8px}
+#app .feed-to-top.wish-to-top{bottom:120px}
+.feed-home-channels .home-channel-more{flex:none;padding-inline:5px;font-size:19px;line-height:1}
+#post-comment-form{flex:none;background:#17181e;border-top:1px solid #ffffff12;padding:4px 8px max(4px,env(safe-area-inset-bottom));color:#f6f6fa}
+.comment-compose-row{display:flex;align-items:center;gap:4px}
+.comment-compose-actions{margin-top:4px}
+.comment-compose-actions[hidden]{display:none}
+.comment-compose-actions button[type="submit"]{margin-left:auto}
+.comment-compose-row input{flex:1;min-width:0;min-height:36px;background:#0d0d0f;color:inherit;border:0;border-radius:100px;padding:0 16px}
+.comment-compose-row input::placeholder{color:#959bad}
+#post-comment-form .post-favorite,#post-comment-form .post-tip{display:flex;align-items:center;justify-content:center;gap:3px;flex:none;color:inherit;background:transparent;border:0}
+#post-comment-form .post-favorite svg{width:23px;height:23px}
+#post-comment-form .post-favorite[aria-pressed="true"] svg{fill:#ff4f99;stroke:#ff4f99}
+#post-comment-form .post-tip span{display:grid;place-items:center;width:24px;height:24px;border:2px solid #e8e8ee;border-radius:50%;color:#ff4f99;font-size:15px;font-weight:800}
+.comment-compose-row button{min-height:36px;min-width:30px;padding:5px}
+.comment-compose-row button[type="submit"]{color:var(--ios-tint);white-space:nowrap}
+.comment-compose-row svg{display:block;width:19px;height:19px}
+.comment-preview{position:relative;width:max-content;margin-bottom:8px}
+.comment-preview img,.comment-preview video{display:block;width:64px;height:48px;object-fit:cover;border-radius:6px;pointer-events:none}
+.comment-preview button{position:absolute;top:0;right:0;background:#24212c;color:white;border-radius:50%}
+.post-comments article>div{min-width:0}
+.post-comments article img:not(.avatar),.post-comments article video{display:block;width:min(100%,260px);max-height:250px;object-fit:contain;border-radius:8px;margin:6px 0}
+.gua-picker{display:flex;gap:8px;padding:8px}
+.gua-sticker{display:inline-grid;justify-items:center;color:#d3ffcb;padding:4px}
+.gua-sticker b{display:grid;place-items:center;width:51px;height:44px;border-radius:48%;background:repeating-linear-gradient(115deg,#74bf63 0 9px,#39874b 9px 14px);border:2px solid #8fda76;color:#fff;text-shadow:0 1px #275a2e}
+.gua-sticker small{font-size:10px;margin-top:2px}
 </style><dialog id="design-review" aria-labelledby="design-review-title">
  <div class="design-review-header">
   <div><p>51吃瓜 App 4.1.2</p><h2 id="design-review-title">页面设计评审稿</h2></div>
@@ -3736,7 +4276,7 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
   <nav aria-label="设计说明目录">
    <a href="#design-pages">页面设计</a>
    <a href="#design-rules">业务规则</a>
-   <a href="#design-acceptance">验收清单</a>
+   <a href="#medal-metric-spec">勋章配置</a><a href="#design-acceptance">验收清单</a>
    <a href="#design-metrics">上线指标</a><a href="#design-wish-wall">心愿墙</a>
   </nav>
   <section id="design-pages" aria-labelledby="design-pages-title">
@@ -3744,10 +4284,10 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 <div class="table-wrap" tabindex="0" role="region" aria-label="页面设计对照表">
 <table><thead><tr><th scope="col">页面</th><th scope="col">信息顺序</th><th scope="col">交互与反馈</th></tr></thead>
 <tbody>
-<tr><th scope="row">我的</th><td>账号信息 → 会员入口 → 金币充值与余额 → 快捷导航 → 常用功能 → 投稿活动／求瓜</td><td>右上角保留签到、通知和日夜切换。「我的背包」紧跟「我的购买」。金币卡和充值弹窗显示同一余额。</td></tr>
+<tr><th scope="row">我的</th><td>账号信息 → 会员入口 → 金币充值与余额 → 快捷导航 → 常用功能 → 投稿活动／求瓜</td><td>右上角保留签到、通知和日夜切换。「勋章墙」紧跟「我的购买」。金币卡和充值弹窗显示同一余额。</td></tr>
 <tr><th scope="row">签到与成长中心</th><td>经验概览 → 七格签到 → 每日任务／等级与勋章</td><td>签到区位于两个 Tab 上方。首屏展示当天签到状态。任务完成后点「领取」，到账后更新经验与等级。</td></tr>
 <tr><th scope="row">会员中心</th><td>头像与会员状态 → 套餐卡 → 核心权益与权益对比 → 底部开通按钮</td><td>账号区隐藏成长等级。横滑或点击卡片时，选中态、价格、有效期及开通对象同步更新。横滑时整组沿 360° 轨迹移动；点选套餐直接定位并高亮；卡片显示原价、现价和有效期。</td></tr>
-<tr><th scope="row">我的背包</th><td>已获得的勋章 → 佩戴状态 → 昵称与 ID 配色预览</td><td>点击佩戴后同步成长中心。会员配色应用后同步个人中心。未开通时保留预览及会员入口。</td></tr>
+<tr><th scope="row">勋章墙</th><td>全部／活跃／消费／创作 → 勋章佩戴</td><td>未获得的勋章直接展示获取条件。已获得的勋章可佩戴或卸下，个人中心最多展示两枚。「全部」底部展示 ID 配色。</td></tr>
 </tbody></table></div>
 </section>
 <section id="design-rules" aria-labelledby="design-rules-title">
@@ -3759,7 +4299,23 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 <article><h3>等级、勋章与会员配色</h3><p><strong>当前原型</strong>成长中心展示 31 级称号，背包只展示已获得的勋章。两处读取同一个佩戴状态。</p><p><strong>待评审</strong>确认会员到期、续费和评论区的配色范围。建议到期恢复默认样式并保留上次选择，续费后按确认规则恢复。</p></article>
 </div>
 </section>
-<section id="design-acceptance" aria-labelledby="design-acceptance-title">
+  <section id="medal-metric-spec">
+<h2>勋章后台配置</h2>
+<p>配置项包括勋章名称、分类、图标、MetricType、达标值，以及多条件的任一／全部匹配。累计类按已成功且未退款的记录去重统计。连续订阅按连续生效的会员周期累计，中断后重新计数。消费示例中的 ¥300 为可配置值。成长中心切换至会员演示身份后，可试戴已达标的消费与创作勋章。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">MetricType</th><th scope="col">统计口径</th></tr></thead><tbody>
+<tr><td><code>recharge_total_amount</code></td><td>累计成功充值金额（元）</td></tr>
+<tr><td><code>recharge_total_times</code></td><td>累计成功充值次数</td></tr>
+<tr><td><code>vip_subscribe_months</code></td><td>连续有效订阅月数</td></tr>
+<tr><td><code>gift_send_count</code></td><td>累计成功送礼次数，可按商品标识限定统计范围</td></tr>
+<tr><td><code>approved_original_count</code></td><td>去重累计审核通过的原创帖数（创作示例）</td></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">消费勋章</th><th scope="col">达标条件</th></tr></thead><tbody>
+<tr><td>初次相遇</td><td>充值次数 ≥ 1 或送礼次数 ≥ 1</td></tr>
+<tr><td>尊贵支持者</td><td>累计成功充值 ≥ ¥300（示例）</td></tr>
+<tr><td>风雨同舟</td><td>连续订阅会员 ≥ 12 个月</td></tr>
+</tbody></table></div>
+</section>
+  <section id="design-acceptance" aria-labelledby="design-acceptance-title">
 <h2 id="design-acceptance-title">前端验收清单</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="前端验收场景">
 <table><thead><tr><th scope="col">验收场景</th><th scope="col">预期结果</th></tr></thead><tbody>
@@ -3818,3 +4374,30 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 }
 </script>
 </body></html>
+
+<style>
+#app .profile-header-tools .profile-filled-tool{color:#ffe09b}
+.profile-filled-tool{order:1}
+.profile-filled-tool svg{width:18px;height:18px}
+#app .profile-day .profile-header-tools .profile-filled-tool{color:#805011}
+.profile-equipped-medal{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;padding:0;color:#ffd583}
+.profile-equipped-medal svg{width:16px;height:16px;color:#ffd583}
+.profile-equipped-medal .collector-medal{font-size:19px}
+.shortcut-medal{background:#795a36;color:#ffda91}
+.medal-tabs{display:grid;grid-template-columns:.63fr repeat(3,1fr);gap:4px;margin-bottom:12px}
+.medal-tabs button{padding:8px 2px;border-radius:16px;white-space:nowrap;color:var(--profile-muted);font-size:12px}
+.medal-tabs button[aria-pressed=true]{background:#60446c;color:#fff}
+.backpack-medal .medal-condition{align-self:start;color:var(--profile-ink);font-size:10px;line-height:1.4;padding:0 3px;text-align:center;overflow-wrap:anywhere}
+.backpack-medal.locked .inventory-medal-art{filter:grayscale(1);opacity:.55}
+.account-id{color:var(--account-id-color,var(--ios-secondary,#a3a7ba));font-size:.86em;white-space:nowrap}
+.profile-view .account-id{color:var(--account-id-color,var(--profile-muted))}
+.id-color-heading{align-items:baseline}
+.id-color-heading span{text-align:right;line-height:1.4}
+.member-id-explanation{display:grid;grid-template-columns:max-content 1fr;align-items:start;gap:14px}
+.member-id-explanation p{margin:0}
+.wish-publisher{font-size:12px}
+.wish-publish-form:has([name=anonymous]:checked) .wish-publisher{display:none}
+#gc .reward>.row{justify-content:space-between}
+#app #gc .reward .crest{margin-inline:auto 0;display:grid;place-items:center;width:64px;color:#ffd683}
+#gc .reward .crest>svg{width:34px;height:34px}
+</style>
