@@ -384,7 +384,7 @@ body{display:block;min-height:100dvh;padding:0;background:radial-gradient(ellips
 @media(max-width:560px){#design-review .cards{grid-template-columns:1fr}}
 
 </style>
-<header class="prototype-workspace-bar"><span><b>51</b>吃瓜 App 原型</span></header>
+<header class="prototype-workspace-bar"><span><b>51</b>吃瓜 App 原型</span><a class="design-review-trigger" id="open-prd" target="_blank" rel="noopener">PRD</a></header>
 <div class="review-layout">
  <aside class="review-nav" aria-label="原型场景">
   <h1>51吃瓜 App<br>优化评审</h1>
@@ -2569,16 +2569,16 @@ function islandCreatorBadge(item,showAnchorLabel=false){
 }
 function contentUpdateLabel(updatedAt,now=Date.now()){
  const minutes=Math.max(0,Math.floor((now-updatedAt)/60000));
- if(minutes<1)return '刚刚';
- if(minutes<60)return minutes+'分钟前';
+ if(minutes<60)return '刚刚';
  const hours=Math.floor(minutes/60);
  if(hours<24)return hours+'小时前';
  const days=Math.floor(hours/24);
  if(days<30)return days+'天前';
- return Math.floor(days/30)+'月前';
+ if(days<365)return Math.min(11,Math.floor(days/30))+'月前';
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(updatedAt);
 }
 function islandGrid(items){
- return `<div class="island-grid" aria-label="创作者列表">${[0,1].map(column=>`<div>${items.filter((_,i)=>i%2===column).map(item=>btn(`<span class="island-tile-cover" style="--island-ratio:${item.ratio}">${graphic(islandCover(item))}<span class="island-update-time">${contentUpdateLabel(contentUpdateReference-item.updatedHoursAgo*3600000)}</span>${islandCreatorBadge(item,true)}</span><span class="island-tile-caption"><strong>${escapeText(item.name)}</strong><span class="island-tile-meta"><span>ID ${item.number}</span><span aria-label="${islandSubscriberCount(item)} 人订阅">${icon('people')} ${new Intl.NumberFormat('zh-CN').format(islandSubscriberCount(item))}</span></span></span>`,'island-open|'+item.id,'island-tile creator-tile')).join('')}</div>`).join('')}</div>`;
+ return `<div class="island-grid" aria-label="创作者列表">${[0,1].map(column=>`<div>${items.filter((_,i)=>i%2===column).map(item=>btn(`<span class="island-tile-cover" style="--island-ratio:${item.ratio}">${graphic(islandCover(item))}<span class="island-update-time">${contentUpdateLabel(contentUpdateReference-item.updatedHoursAgo*3600000)}更新</span>${islandCreatorBadge(item,true)}</span><span class="island-tile-caption"><strong>${escapeText(item.name)}</strong><span class="island-tile-meta"><span>ID ${item.number}</span><span aria-label="${islandSubscriberCount(item)} 人订阅">${icon('people')} ${new Intl.NumberFormat('zh-CN').format(islandSubscriberCount(item))}</span></span></span>`,'island-open|'+item.id,'island-tile creator-tile')).join('')}</div>`).join('')}</div>`;
 }
 let creatorListDemo=false;
 const demoUnfollowed=new Set();
@@ -2594,8 +2594,8 @@ function personalCreatorList(following){
   const updates=islandPostSamples.slice(0,updateCount);
   const unread=updates.filter(post=>!viewedCreatorPosts.has(islandPostKey(item,post))).length;
   const action='island-open|'+item.id;
-  return `<article class="personal-creator-row">
-   ${btn(`<span class="personal-creator-avatar">${graphic(islandCover(item))}</span><span class="personal-creator-info"><span class="personal-creator-name"><strong>${escapeText(item.name)}</strong>${regular?'<span class="personal-user-type">普通用户</span>':islandCreatorBadge({creatorType:item.creatorType||'UP主'})}${following?`<span class="personal-earned-medal" aria-label="${regular?'活跃勋章':'创作勋章'}">${icon('spark')}</span>`:''}<span class="personal-member-level" aria-label="会员等级 ${creatorLevel(item)}">${icon('crown')} ${growthLevelTitle(creatorLevel(item))}</span></span><span class="personal-creator-count">共 ${item.posts} 篇帖子${unread?`<span class="personal-creator-update">有 ${unread} 个内容未看过</span>`:''}</span></span>`,action,'personal-creator-open')}
+  return `<article class="personal-creator-row ${following?'following-creator-row':''}">
+   ${btn(`<span class="personal-creator-avatar">${graphic(islandCover(item))}</span><span class="personal-creator-info"><span class="personal-creator-name"><strong>${escapeText(item.name)}</strong>${regular?'<span class="personal-user-type">普通用户</span>':islandCreatorBadge({creatorType:item.creatorType||'UP主'})}<span class="personal-member-level" aria-label="会员等级 ${creatorLevel(item)}">${icon('crown')} ${growthLevelTitle(creatorLevel(item))}</span></span><span class="personal-creator-count">${item.posts?'共 '+item.posts+' 篇帖子':'暂无数据'}${unread?`<span class="personal-creator-update">有 ${unread} 个内容未看过</span>`:''}</span></span>`,action,'personal-creator-open')}
    ${following?btn('取消关注','creator-unfollow|'+item.id,'personal-creator-action'):btn('查看动态',action,'personal-creator-action')}
   </article>`;
  }).join('');
@@ -2643,7 +2643,7 @@ newPages.island=()=>{
  const item=regular?regularProfile:islandById(activeIslandId);
  if(!item)return pageTitle('用户资料');
  const subscribed=hasIslandSubscription(item.id), following=followsIsland(item.id);
- const posts=islandPostSamples.filter(post=>!regular||!post.paid).filter(post=>islandSort==='free'?!post.paid:islandSort!=='unlocked'||(post.paid&&canViewIslandPost(item,post)));
+ const posts=(item.posts?islandPostSamples:[]).filter(post=>!regular||!post.paid).filter(post=>islandSort==='free'?!post.paid:islandSort!=='unlocked'||(post.paid&&canViewIslandPost(item,post)));
  posts.sort((a,b)=>islandSort==='hot'?b.heat-a.heat||b.date.localeCompare(a.date):b.date.localeCompare(a.date));
  return `<section class="island-detail creator-detail">
   <div class="island-detail-scroll">
@@ -2660,7 +2660,7 @@ newPages.island=()=>{
    </header>
    <section class="creator-feed" aria-labelledby="creator-feed-title">
     <div class="creator-feed-head"><h2 id="creator-feed-title">动态（${regular?islandPostSamples.filter(post=>!post.paid).length:item.posts}）</h2><small class="activity-data-note">数据仅供站内展示</small><div class="creator-feed-sort" role="group" aria-label="动态筛选">${[['hot','最热'],['latest','最新'],['free','免费'],...(islandSort==='unlocked'?[['unlocked','已解锁']]:[])].map(([id,label])=>`<button type="button" data-act="island-sort|${id}" aria-pressed="${islandSort===id}">${label}</button>`).join('')}</div></div>
-    ${posts.length?posts.map(post=>islandPostCard(item,post)).join(''):'<p class="creator-feed-empty">暂无相关动态</p>'}
+    ${posts.length?posts.map(post=>islandPostCard(item,post)).join(''):'<p class="creator-feed-empty">'+(item.posts?'暂无相关动态':'暂无数据')+'</p>'}
    </section>
   </div>
   <footer class="island-footer">
@@ -3092,32 +3092,36 @@ const conciseSceneNotes={
  tea:[["悬浮广告", "右下角悬浮广告位下移，与其他模块对齐。"], ["详情推荐", "「为您推荐」右侧增加「换一批」按钮。"], ["H5 顶栏", "修复帖子详情顶部导航下方缝隙透光，重点检查夜间模式。"], ["帖子列表", "与店铺内帖子保持相同排列，两列顶端对齐，预留服务类型展示位置。"], ["最新上架", "不同商家穿插展示，避免同一家连续占据列表。"], ["无店铺状态", "未开通店铺时，帖子详情左下角点击店铺显示「该商家暂无店铺」。"], ["城市筛选", "店铺详情默认按定位城市筛选，支持手动切换。后台只可关联当前城市帖子，关联逻辑同步更新。"], ["店铺分类与标识", "店铺详情的分类筛选移除「认证专区」，店名旁移除「官方严选」。"], ["店铺封面", "统一列表和店铺详情封面的尺寸规范。"], ["店铺帖子排序", "延用帖子置顶逻辑，已置顶的帖子排在前面。"], ["资料解锁", "个人资料的详细地址与联系方式合并为一次解锁展示，避免重复解锁。"], ["解锁提示", "解锁后提示联系方式的有效时长及自行保存，下架或超时不退金币。"], ["官方认证", "经官方核实后，店铺或关联帖子才可展示「官方认证」标签。"], ["店铺简介", "店名下方的简介可点击展开完整内容。"], ["包养发帖", "收费方式仅支持按周和按月。"], ["会所发帖", "服务地点不可选上门，服务内容必选。"], ["联系方式", "解锁后文字过长时，提供「查看详情」入口。"], ["后台列表", "移除服务项目、妹子年龄、身高、罩杯四个筛选项。"]],
  'my-follows':[
   ['用户类型','展示我关注的原创博主、UP主和普通用户，昵称旁显示对应身份。'],
-  ['勋章','展示用户佩戴的勋章，会员等级勋章显示对应成长称号。'],
-  ['帖子数据','昵称下方显示总帖子数。有未看的帖子时，显示「有 N 个内容未看过」。']
+  ['成长称号','成长称号与昵称、身份同一行展示。'],
+  ['帖子数据','昵称下方显示总帖子数。有未看的帖子时显示「有 N 个内容未看过」。创作者没有作品时显示「暂无数据」。']
  ],
  'my-subscriptions':[
   ['订阅身份','展示我订阅的原创博主和UP主，昵称旁显示身份勋章和对应成长称号。进入订阅详情后，底部显示「已订阅」。'],
-  ['帖子数据','昵称下方显示总帖子数。有未看的帖子时，显示「有 N 个内容未看过」。']
+  ['帖子数据','昵称下方显示总帖子数。有未看的帖子时显示「有 N 个内容未看过」。创作者没有作品时显示「暂无数据」。']
  ],
  member:[
   ['会员身份','展示头像、会员头像框、昵称与会员状态。'],
   ['套餐选择','支持横滑或点击切换套餐，查看价格、时长和权益对比。'],
   ['时长与权益','同套餐续购叠加时长。不同套餐各自计时，有效期间合并可用权益，一方到期后继续使用另一方包含的权益。会员中心展示最晚到期日。'],
   ['会员免广告','后台可按套餐配置关联免广告权益。'],
-  ['会员 ID 变色','后台可针对具体套餐配置颜色值 #RRGGBB。'],
+  ['会员 ID 变色','后台可针对具体套餐配置颜色值 #RRGGBB。ID 变色适用于我的、用户资料详情、社区发布、文章、视频和社区评论。'],
   ['头像与昵称修改','头像与昵称共用每月修改额度。']
  ],
  history:[['浏览记录','新增浏览记录页，含文章、视频、社区、品茶四个 Tab，默认文章。按浏览时间倒序，点击跳转对应详情。']],
- profile:[['顶部与余额','顶部新增昼夜模式切换。金币充值卡展示余额。'],['入口','新增我的浏览及勋章墙。博主入驻独立为横幅。'],['底部入口','投稿活动和求瓜采用图文卡片。']],
- shop:[['位置选择','点击右上角选择位置。'],['介绍展开','完整显示时隐藏展开入口，超出三行时可展开查看，支持收起。']],
+ profile:[['顶部与余额','顶部新增昼夜模式切换。金币充值卡展示余额。'],['入口','新增浏览记录及勋章墙入口。博主入驻独立为横幅。'],['底部入口','投稿活动和求瓜采用图文卡片。']],
+ shop:[['位置选择','点击右上角选择位置。'],['介绍展开','完整显示时隐藏展开入口，超出三行时可展开查看，支持收起。'],['换一批','优先更换为同城市的茶贴。']],
  'wish-wall':[['交互规则','与 H5 心愿墙保持一致。']],
- home:[['首页切换','吃瓜和会员精选在同一内容区切换。'],['搜索与列表','热词每 3 秒轮播一次，列表滚动后右侧出现返回顶部按钮。']],
- subscriptions:[['订阅列表','卡片展示封面、昵称、ID 和订阅人数，点击查看订阅资料。']],
- 'subscription-profile':[['订阅资料','展示用户资料及动态。默认最热，可切换最新和免费。底部提供金币订阅及关注。']],
- 'video-feed':[['搜索与签到','热词每 3 秒轮播一次，右上角提供签到。'],['返回顶部','列表滚动后右侧出现返回顶部按钮。']],
- 'video-detail':[['推荐视频','点「换一批」展示下一组，首次按共同标签数倒序选取，同分按列表顺序补齐，浏览完循环。']],
- 'post-detail':[['媒体','9:16 竖屏和 16:9 横屏占位均贴边铺满详情宽度，按对应比例显示。'],['评论','可切换最热和最新。底部默认展示简洁输入栏，点击后展开瓜瓜表情、图片、视频和发送按钮。']],
- backpack:[['背包','展示已获得的头像框、勋章及身份装扮，有权限的装扮可以启用。']]
+ home:[['首页切换','吃瓜和会员精选在同一内容区切换。'],['搜索与列表','搜索热词取每日榜单 Top 5 的文章标题，按排名每 3 秒循环轮播一次。列表滚动后右侧出现返回顶部按钮。']],
+ subscriptions:[['订阅列表','卡片按订阅人数倒序排列。左上角展示最近更新时间并追加「更新」，与视频模块共用规则，依次显示刚刚、N 小时前、N 天前、N 月前或具体日期。点击卡片查看订阅资料。']],
+ 'subscription-profile':[
+  ['付费视频','博主设为付费的视频对未订阅用户显示遮罩和锁图标，点击弹出订阅提示。订阅成功后底部显示「已订阅」。'],
+  ['状态与范围','默认最热，可切换最新、免费。筛选无结果时展示空态，返回时恢复来源页面。']
+ ],
+ 'video-feed':[['搜索与签到','搜索热词取每日榜单 Top 5 的文章标题，按排名每 3 秒循环轮播一次，右上角提供签到。'],['返回顶部','列表滚动后右侧出现返回顶部按钮。']],
+ 'video-detail':[['评论','支持发送后台配置的表情包，发送后直接展示，无需审核。'],['推荐视频','点「换一批」展示下一组，首次按共同标签数倒序选取，同分按列表顺序补齐，浏览完循环。']],
+ 'post-detail':[['媒体','9:16 竖屏和 16:9 横屏占位均贴边铺满详情宽度，按对应比例显示。'],['评论','可切换最热和最新。底部默认展示简洁输入栏，点击后展开表情包、图片、视频和发送按钮。表情包由后台配置，发送后直接展示，无需审核。']],
+ 'community-publish':[['发布场景','仅保留发长文场景，沿用原发长文逻辑。']],
+ backpack:[['消费勋章','VIP 勋章和头像框归入消费勋章。按开通的会员类型获得对应装扮，会员到期后不可用。'],['创作勋章','新增博主勋章。']]
 };
 const hiddenScenePaths=new Set(['member','history','profile','shop','wish-wall','home','subscriptions','subscription-profile','video-feed']);
 let reviewIndex=-1;
@@ -3961,6 +3965,10 @@ window.Growth={levelTitle:title,hide(){if(adPlayback){clearInterval(adPlayback.t
 .personal-member-level{background:#55418b;color:#f6ebff}
 .personal-earned-medal svg,.personal-member-level svg{width:12px;height:12px}
 .personal-creator-name strong{overflow-wrap:anywhere}
+.following-creator-row .personal-creator-name{flex-wrap:nowrap;gap:3px}
+.following-creator-row .personal-creator-name strong{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.following-creator-row .personal-creator-name :is(.personal-member-level,.island-creator-badge,.personal-user-type){flex:none;padding-inline:3px}
+.following-creator-row .personal-member-level svg{width:9px;height:9px}
 .personal-creator-count{font-size:11px;color:#b9bbca}
 .personal-creator-update{color:#f4c175}
 #app .personal-creator-name .island-creator-badge{position:static;padding:2px 5px;font-size:10px;white-space:nowrap}
@@ -4505,56 +4513,7 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 .gua-sticker{display:inline-grid;justify-items:center;color:#d3ffcb;padding:4px}
 .gua-sticker b{display:grid;place-items:center;width:51px;height:44px;border-radius:48%;background:repeating-linear-gradient(115deg,#74bf63 0 9px,#39874b 9px 14px);border:2px solid #8fda76;color:#fff;text-shadow:0 1px #275a2e}
 .gua-sticker small{font-size:10px;margin-top:2px}
-</style><template id="design-review-template"><main id="design-review" aria-labelledby="design-review-title">
- <div class="design-review-header">
-  <div><p>51吃瓜 App 4.1.2</p><h1 id="design-review-title">产品需求文档（PRD）</h1></div>
- </div>
- <div class="design-review-body">
-<section id="release-scope"><h2>本次优化功能</h2>
-<p>首页与视频搜索轮播及返回顶部、视频详情相关推荐、社区发布与订阅、帖子详情跳转与评论表情包、心愿墙、品茶筛选及店铺介绍、个人中心与会员权益。</p></section>
-<nav aria-label="PRD 目录"><a href="#prd-home">首页</a><a href="#prd-video">视频</a><a href="#prd-community">社区</a><a href="#prd-tea">品茶</a><a href="#prd-profile">个人中心</a><a href="#prd-visuals">优化点标注</a><a href="#prd-exceptions">异常与验收</a></nav>
-<section id="prd-home"><h2>1. 首页</h2><ul>
-<li>统一「吃瓜／会员精选」切换样式与页面布局。</li>
-<li>优化搜索框，后台配置的热词文章每 3 秒轮播一次，点击进入对应内容。</li>
-<li>列表向下滚动后，右侧显示悬浮「返回顶部」，点击回到顶部。</li></ul></section>
-<section id="prd-video"><h2>2. 视频</h2><ul>
-<li>优化搜索框，配置的热词文章每 3 秒自动轮播；列表向下滚动后，右侧显示悬浮「返回顶部」。</li>
-<li>视频详情的相关推荐新增「换一批」；优先从与当前视频共享标签的可展示视频中随机选取，排除当前视频，同批去重。</li></ul></section>
-<section id="prd-community"><h2>3. 社区</h2><ul>
-<li><strong>发布</strong> · 「发贴」入口悬浮在社区列表右下角、返回顶部按钮上方。点击进入统一发帖页，合并发动态与发长文，沿用原有账号角色判断。</li>
-<li><strong>推荐列表</strong> · 列表下滚显示悬浮「返回顶部」。点击帖子标题或原有帖子入口，打开该帖的社区详情。</li>
-<li><strong>订阅</strong> · 展示原创博主与 UP 主身份，按订阅人数倒序排列；人数相同沿用列表顺序。</li>
-<li><strong>心愿墙</strong> · 页面布局与交互参考现有 H5 版本。</li>
-<li><strong>博主资料详情</strong> · 展示「X 人加入」、原创博主或 UP 主身份、动态总数。提供最新、最热、免费筛选，底部展示金币订阅和关注，订阅后显示「已订阅」。点击某条动态正文进入对应帖子详情，原媒体预览入口继续可用。</li>
-<li><strong>普通用户资料详情</strong> · 优化头像、昵称、用户 ID、公开动态与关注入口的展示。</li>
-<li><strong>帖子详情</strong> · 两处入口按帖子标识打开同一详情，返回恢复来源页与浏览位置。视频左右留边距，横竖比例随媒体保持。评论区支持发送后台已配置的表情包，纯表情包评论提交成功后直接展示，无需审核。</li></ul></section>
-<section id="prd-tea"><h2>4. 品茶</h2><ul>
-<li>店铺推荐横向滑动，卡片展示营业时间、店名、位置、店内成员数、简介和缩略图。点击卡片进入对应店铺，点「更多」查看全部店铺。</li>
-<li>店铺简介默认展示摘要，内容超出时支持展开与收起。</li>
-<li>新增城市选择，按城市筛选帖子，切换城市后重新加载对应结果。</li></ul></section>
-<section id="prd-profile"><h2>5. 个人中心</h2><ul>
-<li>昼夜模式切换移至顶部右侧；金币充值入口展示当前余额。</li>
-<li><strong>浏览记录</strong> · 新增「我的浏览」入口，按文章、视频、社区、品茶分类，点击对应记录回看内容。</li>
-<li><strong>勋章墙</strong> · 新增入口，展示勋章和获取条件；满足条件后自动发放，已获得勋章支持佩戴与卸下。</li>
-<li><strong>会员中心</strong> · 优化套餐卡片、价格、有效期和权益展示；切换套餐时同步更新开通对象。</li></ul></section>
-<section id="prd-visuals"><h2>优化点标注</h2>
-<p>以下为原型界面摘录，用编号及描边标记变更位置。</p><div class="cards" data-prd-figures></div>
-</section>
-<section id="prd-exceptions"><h2>异常场景与验收</h2>
-<div class="table-wrap"><table><thead><tr><th>场景</th><th>预期处理</th></tr></thead><tbody>
-<tr><td>热词未配置、只剩一条或关联文章失效</td><td>无可用项时显示默认搜索提示；单条静态展示；无效文章跳过。</td></tr>
-<tr><td>列表未达到滚动阈值或内容不足一屏</td><td>隐藏返回顶部按钮。点击返回顶部或手动滚回顶部后隐藏按钮。</td></tr>
-<tr><td>关联标签为空、候选不足或快速连续换批</td><td>关联候选不足时从其他可展示视频补齐；全部候选不足时展示实际数量；加载中禁用重复请求。</td></tr>
-<tr><td>帖子删除、下架或付费权限变化</td><td>删除或下架时提示帖子暂不可查看；权限变化时重新校验，锁定媒体保持遮罩且禁止加载原文件。</td></tr>
-<tr><td>账号角色不满足发布条件或提交失败</td><td>沿用现有权限提示；失败保留编辑内容和媒体选择，重试避免重复发帖。</td></tr>
-<tr><td>表情包未配置、下架或发送失败</td><td>无可用表情时展示空态。下架表情禁止新发送，历史评论优先保留已存快照；提交失败提示重试，不显示为发送成功。</td></tr>
-<tr><td>订阅失败、余额不足或重复提交</td><td>保持当前订阅状态；余额不足提供充值入口。服务端按订单去重，成功后刷新订阅状态及余额。</td></tr>
-<tr><td>城市筛选无结果、地址不可用</td><td>保留筛选条件并展示空态，用户可切换城市或清空筛选。</td></tr>
-<tr><td>浏览记录指向失效内容</td><td>点击后提示内容暂不可查看，允许返回记录列表。</td></tr>
-<tr><td>勋章达标事件重复、会员支付取消或失败</td><td>同一勋章只发放一次；支付未成功时保留原权益，成功后刷新套餐和权益状态。</td></tr>
-</tbody></table></div></section>
-</div>
-</main></template>
+</style>
 
 <style>
 .ui-icon{display:inline-block;vertical-align:middle;flex:none}
@@ -4622,7 +4581,6 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 .tea-shop-card .tea-shop-photos img{width:100%;aspect-ratio:1;border-radius:6px}
 .shop-info h3 .tea-verified{position:static;vertical-align:middle}
 </style>
-</body></html>
 
 <style>
 #app .profile-header-tools .profile-filled-tool{color:#ffe09b}
@@ -4666,4 +4624,14 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 #app .reference-video-stats button{padding:4px 0;font-size:inherit}
 .reference-video-stats svg{width:14px;height:14px}
 .reference-video-share{margin-left:auto}
-</style></body></html>
+</style>
+
+<style>#open-prd{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 13px;border:1px solid #d878a3;border-radius:9px;color:#ffe6f0;text-decoration:none;font-weight:700}#open-prd:focus-visible{outline:2px solid #fff;outline-offset:3px}</style>
+<script>
+{
+ const doc="\u003c!doctype html>\u003chtml lang=\"zh-CN\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>51吃瓜 App｜产品需求文档\u003c/title>\u003cstyle>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef2f7;color:#203047;font:15px/1.65 system-ui,sans-serif}header{background:#102641;color:white;padding:52px max(24px,calc((100% - 1050px)/2));border-bottom:5px solid #5ac3ba}header p{margin:0;color:#aee0e0;font-weight:700}h1{font-size:clamp(27px,5vw,44px);line-height:1.2;margin:12px 0}header span{color:#d6e4f1}main{max-width:1100px;margin:auto;padding:24px}nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}nav a{background:#dfeaf3;color:#183d62;padding:7px 12px;border-radius:8px;text-decoration:none}section{background:white;border:1px solid #d9e2ee;border-radius:15px;padding:clamp(15px,3vw,27px);margin-bottom:17px}h2{margin-top:0;color:#102641}h3{color:#173554}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #dce5ef;vertical-align:top}th{background:#eaf2f8;color:#183d62}details{margin-top:14px;border:1px solid #dce5ef;border-radius:9px}summary{cursor:pointer;padding:9px 13px;font-weight:700;background:#f4f8fc}small{color:#256c67;margin-left:4px}dl{padding:0 14px}dt{font-weight:700;color:#1d416a;margin-top:9px}dd{margin:0}.flow{border-left:4px solid #429f96;background:#eef8f7;padding:14px}.flow p{margin:4px 0 12px}li+li{margin-top:6px}@media print{body{background:white}header{color:#102641;background:white}header p,header span{color:#203047}nav{display:none}section{border:0;padding:0}summary{break-after:avoid}tr{break-inside:avoid}}\u003c/style>\u003cbody>\u003cheader>\u003cp>51吃瓜 App · V1.2 评审稿\u003c/p>\u003ch1>产品需求文档\u003c/h1>\u003cspan>内容发现、社区订阅、会员权益与成长\u003c/span>\u003c/header>\u003cmain>\u003cnav aria-label=\"目录\">\u003ca href=\"#revision\">修订记录\u003c/a>\u003ca href=\"#goals\">背景与目标\u003c/a>\u003ca href=\"#users\">目标用户与场景\u003c/a>\u003ca href=\"#features\">功能需求与业务规则\u003c/a>\u003ca href=\"#scope\">范围说明\u003c/a>\u003c/nav>\u003csection id=\"revision\">\u003ch2>修订记录\u003c/h2>\u003cdiv class=\"table-wrap\">\u003ctable>\u003cthead>\u003ctr>\u003cth>文档版本\u003c/th>\u003cth>日期\u003c/th>\u003cth>修订内容\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>V1.1\u003c/td>\u003ctd>2026-12-02\u003c/td>\u003ctd>按原型交互与规则修订，心愿墙标为 P2。\u003c/td>\u003c/tr>\u003ctr>\u003ctd>V1.2\u003c/td>\u003ctd>2026-12-02\u003c/td>\u003ctd>精简指定模块说明，补充心愿墙有偿标识及圆梦状态规则。\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003c/section>\u003csection id=\"goals\">\u003ch2>一、背景与目标\u003c/h2>\u003cp>本期原型覆盖内容浏览、社区订阅、品茶、个人中心及会员成长。用户可通过首页与视频热词发现内容，通过创作者列表查看更新，并在详情识别付费内容及订阅状态。个人中心集中展示关注、订阅、浏览记录、勋章及会员权益。\u003c/p>\u003c/section>\u003csection id=\"users\">\u003ch2>二、目标用户与使用场景\u003c/h2>\u003cdiv class=\"table-wrap\">\u003ctable>\u003cthead>\u003ctr>\u003cth>用户\u003c/th>\u003cth>场景\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>内容浏览用户\u003c/td>\u003ctd>通过首页和视频热词查找内容，查看详情或回看浏览记录。\u003c/td>\u003c/tr>\u003ctr>\u003ctd>社区用户\u003c/td>\u003ctd>浏览创作者更新，查看付费动态，管理关注和订阅；在帖子详情评论或进入心愿墙。\u003c/td>\u003c/tr>\u003ctr>\u003ctd>创作者\u003c/td>\u003ctd>通过社区统一入口发布长文，查看创作者身份和动态展示。\u003c/td>\u003c/tr>\u003ctr>\u003ctd>会员及签到用户\u003c/td>\u003ctd>查看权益和装扮、签到并完成每日任务。\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003c/section>\u003csection id=\"features\">\u003ch2>三、功能需求与业务规则\u003c/h2>\u003cdiv class=\"table-wrap\">\u003ctable>\u003cthead>\u003ctr>\u003cth>模块\u003c/th>\u003cth>优先级\u003c/th>\u003cth>入口\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>首页\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>首页 → 搜索框／文章列表\u003c/td>\u003c/tr>\u003ctr>\u003ctd>视频列表\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>视频 → 搜索／列表\u003c/td>\u003c/tr>\u003ctr>\u003ctd>普通视频详情\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>视频 → 普通视频详情\u003c/td>\u003c/tr>\u003ctr>\u003ctd>社区帖子详情\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>社区 → 推荐 → 帖子详情\u003c/td>\u003c/tr>\u003ctr>\u003ctd>社区发布\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>社区 → 发帖\u003c/td>\u003c/tr>\u003ctr>\u003ctd>社区订阅列表\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>社区 → 订阅 → 创作者列表\u003c/td>\u003c/tr>\u003ctr>\u003ctd>创作者与普通用户详情\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>社区 → 订阅 → 创作者详情／我的 → 我的关注 → 普通用户详情\u003c/td>\u003c/tr>\u003ctr>\u003ctd>心愿墙\u003c/td>\u003ctd>P2\u003c/td>\u003ctd>社区 → 心愿墙\u003c/td>\u003c/tr>\u003ctr>\u003ctd>品茶与店铺\u003c/td>\u003ctd>P1\u003c/td>\u003ctd>底部导航 → 品茶／品茶 → 店铺推荐 → 店铺详情\u003c/td>\u003c/tr>\u003ctr>\u003ctd>个人中心\u003c/td>\u003ctd>P1\u003c/td>\u003ctd>底部导航 → 我的\u003c/td>\u003c/tr>\u003ctr>\u003ctd>浏览记录\u003c/td>\u003ctd>P1\u003c/td>\u003ctd>我的 → 浏览记录\u003c/td>\u003c/tr>\u003ctr>\u003ctd>我的关注与订阅\u003c/td>\u003ctd>P1\u003c/td>\u003ctd>我的 → 我的关注／我的 → 我的订阅\u003c/td>\u003c/tr>\u003ctr>\u003ctd>会员中心与权益\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>我的 → 会员中心\u003c/td>\u003c/tr>\u003ctr>\u003ctd>勋章墙\u003c/td>\u003ctd>P1\u003c/td>\u003ctd>我的 → 勋章墙\u003c/td>\u003c/tr>\u003ctr>\u003ctd>签到与成长\u003c/td>\u003ctd>P0\u003c/td>\u003ctd>首页／视频 → 签到 → 签到与成长\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cdetails id=\"module-1\" open>\u003csummary>01 · 首页 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>首页 → 搜索框／文章列表\u003c/p>\u003cdl>\u003cdt>首页切换\u003c/dt>\u003cdd>吃瓜和会员精选在同一内容区切换。\u003c/dd>\u003cdt>搜索与列表\u003c/dt>\u003cdd>搜索热词取每日榜单 Top 5 的文章标题，按排名每 3 秒循环轮播一次。列表滚动后右侧出现返回顶部按钮。\u003c/dd>\u003cdt>签到与榜单\u003c/dt>\u003cdd>同列置于顶栏右侧；签到入口显示当天状态。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-2\" open>\u003csummary>02 · 视频列表 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>视频 → 搜索／列表\u003c/p>\u003cdl>\u003cdt>搜索与签到\u003c/dt>\u003cdd>搜索热词取每日榜单 Top 5 的文章标题，按排名每 3 秒循环轮播一次，右上角提供签到。\u003c/dd>\u003cdt>返回顶部\u003c/dt>\u003cdd>列表滚动后右侧出现返回顶部按钮。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-3\" open>\u003csummary>03 · 普通视频详情 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>视频 → 普通视频详情\u003c/p>\u003cdl>\u003cdt>评论\u003c/dt>\u003cdd>支持发送后台配置的表情包，发送后直接展示，无需审核。\u003c/dd>\u003cdt>推荐视频\u003c/dt>\u003cdd>点「换一批」展示下一组，首次按共同标签数倒序选取，同分按列表顺序补齐，浏览完循环。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-4\" open>\u003csummary>04 · 社区帖子详情 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>社区 → 推荐 → 帖子详情\u003c/p>\u003cdl>\u003cdt>媒体\u003c/dt>\u003cdd>9:16 竖屏和 16:9 横屏占位均贴边铺满详情宽度，按对应比例显示。\u003c/dd>\u003cdt>评论\u003c/dt>\u003cdd>点击底部输入栏后展开表情包、图片、视频和发送按钮。表情包由后台配置，发送后直接展示，无需审核。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-5\" open>\u003csummary>05 · 社区发布 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>社区 → 发帖\u003c/p>\u003cdl>\u003cdt>发布场景\u003c/dt>\u003cdd>仅保留发长文场景，沿用原发长文逻辑。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-6\" open>\u003csummary>06 · 社区订阅列表 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>社区 → 订阅 → 创作者列表\u003c/p>\u003cdl>\u003cdt>订阅列表\u003c/dt>\u003cdd>卡片按订阅人数倒序排列。左上角展示最近更新时间并追加「更新」，与视频模块共用规则，依次显示刚刚、N 小时前、N 天前、N 月前或具体日期。点击卡片查看订阅资料。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-7\" open>\u003csummary>07 · 创作者与普通用户详情 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>社区 → 订阅 → 创作者详情\u003c/p>\u003cdl>\u003cdt>付费视频\u003c/dt>\u003cdd>博主设为付费的视频对未订阅用户显示遮罩和锁图标，点击弹出订阅提示。订阅成功后底部显示「已订阅」。\u003c/dd>\u003cdt>状态与范围\u003c/dt>\u003cdd>默认最热，可切换最新、免费。筛选无结果时展示空态，返回时恢复来源页面。\u003c/dd>\u003cdt>动态筛选\u003c/dt>\u003cdd>默认最热，按热度倒序；最新按发布时间倒序；免费只显示公开动态。数量是站内展示数据。\u003c/dd>\u003cdt>扣款与权限\u003c/dt>\u003cdd>确认前展示订阅价和余额，余额不足引导充值。成功后扣币并更新订阅状态；单条解锁只影响该内容。\u003c/dd>\u003c/dl>\u003cp>我的 → 我的关注 → 普通用户详情\u003c/p>\u003cdl>\u003cdt>普通用户\u003c/dt>\u003cdd>展示公开动态和关注操作。\u003c/dd>\u003cdt>公开资料\u003c/dt>\u003cdd>展示头像、昵称、用户 ID、互动指标及公开动态。可关注或取消关注，普通用户无付费订阅入口。\u003c/dd>\u003cdt>状态与范围\u003c/dt>\u003cdd>默认最热，可切换最新、免费。筛选无结果时展示空态；返回保留来源。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-8\" open>\u003csummary>08 · 心愿墙 \u003csmall>P2\u003c/small>\u003c/summary>\u003cp>社区 → 心愿墙\u003c/p>\u003cdl>\u003cdt>交互规则\u003c/dt>\u003cdd>与 H5 心愿墙保持一致。\u003c/dd>\u003cdt>有偿标识\u003c/dt>\u003cdd>由后台配置。启用后，心愿墙列表中的对应心愿展示「有偿」标识。\u003c/dd>\u003cdt>圆梦状态\u003c/dt>\u003cdd>后台为心愿绑定文章 CID 并保存成功后，该心愿状态更新为「已圆梦」。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-9\" open>\u003csummary>09 · 品茶与店铺 \u003csmall>P1\u003c/small>\u003c/summary>\u003cp>底部导航 → 品茶\u003c/p>\u003cdl>\u003cdt>悬浮广告\u003c/dt>\u003cdd>右下角悬浮广告位下移，与其他模块对齐。\u003c/dd>\u003cdt>详情推荐\u003c/dt>\u003cdd>「为您推荐」右侧增加「换一批」按钮。\u003c/dd>\u003cdt>H5 顶栏\u003c/dt>\u003cdd>修复帖子详情顶部导航下方缝隙透光，重点检查夜间模式。\u003c/dd>\u003cdt>帖子列表\u003c/dt>\u003cdd>与店铺内帖子保持相同排列，两列顶端对齐，预留服务类型展示位置。\u003c/dd>\u003cdt>最新上架\u003c/dt>\u003cdd>不同商家穿插展示，避免同一家连续占据列表。\u003c/dd>\u003cdt>无店铺状态\u003c/dt>\u003cdd>未开通店铺时，帖子详情左下角点击店铺显示「该商家暂无店铺」。\u003c/dd>\u003cdt>城市筛选\u003c/dt>\u003cdd>店铺详情默认按定位城市筛选，支持手动切换。后台只可关联当前城市帖子，关联逻辑同步更新。\u003c/dd>\u003cdt>店铺分类与标识\u003c/dt>\u003cdd>店铺详情的分类筛选移除「认证专区」，店名旁移除「官方严选」。\u003c/dd>\u003cdt>店铺封面\u003c/dt>\u003cdd>统一列表和店铺详情封面的尺寸规范。\u003c/dd>\u003cdt>店铺帖子排序\u003c/dt>\u003cdd>延用帖子置顶逻辑，已置顶的帖子排在前面。\u003c/dd>\u003cdt>资料解锁\u003c/dt>\u003cdd>个人资料的详细地址与联系方式合并为一次解锁展示，避免重复解锁。\u003c/dd>\u003cdt>解锁提示\u003c/dt>\u003cdd>解锁后提示联系方式的有效时长及自行保存，下架或超时不退金币。\u003c/dd>\u003cdt>官方认证\u003c/dt>\u003cdd>经官方核实后，店铺或关联帖子才可展示「官方认证」标签。\u003c/dd>\u003cdt>店铺简介\u003c/dt>\u003cdd>店名下方的简介可点击展开完整内容。\u003c/dd>\u003cdt>包养发帖\u003c/dt>\u003cdd>收费方式仅支持按周和按月。\u003c/dd>\u003cdt>会所发帖\u003c/dt>\u003cdd>服务地点不可选上门，服务内容必选。\u003c/dd>\u003cdt>联系方式\u003c/dt>\u003cdd>解锁后文字过长时，提供「查看详情」入口。\u003c/dd>\u003cdt>后台列表\u003c/dt>\u003cdd>移除服务项目、妹子年龄、身高、罩杯四个筛选项。\u003c/dd>\u003c/dl>\u003cp>品茶 → 店铺推荐 → 店铺详情\u003c/p>\u003cdl>\u003cdt>位置选择\u003c/dt>\u003cdd>点击右上角选择位置。\u003c/dd>\u003cdt>介绍展开\u003c/dt>\u003cdd>完整显示时隐藏展开入口，超出三行时可展开查看，支持收起。\u003c/dd>\u003cdt>换一批\u003c/dt>\u003cdd>优先更换为同城市的茶贴。\u003c/dd>\u003cdt>切换与空状态\u003c/dt>\u003cdd>按当前分类和排序重新展示成员；分类无结果显示空态。展开介绍后同页收起，返回保留来源页位置。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-10\" open>\u003csummary>10 · 个人中心 \u003csmall>P1\u003c/small>\u003c/summary>\u003cp>底部导航 → 我的\u003c/p>\u003cdl>\u003cdt>顶部与余额\u003c/dt>\u003cdd>顶部新增昼夜模式切换。金币充值卡展示余额。\u003c/dd>\u003cdt>入口\u003c/dt>\u003cdd>新增浏览记录及勋章墙入口。博主入驻独立为横幅。\u003c/dd>\u003cdt>底部入口\u003c/dt>\u003cdd>投稿活动和求瓜采用图文卡片。\u003c/dd>\u003cdt>导航与余额\u003c/dt>\u003cdd>金币充值打开余额与充值入口；我的社区打开收益和订阅管理。站内金币钱包和创作者收益余额独立展示。\u003c/dd>\u003cdt>装扮与页面状态\u003c/dt>\u003cdd>昵称编辑保存后更新头像旁资料；日夜切换记住本机设置；背包中只允许佩戴已获得的勋章，会员专属色到期后恢复普通展示。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-11\" open>\u003csummary>11 · 浏览记录 \u003csmall>P1\u003c/small>\u003c/summary>\u003cp>我的 → 浏览记录\u003c/p>\u003cdl>\u003cdt>浏览记录\u003c/dt>\u003cdd>新增浏览记录页，含文章、视频、社区、品茶四个 Tab，默认文章。按浏览时间倒序，点击跳转对应详情。\u003c/dd>\u003cdt>记录口径\u003c/dt>\u003cdd>进入内容详情后写入该类型记录；按类型和内容 ID 去重。内容下架或权限变化时按当前内容状态处理。\u003c/dd>\u003cdt>返回与空状态\u003c/dt>\u003cdd>点击记录进入对应内容，返回保留选中分类和浏览位置。无记录展示空态。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-12\" open>\u003csummary>12 · 我的关注与订阅 \u003csmall>P1\u003c/small>\u003c/summary>\u003cp>我的 → 我的关注\u003c/p>\u003cdl>\u003cdt>用户类型\u003c/dt>\u003cdd>展示我关注的原创博主、UP主和普通用户，昵称旁显示对应身份。\u003c/dd>\u003cdt>成长称号\u003c/dt>\u003cdd>成长称号与昵称、身份同一行展示。\u003c/dd>\u003cdt>帖子数据\u003c/dt>\u003cdd>昵称下方显示总帖子数。有未看的帖子时显示「有 N 个内容未看过」。创作者没有作品时显示「暂无数据」。\u003c/dd>\u003c/dl>\u003cp>我的 → 我的订阅\u003c/p>\u003cdl>\u003cdt>订阅身份\u003c/dt>\u003cdd>展示我订阅的原创博主和UP主，昵称旁显示身份勋章和对应成长称号。进入订阅详情后，底部显示「已订阅」。\u003c/dd>\u003cdt>帖子数据\u003c/dt>\u003cdd>昵称下方显示总帖子数。有未看的帖子时显示「有 N 个内容未看过」。创作者没有作品时显示「暂无数据」。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-13\" open>\u003csummary>13 · 会员中心与权益 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>我的 → 会员中心\u003c/p>\u003cdl>\u003cdt>会员身份\u003c/dt>\u003cdd>展示头像、会员头像框、昵称与会员状态。\u003c/dd>\u003cdt>套餐选择\u003c/dt>\u003cdd>支持横滑或点击切换套餐，查看价格、时长和权益对比。\u003c/dd>\u003cdt>时长与权益\u003c/dt>\u003cdd>同套餐续购叠加时长。不同套餐各自计时，有效期间合并可用权益，一方到期后继续使用另一方包含的权益。会员中心展示最晚到期日。\u003c/dd>\u003cdt>会员免广告\u003c/dt>\u003cdd>后台可按套餐配置关联免广告权益。\u003c/dd>\u003cdt>会员 ID 变色\u003c/dt>\u003cdd>后台可针对具体套餐配置颜色值 #RRGGBB。ID 变色适用于我的、用户资料详情、社区发布、文章、视频和社区评论。\u003c/dd>\u003cdt>头像与昵称修改\u003c/dt>\u003cdd>头像与昵称共用每月修改额度。\u003c/dd>\u003cdt>时长叠加\u003c/dt>\u003cdd>以支付成功时间为起点。已有同一权益时，从当前有效期结束继续加购入时长；已过期时从本次支付成功时间重新起算。永久权益保持永久。\u003c/dd>\u003cdt>独立到期\u003c/dt>\u003cdd>不同权益单独记账。会员到期时间取全部权益中最晚的到期日；存在永久权益时显示永久有效。例：月卡还剩 20 天时开通覆盖同一权益的 365 天年卡，该权益还剩 385 天。仅月卡包含的权益仍按原到期日结束。\u003c/dd>\u003cdt>权限校验\u003c/dt>\u003cdd>免广告、ID 变色及专享内容需要在对应权益有效期间使用。前端展示按权益剩余时长更新，权益到期后恢复默认；服务端在访问时重新鉴权。\u003c/dd>\u003cdt>美元套餐配置\u003c/dt>\u003cdd>运营后台逐个美元套餐配置权益、时长、价格和 ID 变色色值。色值接受 #RRGGBB，留空使用默认样式。相同权益按最新有效配置应用，已有永久权益时普通套餐不覆盖其颜色。\u003c/dd>\u003cdt>支付结果\u003c/dt>\u003cdd>服务端以支付单号幂等入账，重复回调只开通一次。支付取消或失败不更新权益，成功后刷新会员状态并显示各项到期时间。原型卡片价格和配置为演示。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-14\" open>\u003csummary>14 · 勋章墙 \u003csmall>P1\u003c/small>\u003c/summary>\u003cp>我的 → 勋章墙\u003c/p>\u003cdl>\u003cdt>消费勋章\u003c/dt>\u003cdd>VIP 勋章和头像框归入消费勋章。按开通的会员类型获得对应装扮，会员到期后不可用。\u003c/dd>\u003cdt>创作勋章\u003c/dt>\u003cdd>新增博主勋章。\u003c/dd>\u003c/dl>\u003c/details>\u003cdetails id=\"module-15\" open>\u003csummary>15 · 签到与成长 \u003csmall>P0\u003c/small>\u003c/summary>\u003cp>首页／视频 → 签到 → 签到与成长\u003c/p>\u003cdl>\u003cdt>深色签到中心\u003c/dt>\u003cdd>经验总览、七次签到和任务中心按操作顺序排列，评审操作收在页底。\u003c/dd>\u003cdt>七日签到\u003c/dt>\u003cdd>七格经验值进度区分已签到、今日和待解锁，首次达成第七次可领取限定头像框。\u003c/dd>\u003cdt>动漫头像与身份勋章\u003c/dt>\u003cdd>使用内联动漫占位头像；勋章紧跟昵称展示，点击等级与勋章可更换。\u003c/dd>\u003cdt>每日任务与活动\u003c/dt>\u003cdd>任务经验、完成进度与领取按钮并排呈现；活动独立分区展示装扮与体验 VIP。\u003c/dd>\u003cdt>签到口径\u003c/dt>\u003cdd>同一账号同一自然日只记一次，签到成功后更新连续进度、经验和入口状态。演示支持切换身份与模拟次日。\u003c/dd>\u003cdt>任务奖励\u003c/dt>\u003cdd>按任务配置校验次数，经验及装扮只领取一次。激励广告需完整播放才累计次数，退出或播放失败不记完成。\u003c/dd>\u003c/dl>\u003c/details>\u003c/section>\u003csection id=\"scope\">\u003ch2>四、范围说明\u003c/h2>\u003cul>\u003cli>本期范围以功能清单与对应原型场景为准。\u003c/li>\u003cli>普通视频详情移除目录和选集。社区发布仅保留原发长文场景。心愿墙沿用 H5 交互规则。\u003c/li>\u003c/ul>\u003c/section>\u003c/main>\u003c/body>\u003c/html>";
+ const prdUrl=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));
+ document.getElementById("open-prd").href=prdUrl;
+}
+</script>
+</body></html>
