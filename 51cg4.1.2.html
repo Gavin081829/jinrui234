@@ -928,9 +928,28 @@ case 'home-channel-more':
 case 'home-promo':
  if(homePromotions[Number(v)]){homePromotion=Number(v);render(false)}break;
 case 'home-feed':
- homeFeatured=v==='featured';render(false);break;
+ if(v==='featured')openVipZone();
+ else{homeFeatured=false;render(false)}
+ break;
 case 'home-featured':
- homeFeatured=true;render(false);break;
+ openVipZone();break;
+case 'vip-zone-claim':
+ if(!vipZoneTrial.claimed&&!memberActive()){
+  saveVipZoneTrial({claimed:true,remaining:VIP_ZONE_FREE_VIEWS});
+  notice('已领取 '+VIP_ZONE_FREE_VIEWS+' 次免费观影机会');
+ }
+ $('dialog').close();render(false);break;
+case 'vip-zone-membership':
+ $('dialog').close();go('member');break;
+case 'vip-zone-rules':
+ showVipZoneRules();break;
+case 'vip-zone-cancel':
+ $('dialog').close();break;
+case 'vip-zone-watch':
+ watchVipZoneVideo(Number(v));break;
+case 'vip-zone-confirm-watch':
+ if($('dialog').open&&$('dialog').querySelector('[data-act="vip-zone-confirm-watch|'+Number(v)+'"]'))watchVipZoneVideo(Number(v),true);
+ break;
 case 'community-publish':
  enterScreen('communityPublish');break;
 case 'publish-preview': {
@@ -977,7 +996,7 @@ case 'home-ranking':
 case 'story':
  if($('dialog').open)$('dialog').close();
  if(page==='history')render(false);
- modal(stories[Number(v)],'<div class="art">51吃瓜 · 内容预览</div><p class="copy">本条内容用于演示详情页和返回交互。</p>');
+ openStoryPreview(Number(v));
  break;
 case 'cities':modal('选择城市',group(['北京','上海','广州','深圳','成都','杭州','南京','重庆'],city,'city'));break;
 
@@ -1681,6 +1700,7 @@ function enterScreen(next){
  backStack.push({page,top:$('screen').scrollTop,tab:state.communityTab,islandTop:$('screen').querySelector('.island-detail-scroll')?.scrollTop});
  go(next);
 }
+function openVideoDetail(id){if(state.video!==id)state.videoLiked=false;state.video=id;videoBatch=0;state.videoDetailTab='简介';track('video',state.video);if(page==='videoDetail')render();else enterScreen('videoDetail')}
 function track(kind,id){
  if(!Number.isSafeInteger(id)||id<0)return;
  const index=historyItems.findIndex(item=>item.kind===kind&&item.id===id);
@@ -1693,7 +1713,7 @@ $('app').addEventListener('click',e=>{
  if(!button)return;
  const [action,value]=button.dataset.act.split('|');
  const actions={
-  'open-video':()=>{if(state.video!==Number(value))state.videoLiked=false;state.video=Number(value);videoBatch=0;state.videoDetailTab='简介';track('video',state.video);if(page==='videoDetail')render();else enterScreen('videoDetail')},
+  'open-video':()=>openVideoDetail(Number(value)),
   'open-post':()=>{postFeedSort='hot';commentSort='hot';state.post=Number(value);track('post',state.post);enterScreen('postDetail')},
   'open-history':()=>{activeHistoryTab=historyTabs[0];enterScreen('history')},
   'history-tab':()=>{
@@ -2450,6 +2470,56 @@ const homeArticles=[
  {id:4,channel:'竞技吃瓜',meta:'51吃瓜官方 · 往期活动',heat:'3.6 万'}
 ];
 let homeChannel=0, homePromotion=0, homeFeatured=false;
+const VIP_ZONE_FREE_VIEWS=3;
+const vipZoneIds=[0,2,3];
+const vipZoneStorage='51chigua-vip-zone-trial-v1';
+function readVipZoneTrial(){
+ try{
+  const data=JSON.parse(localStorage.getItem(vipZoneStorage));
+  if(data?.claimed===true&&Number.isInteger(data.remaining)&&data.remaining>=0&&data.remaining<=Number.MAX_SAFE_INTEGER)return data;
+ }catch{}
+ return {claimed:false,remaining:0};
+}
+let vipZoneTrial=readVipZoneTrial();
+function saveVipZoneTrial(state){
+ vipZoneTrial=state;
+ try{localStorage.setItem(vipZoneStorage,JSON.stringify(state))}catch{}
+}
+function vipZonePrompt(exhausted=false){
+ const message=exhausted?'您的观影次数已用完，开通 VIP 可畅看专区。':'该模块为会员专区，普通用户可领取 '+VIP_ZONE_FREE_VIEWS+' 次免费观影机会。';
+ const secondary=exhausted?btn('取消','vip-zone-cancel','outline-pink'):btn('立即领取','vip-zone-claim','outline-pink');
+ modal(exhausted?'观影次数已用完':'会员专区',`<div class="pad vip-zone-dialog"><p>${message}</p><div class="vip-zone-dialog-actions">${secondary}${btn(exhausted?'开通会员':'开通VIP','vip-zone-membership','rose')}</div></div>`);
+}
+function showVipZoneRules(){
+ modal('会员专区规则',`<div class="pad vip-zone-dialog"><ul class="vip-zone-rules-list">
+ <li>普通用户可领取 ${VIP_ZONE_FREE_VIEWS} 次免费观影机会，仅可领取一次。</li>
+ <li>点击「立即观看」后扣除 1 次，关闭提示或取消不扣次数。</li>
+ <li>免费次数用完后可开通 VIP。VIP 用户可畅看专区，不扣免费次数。</li>
+ </ul></div>`);
+}
+function openVipZone(){
+ homeFeatured=true;
+ render();
+ if(!memberActive()&&!vipZoneTrial.claimed)vipZonePrompt();
+}
+function openStoryPreview(id){
+ modal(stories[id],'<div class="art">51吃瓜 · 内容预览</div><p class="copy">本条内容用于演示详情页和返回交互。</p>');
+}
+function watchVipZoneVideo(id,confirmed=false){
+ if(!vipZoneIds.includes(id))return;
+ if(!memberActive()){
+  if(!vipZoneTrial.claimed){vipZonePrompt();return}
+  if(vipZoneTrial.remaining===0){vipZonePrompt(true);return}
+  if(!confirmed){
+   modal('观看提示',`<div class="pad vip-zone-dialog"><p>观看当前影片需要消耗 1 次观影机会，开通 VIP 畅看专区。</p><div class="vip-zone-dialog-actions">${btn('立即观看','vip-zone-confirm-watch|'+id,'outline-pink')}${btn('开通VIP','vip-zone-membership','rose')}</div></div>`);
+   return;
+  }
+  saveVipZoneTrial({...vipZoneTrial,remaining:vipZoneTrial.remaining-1});
+ }
+ if($('dialog').open)$('dialog').close();
+ track('story',id);
+ openStoryPreview(id);
+}
 let videoChannel=0, videoSort=0;
 const videoChannels=['推荐','短剧','精选','都市故事','幕后花絮'];
 const videoSorts=['最新更新','本周最热','最多观看','十分钟以上'];
@@ -2473,11 +2543,11 @@ newPages.video=()=>{
   <div class="pad">${ids.length?videoGrid(ids):'<p class="muted">暂无符合条件的视频</p>'}</div>
  </section>`;
 };
-function homeArticleCard(item){
+function homeArticleCard(item,featured=false){
  const cover=item.id===officialArticleIndex?officialHistoryArticle.cover:media.covers[item.id%media.covers.length];
  const stats=item.id===officialArticleIndex?officialHistoryArticle.stats:[item.heat,['560','1.5千','832','312'][item.id],['1.2千','4.6千','2.4千','960'][item.id]];
  const metadata=item.id===officialArticleIndex?officialHistoryArticle.meta:`${item.meta.split(' · ')[0]} · 2026年11月27日 · ${item.channel} · ${['影视资讯','热点速览','片单推荐','原创手记'][item.id]}`;
- return `<article class="feed-home-article">${btn(`${graphic(cover)}${item.id===1?'<span class="feed-hot">'+icon('flame')+'热门</span>':''}<span class="feed-article-copy"><strong>${escapeText(stories[item.id])}</strong><small>${metadata}</small><small class="feed-stats">${['eye','chat','heart'].map((id,i)=>`<span aria-label="${['浏览','评论','点赞'][i]} ${stats[i]}">${icon(id)} ${stats[i]}</span>`).join('')}</small></span>`,'story|'+item.id,'feed-article-link')}<button type="button" class="feed-article-share" data-act="share-home-article|${item.id}" aria-label="分享文章">${softIcon('share')}</button></article>`;
+ return `<article class="feed-home-article">${btn(`${graphic(cover)}${featured?'<span class="vip-zone-badge"><b>VIP</b><span>专享</span></span>':''}${item.id===1?'<span class="feed-hot">'+icon('flame')+'热门</span>':''}<span class="feed-article-copy"><strong>${escapeText(stories[item.id])}</strong><small>${metadata}</small><small class="feed-stats">${['eye','chat','heart'].map((id,i)=>`<span aria-label="${['浏览','评论','点赞'][i]} ${stats[i]}">${icon(id)} ${stats[i]}</span>`).join('')}</small></span>`,(featured?'vip-zone-watch|':'story|')+item.id,'feed-article-link')}<button type="button" class="feed-article-share" data-act="share-home-article|${item.id}" aria-label="分享文章">${softIcon('share')}</button></article>`;
 }
 function homeSearchResults(query){
  const items=query?homeArticles.filter(x=>(stories[x.id]+' '+x.channel).toLowerCase().includes(query.toLowerCase())):homeArticles;
@@ -2489,13 +2559,13 @@ newPages.homeSearch=()=>`${pageTitle('搜索')}<section class="pad feed-search-p
 newPages.home=()=>{
  const promo=homePromotions[homePromotion];
  const channel=homeChannels[homeChannel];
- const articles=homeArticles.filter(item=>homeFeatured?[0,2,3].includes(item.id):homeChannel===0||item.channel===channel);
+ const articles=homeArticles.filter(item=>homeFeatured?vipZoneIds.includes(item.id):homeChannel===0||item.channel===channel);
  return `<div class="feed-home">
  <div class="feed-sticky-header"><header class="feed-home-top">
   <div class="feed-home-brand">
    <div class="home-switch" role="group" aria-label="首页内容">
     <button type="button" data-act="home-feed|all" aria-pressed="${!homeFeatured}">吃瓜</button>
-    <button type="button" data-act="home-feed|featured" aria-pressed="${homeFeatured}">会员精选</button>
+    <button type="button" data-act="home-feed|featured" aria-pressed="${homeFeatured}">会员专区</button>
    </div>
    <div class="feed-top-tools">
     ${checkinButton()}
@@ -2509,7 +2579,10 @@ newPages.home=()=>{
   ${btn(`<span class="feed-promo-copy"><small>广告</small><strong>${promo.title}</strong><span>${promo.subtitle}</span><b>查看详情 ›</b></span><span class="feed-promo-art" aria-hidden="true">${icon('spark')}</span>`,promo.action,'feed-promo '+promo.tone)}
   <div class="feed-promo-pages" aria-label="广告切换">${homePromotions.map((item,index)=>`<button type="button" data-act="home-promo|${index}" aria-label="${item.title}" aria-pressed="${index===homePromotion}"><span></span></button>`).join('')}</div>
  </section>
- <section class="feed-home-news" aria-label="文章列表">${articles.map(homeArticleCard).join('')}</section>
+ <section class="feed-home-news" aria-label="${homeFeatured?'会员专区内容':'文章列表'}">
+  ${homeFeatured?`<div class="vip-zone-list-heading"><h2>会员专区</h2>${btn('规则说明','vip-zone-rules','vip-zone-rules-button')}</div>`:''}
+  ${articles.map(item=>homeArticleCard(item,homeFeatured)).join('')}
+ </section>
  </div>`;
 };
 $('screen').addEventListener('input',event=>{
@@ -3086,7 +3159,8 @@ reviewScenarios.push(
  {id:'post-detail',title:'社区详情',path:'社区 → 帖子详情',open(){state.post=1;commentSort='hot';enterScreen('postDetail')},notes:[]},
  {id:'video-detail',title:'视频详情',path:'视频 → 视频详情',open(){state.video=0;videoBatch=0;state.videoDetailTab='简介';enterScreen('videoDetail')},notes:[]}
 );
-const orderedScenes=['home','video-feed','video-detail','subscriptions','subscription-profile','regular-profile','post-detail','community-publish','wish-wall','growth','tea','shop','profile','member','history','backpack','my-follows','my-subscriptions'];
+reviewScenarios.push({id:'vip-zone',title:'会员专区',path:'首页 → 会员专区 → 领取观影机会 → 内容详情',open(){page='home';openVipZone()},notes:[['领取与试看','普通用户可领取免费观影机会，次数支持配置，原型默认 3 次。点击「立即观看」后扣除 1 次并进入内容详情，VIP 不扣次数。'],['次数用完','点击内容弹出开通会员提示，可取消或进入会员中心。']]});
+const orderedScenes=['home','vip-zone','video-feed','video-detail','subscriptions','subscription-profile','regular-profile','post-detail','community-publish','wish-wall','growth','tea','shop','profile','member','history','backpack','my-follows','my-subscriptions'];
 reviewScenarios.sort((a,b)=>orderedScenes.indexOf(a.id)-orderedScenes.indexOf(b.id));
 const conciseSceneNotes={
  tea:[["悬浮广告", "右下角悬浮广告位下移，与其他模块对齐。"], ["详情推荐", "「为您推荐」右侧增加「换一批」按钮。"], ["H5 顶栏", "修复帖子详情顶部导航下方缝隙透光，重点检查夜间模式。"], ["帖子列表", "与店铺内帖子保持相同排列，两列顶端对齐，预留服务类型展示位置。"], ["最新上架", "不同商家穿插展示，避免同一家连续占据列表。"], ["无店铺状态", "未开通店铺时，帖子详情左下角点击店铺显示「该商家暂无店铺」。"], ["城市筛选", "店铺详情默认按定位城市筛选，支持手动切换。后台只可关联当前城市帖子，关联逻辑同步更新。"], ["店铺分类与标识", "店铺详情的分类筛选移除「认证专区」，店名旁移除「官方严选」。"], ["店铺封面", "统一列表和店铺详情封面的尺寸规范。"], ["店铺帖子排序", "延用帖子置顶逻辑，已置顶的帖子排在前面。"], ["资料解锁", "个人资料的详细地址与联系方式合并为一次解锁展示，避免重复解锁。"], ["解锁提示", "解锁后提示联系方式的有效时长及自行保存，下架或超时不退金币。"], ["官方认证", "经官方核实后，店铺或关联帖子才可展示「官方认证」标签。"], ["店铺简介", "店名下方的简介可点击展开完整内容。"], ["包养发帖", "收费方式仅支持按周和按月。"], ["会所发帖", "服务地点不可选上门，服务内容必选。"], ["联系方式", "解锁后文字过长时，提供「查看详情」入口。"], ["后台列表", "移除服务项目、妹子年龄、身高、罩杯四个筛选项。"]],
@@ -4634,4 +4708,18 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
  document.getElementById("open-prd").href=prdUrl;
 }
 </script>
+<style>
+#app .vip-zone-badge{position:absolute;top:6px;left:6px;z-index:1;display:inline-flex;align-items:center;overflow:hidden;background:#ffe29e;color:#3b240b;border-radius:5px;font-size:11px;font-weight:800}
+.vip-zone-badge b{background:#69451c;color:#fff3d0;padding:3px 5px;line-height:1.4}
+.vip-zone-badge>span{padding:3px 6px;line-height:1.4}
+.vip-zone-list-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:0 3px}
+.vip-zone-list-heading h2{margin:0;font-size:15px}
+#app .vip-zone-rules-button{min-height:32px;padding:4px 10px;color:#ffdb94;font-size:12px}
+.vip-zone-rules-list{margin:0;padding-left:20px;line-height:1.6}
+.vip-zone-rules-list li+li{margin-top:8px}
+#app>#dialog.sheet:has(.vip-zone-dialog){inset:0;margin:auto;width:min(330px,calc(100% - 32px));height:fit-content;min-height:0;border-radius:20px}
+.vip-zone-dialog p{line-height:1.6;margin:0 0 16px}
+.vip-zone-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vip-zone-dialog-actions button{min-height:40px}
+</style>
 </body></html>
