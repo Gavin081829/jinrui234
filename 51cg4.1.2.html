@@ -943,8 +943,8 @@ case 'vip-zone-membership':
  $('dialog').close();go('member');break;
 case 'vip-zone-rules':
  showVipZoneRules();break;
-case 'vip-zone-cancel':
- $('dialog').close();break;
+case 'vip-zone-invite':
+ $('dialog').close();enterScreen('inviteFriends');break;
 case 'vip-zone-watch':
  watchVipZoneVideo(Number(v));break;
 case 'vip-zone-confirm-watch':
@@ -2133,7 +2133,9 @@ function resumeDrama(id){
  if($('dialog').open)$('dialog').close();
  if(page==='dramaPlayer')render(false);else enterScreen('dramaPlayer');
 }
-newPages.inviteFriends=()=>`${pageTitle('邀请好友')}<section class="pad invite-page"><h2>邀请好友，一起追剧</h2><p class="muted">${escapeText(dramaNames[drama.id])}</p><div class="card copy"><p>邀请文案</p><p>我正在看《${escapeText(dramaNames[drama.id])}》，一起来追剧。</p>${btn('复制邀请文案','copy-invite','rose wide')}</div></section>`;
+const isVipZoneInvite=()=>homeFeatured&&backStack.at(-1)?.page==='home';
+const inviteCopy=()=>isVipZoneInvite()?'我在 51吃瓜会员专区发现了好内容，邀请你一起来看。':'我正在看《'+dramaNames[drama.id]+'》，一起来追剧。';
+newPages.inviteFriends=()=>`${pageTitle('邀请好友')}<section class="pad invite-page"><h2>${isVipZoneInvite()?'邀请好友免费看':'邀请好友，一起追剧'}</h2><p class="muted">${isVipZoneInvite()?'会员专区':escapeText(dramaNames[drama.id])}</p><div class="card copy"><p>邀请文案</p><p>${escapeText(inviteCopy())}</p>${btn('复制邀请文案','copy-invite','rose wide')}</div></section>`;
 const renderBeforeHistory=render;
 render=function(reset=true){
  persistDramaHistory();
@@ -2149,7 +2151,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)persistDram
 window.addEventListener('pagehide',persistDramaHistory);
 $('app').addEventListener('click',async event=>{
  if(!event.target.closest('[data-act="copy-invite"]'))return;
- try{await navigator.clipboard.writeText('我正在看《'+dramaNames[drama.id]+'》，一起来追剧。');notice('邀请文案已复制')}catch{notice('请长按上方邀请文案复制')}
+ try{await navigator.clipboard.writeText(inviteCopy());notice('邀请文案已复制')}catch{notice('请长按上方邀请文案复制')}
 });
 
 const trialState={completed:new Set(),unlockAndPlay:false};
@@ -2486,13 +2488,13 @@ function saveVipZoneTrial(state){
  try{localStorage.setItem(vipZoneStorage,JSON.stringify(state))}catch{}
 }
 function vipZonePrompt(exhausted=false){
- const message=exhausted?'您的观影次数已用完，开通 VIP 可畅看专区。':'该模块为会员专区，普通用户可领取 '+VIP_ZONE_FREE_VIEWS+' 次免费观影机会。';
- const secondary=exhausted?btn('取消','vip-zone-cancel','outline-pink'):btn('立即领取','vip-zone-claim','outline-pink');
+ const message=exhausted?'您的观影次数已用完，开通 VIP 可畅看专区。':'该模块为会员专区，符合有效注册条件的普通用户可领取 '+VIP_ZONE_FREE_VIEWS+' 次免费观影机会。';
+ const secondary=exhausted?btn('邀请好友免费看','vip-zone-invite','outline-pink'):btn('立即领取','vip-zone-claim','outline-pink');
  modal(exhausted?'观影次数已用完':'会员专区',`<div class="pad vip-zone-dialog"><p>${message}</p><div class="vip-zone-dialog-actions">${secondary}${btn(exhausted?'开通会员':'开通VIP','vip-zone-membership','rose')}</div></div>`);
 }
 function showVipZoneRules(){
  modal('会员专区规则',`<div class="pad vip-zone-dialog"><ul class="vip-zone-rules-list">
- <li>普通用户可领取 ${VIP_ZONE_FREE_VIEWS} 次免费观影机会，仅可领取一次。</li>
+ <li>符合有效注册条件的普通用户可领取 ${VIP_ZONE_FREE_VIEWS} 次免费观影机会，仅可领取一次。</li>
  <li>点击「立即观看」后扣除 1 次，关闭提示或取消不扣次数。</li>
  <li>免费次数用完后可开通 VIP。VIP 用户可畅看专区，不扣免费次数。</li>
  </ul></div>`);
@@ -3159,7 +3161,7 @@ reviewScenarios.push(
  {id:'post-detail',title:'社区详情',path:'社区 → 帖子详情',open(){state.post=1;commentSort='hot';enterScreen('postDetail')},notes:[]},
  {id:'video-detail',title:'视频详情',path:'视频 → 视频详情',open(){state.video=0;videoBatch=0;state.videoDetailTab='简介';enterScreen('videoDetail')},notes:[]}
 );
-reviewScenarios.push({id:'vip-zone',title:'会员专区',path:'首页 → 会员专区 → 领取观影机会 → 内容详情',open(){page='home';openVipZone()},notes:[['领取与试看','普通用户可领取免费观影机会，次数支持配置，原型默认 3 次。点击「立即观看」后扣除 1 次并进入内容详情，VIP 不扣次数。'],['领取去重','同一 IP 或同一设备只可成功领取一次免费观影机会。领取成功后，在同一设备重新注册账号，或使用同一 IP 下的新账号，仍无法重复领取。点击「立即领取」时，服务端按设备 ID 和请求 IP 校验，任一项已有领取记录即提示「您已领取过免费观影机会」。重复领取不影响已领取的剩余次数。'],['次数用完','点击内容弹出开通会员提示，可取消或进入会员中心。']]});
+reviewScenarios.push({id:'vip-zone',title:'会员专区',path:'首页 → 会员专区 → 领取观影机会 → 内容详情',open(){page='home';openVipZone()},notes:[['领取与试看','普通用户可领取免费观影机会，次数支持配置，原型默认 3 次。点击「立即观看」后扣除 1 次并进入内容详情，VIP 不扣次数。'],['注册与领取','用户完成注册后，可申请领取免费观影次数。服务端以注册时记录的 IP 和设备号判断是否为有效注册，两项均未命中已有有效注册记录时，才具备领取资格。同一 IP 或同一设备下重新注册，不计为新的有效注册。点击「立即领取」时，服务端校验账号领取资格及领取记录。符合条件且未领取的账号发放配置次数，已领取的账号提示「您已领取过免费观影机会」，原有剩余次数不受影响。'],['次数用完','点击内容弹出开通会员提示，可邀请好友或进入会员中心。']]});
 const orderedScenes=['home','vip-zone','video-feed','video-detail','subscriptions','subscription-profile','regular-profile','post-detail','community-publish','wish-wall','growth','tea','shop','profile','member','history','backpack','my-follows','my-subscriptions'];
 reviewScenarios.sort((a,b)=>orderedScenes.indexOf(a.id)-orderedScenes.indexOf(b.id));
 const conciseSceneNotes={
