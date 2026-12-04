@@ -3159,7 +3159,7 @@ reviewScenarios.push(
  {id:'post-detail',title:'社区详情',path:'社区 → 帖子详情',open(){state.post=1;commentSort='hot';enterScreen('postDetail')},notes:[]},
  {id:'video-detail',title:'视频详情',path:'视频 → 视频详情',open(){state.video=0;videoBatch=0;state.videoDetailTab='简介';enterScreen('videoDetail')},notes:[]}
 );
-reviewScenarios.push({id:'vip-zone',title:'会员专区',path:'首页 → 会员专区 → 领取观影机会 → 内容详情',open(){page='home';openVipZone()},notes:[['领取与试看','普通用户可领取免费观影机会，次数支持配置，原型默认 3 次。点击「立即观看」后扣除 1 次并进入内容详情，VIP 不扣次数。'],['次数用完','点击内容弹出开通会员提示，可取消或进入会员中心。']]});
+reviewScenarios.push({id:'vip-zone',title:'会员专区',path:'首页 → 会员专区 → 领取观影机会 → 内容详情',open(){page='home';openVipZone()},notes:[['领取与试看','普通用户可领取免费观影机会，次数支持配置，原型默认 3 次。点击「立即观看」后扣除 1 次并进入内容详情，VIP 不扣次数。'],['领取去重','同一 IP 或同一设备只可成功领取一次免费观影机会。领取成功后，在同一设备重新注册账号，或使用同一 IP 下的新账号，仍无法重复领取。点击「立即领取」时，服务端按设备 ID 和请求 IP 校验，任一项已有领取记录即提示「您已领取过免费观影机会」。重复领取不影响已领取的剩余次数。'],['次数用完','点击内容弹出开通会员提示，可取消或进入会员中心。']]});
 const orderedScenes=['home','vip-zone','video-feed','video-detail','subscriptions','subscription-profile','regular-profile','post-detail','community-publish','wish-wall','growth','tea','shop','profile','member','history','backpack','my-follows','my-subscriptions'];
 reviewScenarios.sort((a,b)=>orderedScenes.indexOf(a.id)-orderedScenes.indexOf(b.id));
 const conciseSceneNotes={
