@@ -202,9 +202,9 @@ body:not(.h5-view) .footer-groups summary{display:none}
 .h5-view .footer-contact dt{color:#c9c4d2;white-space:nowrap}
 .h5-view .footer-contact dd{margin:0;min-width:0;font-weight:650}
 .h5-view .footer-contact dd a{overflow-wrap:anywhere;color:#ffa2c1}
-.h5-view .footer-groups{grid-template-columns:1fr;gap:0;border:1px solid #333647;border-radius:11px;background:#191b26}
-.h5-view .footer-groups details+details{border-top:1px solid #333647}
-.h5-view .footer-groups summary{padding:9px 11px}
+.h5-view .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:0;border:1px solid #333647;border-radius:11px;background:#191b26}
+.h5-view .footer-groups details+details{border-left:1px solid #333647}
+.h5-view .footer-groups summary{padding:9px 10px;white-space:nowrap}
 .h5-view .footer-groups summary::after{float:right;content:'⌄'}
 .h5-view .footer-groups details[open] summary::after{content:'⌃'}
 .h5-view .footer-groups ul{padding:0 11px 8px}
