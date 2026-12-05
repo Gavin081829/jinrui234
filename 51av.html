@@ -170,9 +170,8 @@ body.web-version-2 .notice-icon{display:none}
 .h5-view .bar .h5-search-toggle{display:grid;place-items:center;border:0;background:none;width:29px;height:31px;padding:0;flex:none}
 .h5-view .bar #search{display:none}
 .h5-view .mobile-search-open .bar #search{position:absolute;display:flex;left:0;right:0;top:100%;z-index:2;background:#222431;box-shadow:0 6px 16px #0007}
-.h5-view.home-list #grid>.card:nth-child(n+7),.h5-view #popular-grid>.card:nth-child(n+7),.h5-view #rec-grid>.card:nth-child(n+7){display:none}
-body:not(.h5-view) #popular-grid>.card:nth-child(n+5){display:none}
-.h5-view #recent-ads img:nth-child(n+4),.h5-view #popular-ads img:nth-child(n+4),.h5-view #rec-ads img:nth-child(n+4){display:none}
+.h5-view.home-list #grid>.card:nth-child(n+7),.h5-view #rec-grid>.card:nth-child(n+7){display:none}
+:is(#recent-ads,#popular-ads,#rec-ads) img:nth-child(n+5){display:none}
 #app-directory{padding:24px 0 36px;min-height:42vh}#app-directory h1{margin:0 0 24px;font-size:24px}
 .site-footer{background:#10121b;border-top:1px solid #242633;padding:30px 0 34px}
 .footer-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,auto);gap:20px 36px;max-width:1050px}
@@ -202,8 +201,7 @@ body:not(.h5-view) .footer-groups summary{display:none}
 .h5-view .footer-contact dt{color:#c9c4d2;white-space:nowrap}
 .h5-view .footer-contact dd{margin:0;min-width:0;font-weight:650}
 .h5-view .footer-contact dd a{overflow-wrap:anywhere;color:#ffa2c1}
-.h5-view .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:0;border:1px solid #333647;border-radius:11px;background:#191b26}
-.h5-view .footer-groups details+details{border-left:1px solid #333647}
+.h5-view .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:0}
 .h5-view .footer-groups summary{padding:9px 10px;white-space:nowrap}
 .h5-view .footer-groups summary::after{float:right;content:'⌄'}
 .h5-view .footer-groups details[open] summary::after{content:'⌃'}
@@ -297,8 +295,15 @@ body:not(.h5-view) .footer-groups summary{display:none}
   <p>点击顶栏「精品 App」进入独立页面。页面沿用原站长推荐的应用网格，图标在上、名称在下，Web 每行 10 个，H5 每行 5 个，超出自动换行。应用入口统一在该页展示。</p>
   <p><strong>验收</strong> Web 和 H5 都可从顶栏进入，地址可直接定位该页。从页面点击 Logo 可回到首页「全部」。正式应用链接由运营提供，原型点击展示待配置提示。</p></article>
   <article><h2>页脚优化</h2>
-  <p>沿用 51AV Logo、最新地址、永久入口、官方邮箱和社交入口。Web 直接展示次级链接。H5 将 Logo 和联系方式收纳在品牌卡片内，「关于」「政策」「其他」各自独立折叠，默认收起。</p>
+  <p>沿用 51AV Logo、最新地址、永久入口、官方邮箱和社交入口。Web 直接展示次级链接。H5 将 Logo 和联系方式收纳在品牌卡片内，「关于」「政策」「其他」同排显示，默认全部收起；展开一栏时自动收起其他栏。</p>
   <p><strong>验收</strong> H5 各栏可独立展开或收起。Web 和 H5 的版权文案在页脚最底部独占一行并居中，51AV 字样加粗。</p></article>
+  <article><h2>首页模块配置</h2>
+  <ul>
+    <li><strong>首页模块</strong> 「最近更新」「本周热门」「为你推荐」均支持后台配置。可设置展示名称、启停、排序、内容来源、展示数量及适用端。</li>
+    <li><strong>模块广告位</strong> 每个模块独立配置下方横幅，可设置素材、跳转地址、顺序、启用状态、投放时段及适用端。Web 每行两张，最多两行；H5 每行一张，最多四行。没有有效素材时不占位。</li>
+    <li><strong>分类</strong> 后台支持新增和编辑分类，配置展示名称、关联的内容分类、顺序、启停及适用端。分类 Tab 与点击后的列表使用同一分类配置。</li>
+  </ul>
+  <p><strong>验收</strong> 发布后，模块和分类按对应端的启停及排序展示；广告只出现在所属模块下方，分类导航下方无首页广告。</p></article>
   <article><h2>注册与登录</h2>
   <ul><li>用户名为 6–11 位英文字母或数字，纯字母、纯数字或混合均可。</li><li>密码至少 6 个字符，无字符组合要求。确认密码须与密码一致。</li><li>注册时校验用户名是否已存在。用户名已被使用时，提示「该用户名已被使用，请更换用户名」。</li></ul></article>
 </section>
@@ -310,8 +315,8 @@ body:not(.h5-view) .footer-groups summary{display:none}
   </div>
   <div class="footer-right">
     <div class="footer-groups" id="footer-links">
-      <details open><summary>关于</summary><ul><li><button>商务合作</button></li><li><button>回家的路</button></li><li><button>关于我们</button></li><li><button>2257A</button></li></ul></details>
-      <details open><summary>政策</summary><ul><li><button>特别声明</button></li><li><button>使用条款</button></li><li><button>报告捐赠</button></li></ul></details>
+      <details open><summary>关于</summary><ul><li><button>商务合作</button></li><li><button>回家的路</button></li></ul></details>
+      <details open><summary>政策</summary><ul><li><button>关于我们</button></li><li><button>特别声明</button></li></ul></details>
       <details open><summary>其他</summary><ul><li><button>常见问题</button></li><li><button>联系我们</button></li></ul></details>
     </div>
     <div class="footer-social">
@@ -578,7 +583,7 @@ function jump(){
   byId('content').scrollIntoView({block:'start'});
 }
 categories.forEach(category=>byId('rail').append(button(category,()=>{selectCategory(category);jump()},'chip')));
-byId('popular-grid').replaceChildren(...entries.slice().reverse().slice(0,6).map(card));
+byId('popular-grid').replaceChildren(...entries.filter(entry=>entry.category!=='AV影评').reverse().slice(0,8).map(card));
 render();
 const rail = byId('rail');
 let dragStart = null;
@@ -849,7 +854,15 @@ function setPreview(){
     const groups=byId('footer-links');
     if(groups.dataset.layout!==(h5?'h5':'web')){
       groups.dataset.layout=h5?'h5':'web';
-      [...groups.children].forEach(group=>{group.open=!h5});
+      [...groups.children].forEach(group=>{
+        if(h5){
+          group.open=false;
+          group.setAttribute('name','h5-footer-sections');
+        }else{
+          group.removeAttribute('name');
+          group.open=true;
+        }
+      });
     }
   }
   const web=!h5&&!prd;
