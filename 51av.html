@@ -309,6 +309,16 @@ body.pc-version-2{background:#10111a;--pc-sidebar:clamp(174px,15vw,218px)}
 @media(max-width:525px){.pc-version-2 .pc-utility{padding:7px 8px;gap:6px 9px}.pc-version-2 .pc-utility .brand{padding:0}.pc-version-2 .pc-utility #search{flex:1 1 110px;margin-inline-start:6px}.pc-utility #apps{font-size:11px}}
 
 @media(min-width:851px){.web-version-2 .bar #search{max-width:620px;flex-basis:510px}}
+
+.h5-view #popular-grid>.card:nth-child(n+7),.h5-view .home-channel .grid>.card:nth-child(n+7){display:none}
+.h5-view .home-channel-ads img:nth-child(n+3){display:none}
+body:not(.h5-view) .site-footer{padding-block:20px 22px}
+body:not(.h5-view) .site-footer .footer-layout{gap:12px 26px}
+body:not(.h5-view) .footer-contact dl{margin-top:7px}
+body:not(.h5-view) .footer-social{margin-top:10px}
+body:not(.h5-view) .footer-copyright{padding-top:8px}
+
+.h5-view .home-channel .web-sample-card{display:none}
 </style></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
@@ -367,6 +377,7 @@ body.pc-version-2{background:#10111a;--pc-sidebar:clamp(174px,15vw,218px)}
   <div class="grid" id="rec-grid"></div><p class="sr-only" id="rec-status" role="status"></p>
 </section>
 <div class="wrap ads" id="rec-ads" aria-label="推荐下方广告"></div>
+<div id="home-channel-sections"></div>
 </main>
 <section class="wrap section webmaster" id="app-directory" aria-labelledby="webmaster-title" hidden><h1 id="webmaster-title" tabindex="-1">精品 App</h1><div class="webmaster-grid" id="webmaster-grid">
 <button type="button"><img src="data:image/webp;base64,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" alt="" loading="lazy"><span>33直播</span></button>
@@ -621,7 +632,7 @@ function renderPagination(total){
 function render(){
   const listing=Boolean(state.query)||state.category!=='全部';
   document.body.classList.toggle('home-list',!listing);
-  let matches=(listing?categoryEntries:entries).filter(entry=>{
+  let matches=(listing?categoryEntries:entries.filter(entry=>entry.category!=='AV影评')).filter(entry=>{
     const sameCategory=['全部','最近更新','本周热门'].includes(state.category)||entry.category===state.category||(state.category==='剧情精选'&&entry.code==='PAKO-015');
     return sameCategory&&normalize([entry.title,entry.code,entry.category].join(' ')).includes(normalize(state.query));
   });
@@ -642,7 +653,7 @@ function render(){
   byId('empty').hidden=matches.length>0;
   byId('pagination').hidden=!listing||!matches.length;
   if(!byId('pagination').hidden) renderPagination(pageCount);
-  ['homepage-hero','recent-ads','popular','popular-ads','recommendations','rec-ads'].forEach(id=>{byId(id).hidden=listing});
+  ['homepage-hero','recent-ads','popular','popular-ads','recommendations','rec-ads','home-channel-sections'].forEach(id=>{byId(id).hidden=listing});
   byId('category-ads').hidden=!listing;
   byId('more-recent').hidden=listing;
   [...byId('rail').children].forEach(el=>el.setAttribute('aria-pressed',!state.query&&el.textContent===state.category));
@@ -723,6 +734,49 @@ categories.forEach((category,index)=>{
   byId('rail').append(chip);
 });
 byId('popular-grid').replaceChildren(...entries.filter(entry=>entry.category!=='AV影评').reverse().slice(0,8).map(card));
+const homeChannels=[
+  ['中文字幕','中文字幕'],
+  ['无码高清','无码影片'],
+  ['国产精品','国产专区'],
+  ['AI短剧','AI精品']
+];
+homeChannels.forEach(([title,category],index)=>{
+  const section=document.createElement('section');
+  section.className='wrap section home-channel';
+  const header=document.createElement('div');
+  header.className='section-head';
+  const heading=document.createElement('h2');
+  heading.textContent=title;
+  header.append(heading,button('查看更多 ›',()=>{selectCategory(category);jump()}));
+  const grid=document.createElement('div');
+  grid.className='grid';
+  const featured=categoryEntries.filter(entry=>entry.category===category).slice(0,8);
+  grid.append(...featured.map(card));
+  if(featured.length<8){
+    const sampleCovers=entries.filter(entry=>entry.category!==category&&entry.category!=='AV影评');
+    for(let slot=featured.length;slot<8;slot++){
+      const sample=card({
+        title:title+' · 示例影片 '+String(slot+1).padStart(2,'0'),
+        category:'示例素材',
+        image:sampleCovers[(slot-featured.length+index)%sampleCovers.length].image
+      });
+      sample.classList.add('web-sample-card');
+      grid.append(sample);
+    }
+  }
+  section.append(header,grid);
+  const ads=document.createElement('div');
+  ads.className='wrap ads home-channel-ads';
+  ads.setAttribute('aria-label',title+'下方广告');
+  for(let slot=0;slot<4;slot++){
+    const image=document.createElement('img');
+    image.src=adImages[(slot+index)%adImages.length];
+    image.alt='广告 '+(slot+1);
+    image.loading='lazy';
+    ads.append(image);
+  }
+  byId('home-channel-sections').append(section,ads);
+});
 render();
 const rail = byId('rail');
 let dragStart = null;
