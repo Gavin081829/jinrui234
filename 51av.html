@@ -206,10 +206,113 @@ body:not(.h5-view) .footer-groups summary{display:none}
 .h5-view .footer-groups summary::after{float:right;content:'⌄'}
 .h5-view .footer-groups details[open] summary::after{content:'⌃'}
 .h5-view .footer-groups ul{padding:0 11px 8px}
+
+body.pc-version-2{--pc-sidebar:clamp(176px,17vw,238px);--pc-preview-bar:36px}
+.pc-version-2 .preview-switch{position:sticky;top:0;z-index:8;min-height:var(--pc-preview-bar);align-items:center}
+.pc-version-2>header{position:fixed;inset:var(--pc-preview-bar) auto 0 0;width:var(--pc-sidebar);overflow:auto;overscroll-behavior:contain;background:#161823;border-right:1px solid #303242;z-index:7}
+.pc-version-2>header .bar{width:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:0;padding:16px 14px 10px}
+.pc-version-2 .brand{justify-content:flex-start}.pc-version-2 .brand-copy{display:none}
+.pc-version-2 .bar #search{order:0;flex:none;width:100%;max-width:none;margin:0}
+.pc-version-2 .bar .apps,.pc-version-2 .bar .language,.pc-version-2 .bar #official,.pc-version-2 .bar .auth{margin:0}
+.pc-version-2 .bar #official summary,.pc-version-2 .bar .language summary{padding:4px 0}
+.pc-version-2 .bar .menu{position:static;min-width:0;width:100%;box-shadow:none;margin-top:6px}
+.pc-version-2>header .categories{width:auto;margin:0 14px;padding:9px 0 14px;border-top:1px solid #353748}
+.pc-version-2>header .rail{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:visible;cursor:default}
+.pc-version-2>header .rail .chip{text-align:left;white-space:normal}
+.pc-version-2 #site-content,.pc-version-2 #site-footer{margin-left:var(--pc-sidebar)}
+.pc-version-2 #app-directory{width:auto;margin-left:calc(var(--pc-sidebar) + 18px);margin-right:18px}
+.pc-version-2 #site-content .wrap,.pc-version-2 #site-footer .wrap{width:calc(100% - 36px)}
+.pc-version-2 #homepage-hero{position:relative;min-height:0;height:clamp(280px,36vw,510px)}
+.pc-version-2 #homepage-hero .hero-art{object-fit:cover;object-position:center}
+.pc-version-2 #homepage-hero .hero-controls{display:flex}
+.pc-version-2 #homepage-hero .h5-carousel-controls{display:contents}
+.pc-version-2 #homepage-hero #banner-prev,.pc-version-2 #homepage-hero #banner-next{width:40px;height:44px}
+.pc-version-2 #homepage-hero #banner-prev{left:16px}.pc-version-2 #homepage-hero #banner-next{right:16px}
+.pc-version-2 #homepage-hero .banner-dots{bottom:13px}
+.pc-version-2 .section{scroll-margin-top:calc(var(--pc-preview-bar) + 12px)}
+@media(max-width:770px){
+  .pc-version-2 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pc-version-2 .footer-layout{grid-template-columns:1fr}
+  .pc-version-2 .webmaster-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:525px){
+  body.pc-version-2{--pc-sidebar:124px}
+  .pc-version-2>header .bar{padding-inline:7px}
+  .pc-version-2>header .categories{margin-inline:7px}
+  .pc-version-2 #site-content .wrap,.pc-version-2 #site-footer .wrap{width:calc(100% - 16px)}
+  .pc-version-2 #homepage-hero{height:225px}
+  .pc-version-2 .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .pc-version-2 .footer-social{flex-wrap:wrap}
+  .pc-version-2 .recommendations .section-head{flex-wrap:wrap}
+}
+
+.pc-feature-title{display:none}
+body.pc-version-2{background:#10111a;--pc-sidebar:clamp(174px,15vw,218px)}
+.pc-version-2>header{background:linear-gradient(180deg,#1d1a2a 0,#161721 240px,#161721);border-right-color:#282938}
+.pc-version-2>header .bar{padding:18px 14px 13px}
+.pc-version-2 .bar .brand{margin-bottom:4px}
+.pc-version-2 .bar .apps,.pc-version-2 .bar #official summary,.pc-version-2 .bar .language summary{font-size:13px;color:#d5d4df}
+.pc-version-2 .bar #search{border-color:#414052;background:#232334}
+.pc-version-2>header .categories{padding-top:10px;border-top-color:#323140}
+.pc-version-2>header .rail{gap:3px}
+.pc-version-2>header .rail .chip{position:relative;min-height:35px;padding:6px 9px;border:0;border-radius:7px;background:transparent;color:#c4c3d1;font-size:13px;font-weight:550}
+.pc-version-2>header .rail .chip:hover{background:#262638;color:#fff}
+.pc-version-2>header .rail .chip[aria-pressed=true]{background:#38263a;color:#ffafcb;font-weight:700}
+.pc-version-2>header .rail .chip[aria-pressed=true]::before{content:'';position:absolute;inset:8px auto 8px 0;width:3px;border-radius:4px;background:var(--pink)}
+.pc-version-2 #notices{background:#191a27;border-bottom:1px solid #303041}
+.pc-version-2 #homepage-hero{isolation:isolate;margin:14px 18px 0;border-radius:15px;overflow:hidden;height:clamp(310px,35vw,490px);background:#1c1b2b}
+.pc-version-2 #homepage-hero::before{background:linear-gradient(0deg,#11121bf5,transparent 60%),linear-gradient(90deg,#11121b99,transparent 65%)}
+.pc-version-2 #homepage-hero .hero-controls{width:100%;padding:0 22px 34px;justify-content:space-between;gap:12px;align-items:flex-end}
+.pc-version-2 .pc-feature-title{display:block;margin:0;color:#fff;font-size:clamp(24px,3.1vw,49px);line-height:1.1;font-weight:800;text-shadow:0 2px 8px #10101c}
+.pc-version-2 .hero-controls .thumbs{padding:3px;gap:7px;overflow:visible}
+.pc-version-2 .hero-controls .thumb{flex-basis:clamp(42px,6.3vw,102px);border-radius:6px}
+.pc-version-2 .hero-controls .thumb[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px #ff6fa370}
+.pc-version-2 #homepage-hero #banner-prev,.pc-version-2 #homepage-hero #banner-next{background:#10111c9c;border:1px solid #ffffff32;border-radius:50%}
+.pc-version-2 #homepage-hero .banner-dots{bottom:4px}
+.pc-version-2.home-list #content{padding-top:19px}
+.pc-version-2 .section-head{margin-bottom:12px}
+.pc-version-2 .section-head h2{font-size:clamp(18px,1.65vw,24px)}
+.pc-version-2 .card .cover{border-radius:9px}
+@media(max-width:770px){
+  .pc-version-2 #homepage-hero{margin-inline:10px;height:clamp(215px,43vw,320px)}
+  .pc-version-2 #homepage-hero .hero-controls{padding:0 12px 30px;flex-wrap:wrap;gap:5px}
+  .pc-version-2 .pc-feature-title{font-size:20px}
+}
+@media(max-width:525px){body.pc-version-2{--pc-sidebar:124px}.pc-version-2>header .bar{padding-inline:7px}}
+
+.pc-category-icon,.pc-account-icon{display:none}
+.pc-version-2>header .rail .chip{display:flex;align-items:center;gap:9px}
+.pc-version-2>header .rail .pc-category-icon{display:block;flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.pc-version-2 .pc-utility{position:relative;z-index:6;display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-left:var(--pc-sidebar);padding:9px 18px;background:#191a27;border-bottom:1px solid #2f3041}
+.pc-utility #search{flex:0 1 320px;width:auto;margin:0;border-radius:8px;background:#232436}
+.pc-utility #search input{padding:7px 0 7px 12px}
+.pc-utility #search button{display:grid;place-items:center;background:none;padding:0 9px}
+.pc-utility svg{width:17px;height:17px;vertical-align:middle}
+.pc-utility #official summary{display:flex;align-items:center;gap:5px}
+.pc-utility details{color:#e0ddea;font-size:13px}
+.pc-utility details summary{padding:4px 0}
+.pc-utility .auth button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pc-utility .pc-account-icon{display:block}
+.pc-utility .h5-account{display:none}
+@media(max-width:850px){.pc-version-2 .pc-utility{flex-wrap:wrap;gap:8px 11px}.pc-utility #search{flex-basis:min(100%,260px)}}
+@media(max-width:525px){.pc-version-2 .pc-utility{padding:8px}.pc-utility #search{flex:1 1 100%}.pc-utility details,.pc-utility .auth button{font-size:11px}.pc-utility .auth button{padding:5px 7px}}
+
+.pc-version-2>header{inset-block-start:calc(var(--pc-preview-bar) + var(--pc-utility-height,56px))}
+.pc-version-2>header .bar{padding:0}
+.pc-version-2 .pc-utility{position:sticky;top:var(--pc-preview-bar);z-index:7;margin-left:0;min-height:56px;justify-content:flex-start;padding:8px 18px 8px 0}
+.pc-version-2 .pc-utility .brand{box-sizing:border-box;flex:0 0 calc(var(--pc-sidebar) - 14px);padding-left:14px}
+.pc-version-2 .pc-utility #search{margin-inline:clamp(26px,3vw,46px) auto;flex:0 1 clamp(240px,34vw,480px)}
+.pc-utility .language{margin-inline-start:8px}
+.pc-utility #apps{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 0;border:0;background:none;color:#e0ddea;font-size:13px}
+.pc-version-2 .section{scroll-margin-top:calc(var(--pc-preview-bar) + var(--pc-utility-height,56px) + 12px)}
+@media(max-width:850px){.pc-version-2 .pc-utility .brand{flex-basis:auto}.pc-version-2 .pc-utility #search{flex:1 1 160px}}
+@media(max-width:525px){.pc-version-2 .pc-utility{padding:7px 8px;gap:6px 9px}.pc-version-2 .pc-utility .brand{padding:0}.pc-version-2 .pc-utility #search{flex:1 1 110px;margin-inline-start:6px}.pc-utility #apps{font-size:11px}}
+
+@media(min-width:851px){.web-version-2 .bar #search{max-width:620px;flex-basis:510px}}
 </style></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
-  <button type="button" id="view-web">Web</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
+  <button type="button" id="view-web">Web</button><button type="button" id="view-pc2">PC 版本 2</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
 </div>
 <header id="site-header"><div class="wrap bar">
 <a class="brand" id="home-brand" href="./51av-homepage.html" aria-label="51AV 首页，返回全部">
@@ -220,14 +323,18 @@ body:not(.h5-view) .footer-groups summary{display:none}
 <form id="search" role="search"><input id="query" type="search" aria-label="搜索内容" placeholder="搜索番号、片名、分类"><button aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/></svg></button></form>
 <button class="apps" id="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 17.5h4" stroke-linecap="round"/></svg>精品 App</button>
 
-<details id="official"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1" stroke-linecap="round"/></svg>官方信息</summary><div class="menu" id="official-menu"></div></details><details class="language"><summary id="language"><span id="lang-flag">🇨🇳</span> <span id="lang-label">简体中文</span></summary><div class="menu" id="languages"></div></details><div class="auth"><button id="login" aria-label="注册/登录"><span class="auth-label">注册/登录</span><svg class="h5-account" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffe8f0"/><circle cx="16" cy="12" r="5" fill="#bd4874"/><path d="M7 25a9 9 0 0 1 18 0" fill="#bd4874"/></svg></button></div>
+<details id="official"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1" stroke-linecap="round"/></svg>官方信息</summary><div class="menu" id="official-menu"></div></details><details class="language"><summary id="language"><span id="lang-flag">🇨🇳</span> <span id="lang-label">简体中文</span></summary><div class="menu" id="languages"></div></details><div class="auth"><button id="login" aria-label="注册/登录"><svg class="pc-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" stroke-linecap="round"/></svg><span class="auth-label">注册/登录</span><svg class="h5-account" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffe8f0"/><circle cx="16" cy="12" r="5" fill="#bd4874"/><path d="M7 25a9 9 0 0 1 18 0" fill="#bd4874"/></svg></button></div>
 </div></header>
+<div class="pc-utility" id="pc-utility" role="group" aria-label="搜索和站点工具" hidden></div>
 <main id="site-content">
 <section class="hero" id="homepage-hero" aria-label="首页推荐">
   <div class="hero-visuals" id="hero-visuals" aria-hidden="true"></div>
   <h1 class="v2-heading">51AV 成人网站免费观看 - 日本AV、无码影片与热门女优</h1>
   <div class="web-banner-strip" id="web-banner-strip" aria-label="版本 2 推荐轮播"></div>
-  <div class="wrap hero-controls"><div class="thumbs" id="thumbs" aria-label="切换推荐"></div></div>
+  <div class="wrap hero-controls">
+    <h2 class="pc-feature-title" id="pc-feature-title"></h2>
+    <div class="thumbs" id="thumbs" aria-label="切换推荐"></div>
+  </div>
   <div class="h5-carousel-controls" role="group" aria-label="切换 Banner">
     <button type="button" id="banner-prev" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <div class="banner-dots" id="banner-dots"></div>
@@ -391,6 +498,7 @@ function showDialog(title,message){
 }
 function showFeature(index){
   state.feature=index;
+  byId('pc-feature-title').textContent=features[index];
   [...byId('hero-visuals').children].forEach((image,i)=>image.classList.toggle('is-active',i===index));
   [...byId('thumbs').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
   [...byId('banner-dots').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
@@ -544,6 +652,10 @@ function resetList(){
   byId('sort-menu').open=false;
 }
 function selectCategory(category){
+  if(location.hash==='#apps'){
+    history.pushState(null,'',location.pathname+location.search);
+    setPreview();
+  }
   state.category=category; state.query=''; byId('query').value=''; resetList(); render();
 }
 const sortOptions=[
@@ -582,7 +694,34 @@ function jump(){
   byId('heading').focus({preventScroll:true});
   byId('content').scrollIntoView({block:'start'});
 }
-categories.forEach(category=>byId('rail').append(button(category,()=>{selectCategory(category);jump()},'chip')));
+const categoryIconPaths=[
+  'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  'M3 4h18v16H3z M6 12h5m2 0h5M6 16h8',
+  'M3 4h18v16H3z M10 8l5 4-5 4z',
+  'M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.2l5.9-.9z',
+  'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',
+  'M5 3v18M5 4h15l-3 4 3 4H5',
+  'M12 2v5m0 10v5M2 12h5m10 0h5M8 8l8 8m0-8-8 8',
+  'M4 5h16v12H9l-5 4z M8 9h8m-8 4h6',
+  'M3 5h18v15H3z M3 9h18m-12 3 5 3-5 3z',
+  'M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2 M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0',
+  'M3 7h18v13H3z M5 4h14m-9 7 5 3-5 3z',
+  'M12 3a9 9 0 1 0 9 9m-9-9h9v9m-9-5v5l4 2',
+  'M12 21c-4 0-7-3-7-7 0-3 2-5 4-6 0 2 1 3 2 4 2-3 3-6 2-9 4 3 6 7 6 11 0 4-3 7-7 7z'
+];
+categories.forEach((category,index)=>{
+  const chip=button(category,()=>{selectCategory(category);jump()},'chip');
+  const ns='http://www.w3.org/2000/svg';
+  const icon=document.createElementNS(ns,'svg');
+  icon.setAttribute('class','pc-category-icon');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(ns,'path');
+  path.setAttribute('d',categoryIconPaths[index]);
+  icon.append(path);
+  chip.prepend(icon);
+  byId('rail').append(chip);
+});
 byId('popular-grid').replaceChildren(...entries.filter(entry=>entry.category!=='AV影评').reverse().slice(0,8).map(card));
 render();
 const rail = byId('rail');
@@ -843,9 +982,21 @@ stickyObserver.observe(h5Categories);
 const mobileViewport=matchMedia('(max-width: 700px)');
 const drawer=byId('h5-drawer');
 const menuToggle=byId('h5-menu');
+const pcUtility=byId('pc-utility');
+const pcUtilityControls=[byId('home-brand'),byId('search'),byId('apps'),byId('official'),byId('language').closest('details'),byId('login').closest('.auth')]
+  .map(control=>{
+    const originalPosition=document.createComment('Original navigation position');
+    control.before(originalPosition);
+    return {control,originalPosition};
+  });
+const utilitySizeObserver=new ResizeObserver(()=>{
+  if(!pcUtility.hidden) document.body.style.setProperty('--pc-utility-height',pcUtility.offsetHeight+'px');
+});
+utilitySizeObserver.observe(pcUtility);
 let selectedPreview=null;
 function setPreview(){
   const prd=selectedPreview==='prd';
+  const pc2=selectedPreview==='pc2';
   const appsPage=location.hash==='#apps';
   const h5=selectedPreview?selectedPreview==='h5':mobileViewport.matches;
   if(!h5&&drawer.open) drawer.close();
@@ -865,7 +1016,18 @@ function setPreview(){
       });
     }
   }
-  const web=!h5&&!prd;
+  const web=!h5&&!prd&&!pc2;
+  document.body.classList.toggle('pc-version-2',pc2);
+  pcUtility.hidden=!pc2;
+  pcUtilityControls.forEach(({control,originalPosition})=>{
+    if(pc2&&control.parentElement!==pcUtility) pcUtility.append(control);
+    if(!pc2&&control.parentElement===pcUtility) originalPosition.after(control);
+  });
+  if(pc2){
+    if(h5Categories.parentElement!==h5Header) h5Header.append(h5Categories);
+  }else if(h5Categories.parentElement===h5Header){
+    byId('content').before(h5Categories);
+  }
   document.body.classList.toggle('web-version-2',web);
   document.body.classList.toggle('home-list',!appsPage&&!state.query&&state.category==='全部');
   const hero=byId('homepage-hero');
@@ -878,11 +1040,12 @@ function setPreview(){
   byId('prd-panel').hidden=!prd;
   if(h5) updateStickyHeights();
   byId('view-web').setAttribute('aria-pressed',web);
+  byId('view-pc2').setAttribute('aria-pressed',pc2);
   byId('view-h5').setAttribute('aria-pressed',h5);
   byId('view-prd').setAttribute('aria-pressed',prd);
   if(!prd) renderTicker();
 }
-['web','h5','prd'].forEach(mode=>{
+['web','pc2','h5','prd'].forEach(mode=>{
   byId('view-'+mode).onclick=()=>{selectedPreview=mode;setPreview();window.scrollTo(0,0)};
 });
 mobileViewport.addEventListener('change',setPreview);
@@ -964,7 +1127,7 @@ function scheduleBanner(){
     const hovered=matchMedia('(hover: hover)').matches&&autoplayBanner.matches(':hover');
     if(!document.hidden&&!reducedMotion.matches&&bounds.height>0&&bounds.bottom>0
       &&bounds.top<window.innerHeight&&!hovered&&!autoplayBanner.contains(document.activeElement)){
-      if(document.body.classList.contains('h5-view')) stepBanner(1);
+      if(!document.body.classList.contains('web-version-2')) stepBanner(1);
       else{
         v2Index=(v2Index+1)%v2Covers.length;
         renderV2Banner();
