@@ -255,7 +255,7 @@ body.pc-version-2{background:#10111a;--pc-sidebar:clamp(174px,15vw,218px)}
 .pc-version-2 .bar #search{border-color:#414052;background:#232334}
 .pc-version-2>header .categories{padding-top:10px;border-top-color:#323140}
 .pc-version-2>header .rail{gap:3px}
-.pc-version-2>header .rail .chip{position:relative;min-height:35px;padding:6px 9px;border:0;border-radius:7px;background:transparent;color:#c4c3d1;font-size:13px;font-weight:550}
+.pc-version-2>header .rail .chip{position:relative;min-height:40px;padding:7px 9px;border:0;border-radius:7px;background:transparent;color:#c4c3d1;font-size:13px;font-weight:550}
 .pc-version-2>header .rail .chip:hover{background:#262638;color:#fff}
 .pc-version-2>header .rail .chip[aria-pressed=true]{background:#38263a;color:#ffafcb;font-weight:700}
 .pc-version-2>header .rail .chip[aria-pressed=true]::before{content:'';position:absolute;inset:8px auto 8px 0;width:3px;border-radius:4px;background:var(--pink)}
@@ -319,6 +319,44 @@ body:not(.h5-view) .footer-social{margin-top:10px}
 body:not(.h5-view) .footer-copyright{padding-top:8px}
 
 .h5-view .home-channel .web-sample-card{display:none}
+
+body:is(.web-version-2,.pc-version-2){
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+}
+body:is(.web-version-2,.pc-version-2)>#site-footer{
+  margin-top:auto;
+  flex-shrink:0;
+}
+
+.pc-version-2>header .rail .chip{transition:transform .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease}
+.pc-version-2>header .rail .category-label{display:inline-block;transform-origin:left center;transition:transform .16s ease}
+.pc-version-2>header .rail .chip:is(:hover,:focus-visible,[aria-pressed=true]){
+  z-index:1;
+  background:#482d47;
+  color:var(--pink);
+  box-shadow:0 4px 10px #0a08105e,inset 0 0 0 1px #ff80b146;
+}
+.pc-version-2>header .rail .chip:is(:hover,:focus-visible,[aria-pressed=true]) .category-label{transform:scale(1.1)}
+@media(prefers-reduced-motion:reduce){
+  .pc-version-2>header .rail .chip,.pc-version-2>header .rail .category-label{transition:none}
+}
+
+.card-cover-frame{position:relative;overflow:hidden;border-radius:9px}
+body:is(.web-version-2,.pc-version-2) #site-content .card-cover-frame::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--pink);opacity:0;transition:opacity .18s ease;
+}
+body:is(.web-version-2,.pc-version-2) #site-content .card .cover{transition:transform .2s ease}
+body:is(.web-version-2,.pc-version-2) #site-content .card h3{transition:color .18s ease}
+body:is(.web-version-2,.pc-version-2) #site-content .card:is(:hover,:focus-within) .cover{transform:scale(1.1)}
+body:is(.web-version-2,.pc-version-2) #site-content .card:is(:hover,:focus-within) .card-cover-frame::after{opacity:1}
+body:is(.web-version-2,.pc-version-2) #site-content .card:is(:hover,:focus-within) h3{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){
+  body:is(.web-version-2,.pc-version-2) #site-content .card :is(.cover,h3),body:is(.web-version-2,.pc-version-2) #site-content .card-cover-frame::after{transition:none}
+}
 </style></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
@@ -596,13 +634,19 @@ const homeAdImages=adImages.concat(["data:image/webp;base64,UklGRj5DAABXRUJQVlA4
     byId(id).append(image);
   });
 });
+function frameCover(image){
+  const frame=document.createElement('div');
+  frame.className='card-cover-frame';
+  frame.append(image);
+  return frame;
+}
 function card(entry){
   const article=document.createElement('article'); article.className='card';
   const cover=document.createElement('img'); cover.className='cover'; cover.src=entry.image; cover.alt=''; cover.loading='lazy';
   const title=document.createElement('h3'); title.textContent=entry.title;
   title.title=[entry.code,entry.title].filter(Boolean).join(' ');
   const meta=document.createElement('p'); meta.textContent=[entry.code,entry.category].filter(Boolean).join(' · ');
-  article.append(cover,title,meta); return article;
+  article.append(frameCover(cover),title,meta); return article;
 }
 function normalize(value){return value.toLowerCase().replace(/[\s-]+/g,'')}
 const pageSize=8;
@@ -730,7 +774,10 @@ categories.forEach((category,index)=>{
   const path=document.createElementNS(ns,'path');
   path.setAttribute('d',categoryIconPaths[index]);
   icon.append(path);
-  chip.prepend(icon);
+  const label=document.createElement('span');
+  label.className='category-label';
+  label.textContent=category;
+  chip.replaceChildren(icon,label);
   byId('rail').append(chip);
 });
 byId('popular-grid').replaceChildren(...entries.filter(entry=>entry.category!=='AV影评').reverse().slice(0,8).map(card));
@@ -981,7 +1028,7 @@ function renderRecommendations(message=''){
       const next=recGrid.querySelector('button');
       (next||byId('rec-refresh')).focus({preventScroll:true});
     }));
-    article.append(image,title,feedback);
+    article.append(frameCover(image),title,feedback);
     return article;
   }));
   if(!ordered.length){
