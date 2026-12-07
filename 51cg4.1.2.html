@@ -1609,7 +1609,7 @@ const teaBadge=()=>`<span class="tea-verified"><svg viewBox="0 0 16 16" aria-hid
 function teaCard(id){
  const popularity=[4000,3860,3520,3180][id];
  const verified=teaVerified.has(id)?teaBadge():'';
- return btn(`<span class="tea-person-cover">${graphic(media.people[id%media.people.length])}<span class="tea-person-popularity">人气 ${popularity}</span><span class="tea-person-room">有房</span></span><span class="tea-person-info"><span class="tea-person-name"><strong>${escapeText(meetHistoryProfiles[id][0])}</strong>${verified}</span><span class="tea-person-price">¥${teaMonthlyPrices[id].toLocaleString('zh-CN')} / 月</span></span>`,'person|'+id,'tea-person-card');
+ return btn(`<span class="tea-person-cover">${graphic(media.people[id%media.people.length])}<span class="tea-person-popularity">人气 ${popularity}</span><span class="tea-person-room">有房</span><span class="tea-person-location">${icon('pin')}上海市</span></span><span class="tea-person-info"><span class="tea-person-name"><strong>${escapeText(meetHistoryProfiles[id][0])}</strong>${verified}</span><span class="tea-person-price">¥${teaMonthlyPrices[id].toLocaleString('zh-CN')} / 月</span></span>`,'person|'+id,'tea-person-card');
 }
 function teaRecommendations(){
  const ids=meetHistoryProfiles.map((_,id)=>id).filter(id=>id!==teaPerson);
@@ -4618,6 +4618,8 @@ body:has(.review-layout){background:#11101b;color:#f5f1fc}
 .tea-verified{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid #ffe9a8;border-radius:20px;padding:4px 7px;background:linear-gradient(135deg,#fff0af,#dca944);color:#362402;font-weight:800;font-size:11px}
 .tea-verified svg{width:14px;height:14px}
 .tea-person-cover{display:block;position:relative}
+.tea-person-location{position:absolute;bottom:7px;left:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border-radius:12px;background:#17121ccc;color:#fff;font-size:11px;line-height:1.2;white-space:nowrap}
+.tea-person-location svg{width:12px;height:12px}
 .tea-person-info{display:grid;gap:3px;padding:7px 9px 9px}
 .tea-person-name{display:flex;align-items:center;gap:5px}
 .tea-person-name strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
