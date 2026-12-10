@@ -502,7 +502,200 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
   font-size:10px;line-height:1.2;box-shadow:0 4px 14px #09091188;
 }
 #h5-back-top svg{width:17px;height:17px}
-</style></head>
+#site-content>section[hidden],#web-search-suggestions[hidden]{display:none}
+body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site-content>:not(#mobile-search-page){display:none}
+#playback-page,#mobile-search-page{padding-block:22px 30px}
+.playback-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,25%);gap:24px}
+.playback-player{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#08090f;overflow:hidden;border-radius:8px}
+.playback-player img,.playback-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.playback-player>button{z-index:1;border:1px solid #ffffff61;background:#141521dd;color:#fff;width:58px;height:58px;border-radius:50%;cursor:pointer}
+.playback-player>button:hover{background:var(--pink)}
+#playback-title{margin:12px 0 16px;font-size:clamp(17px,2vw,24px)}
+.playback-official,.search-history{padding:14px;border:1px solid #333444;border-radius:10px;background:var(--panel)}
+.playback-official dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 0}
+.playback-official dt{color:var(--muted);font-size:12px}
+.playback-official dd{margin:0;color:var(--pink);overflow-wrap:anywhere}
+.playback-actions,.playback-tabs,.mobile-search-heading{display:flex;gap:10px;align-items:center;margin:14px 0}
+.playback-tabs{border-bottom:1px solid #333444}
+.playback-actions button,.playback-tabs button,.search-suggestions button,.mobile-search-heading button,.playback-comment button{background:#232535;color:inherit;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.playback-tabs [aria-pressed=true],.playback-actions [aria-pressed=true],.search-suggestions button:hover{color:var(--pink)}
+.playback-copy,#playback-comments li{color:var(--muted)}
+.playback-comment{display:grid;gap:8px}
+.playback-comment :is(input,textarea),#mobile-video-query{background:var(--panel);color:inherit;border:1px solid #383949;border-radius:8px;padding:9px;min-width:0;font:inherit}
+.playback-comment button{justify-self:end;background:var(--pink);color:#111}
+.playback-related h2,.playback-layout section h2{font-size:17px}
+.playback-related .card{display:grid;grid-template-columns:minmax(0,53%) minmax(0,1fr);align-items:center;gap:9px;margin-bottom:12px}
+.playback-related .card p{display:none}
+#site-content .playback-related .card h3{margin:0}
+.search-suggestions .card h3{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;line-height:1.35}
+.video-card-open{position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.card:has(.video-card-open){position:relative}
+.card .rec-feedback{position:relative;z-index:2;width:max-content;max-width:100%}
+.video-card-open:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.playback-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.playback-banners img{width:100%;display:block;border-radius:4px}
+#search{position:relative;overflow:visible}
+#web-search-suggestions{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(540px,calc(100vw - 34px));max-height:min(72vh,620px);overflow:auto;background:#171924;border:1px solid #393b4e;border-radius:12px;padding:14px;box-shadow:0 10px 36px #000b}
+.search-suggestions h2{font-size:16px;margin:12px 0 8px}
+.search-suggestions ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0}
+.pc-utility .search-suggestions button:not(.video-card-open){display:flex;padding:7px 8px;background:#242637}
+.search-suggestions ol button{display:flex;width:100%;gap:8px;text-align:left}
+.search-suggestions ol span{color:var(--pink)}
+.search-suggestions .search-video-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#web-search-suggestions .card .video-card-open{position:absolute;width:100%;height:100%;padding:0}
+.search-suggestions .card h3{margin-top:5px}
+.search-suggestions .card p{display:none}
+.mobile-search-heading{display:grid;grid-template-columns:40px 1fr 40px;text-align:center;margin-top:0}
+.mobile-search-heading h1{font-size:18px;margin:0}
+#mobile-search-form{display:flex;gap:8px;margin-bottom:16px}
+#mobile-video-query{flex:1;border-radius:20px;padding-inline:14px}
+#mobile-search-form button{border:0;border-radius:20px;background:var(--pink);padding:0 14px;color:#111}
+.h5-view .playback-layout{display:block}
+.h5-view .playback-related{margin-top:18px}
+.h5-view .playback-related .card{grid-template-columns:88px minmax(0,1fr)}
+.h5-view .search-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.playback-layout{display:block}.playback-related{margin-top:18px}}
+.search-results-banner{padding-top:14px;scroll-margin-top:calc(var(--pc-preview-bar, 0px) + 62px)}
+.search-results-banner[hidden],#search-results-heading[hidden],#heading[hidden]{display:none}
+.search-results-banner img{display:block;width:100%;aspect-ratio:614/70;object-fit:contain;border-radius:7px}
+#search-results-heading{text-align:center;margin:0 0 12px;font-size:clamp(22px,3vw,36px);overflow-wrap:anywhere}
+#search-results-query{color:var(--pink)}
+#web-search-suggestions{
+  width:min(580px,calc(100vw - 24px));max-height:min(78vh,620px);padding:16px 18px 18px;
+  background:#1c1d24;border:0;border-radius:14px;scrollbar-width:none;
+}
+#web-search-suggestions::-webkit-scrollbar{display:none}
+#web-search-suggestions h2{margin:0 0 10px}
+#web-search-suggestions .search-history-block,#web-search-suggestions .search-trending{
+  position:relative;margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid #ffffff12;
+}
+#web-search-suggestions .search-history{display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 0 0;background:none;border:0;color:var(--muted)}
+#web-search-suggestions .search-history button{display:block;height:auto;padding:4px 9px;border-radius:16px;font-size:12px;background:#ffffff0b}
+#web-search-suggestions button.search-clear{
+  position:absolute;top:-4px;right:0;display:grid;place-items:center;width:28px;height:28px;padding:0;border-radius:50%;background:#ffffff0d;font-size:18px;
+}
+#web-search-suggestions ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#web-search-suggestions ol button{align-items:center;height:34px;background:#ffffff09}
+.search-suggestions ol .search-rank{flex:none;color:#ffca56;font-variant-numeric:tabular-nums;font-weight:700}
+.search-suggestions ol .search-keyword{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+#web-search-suggestions .search-video-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#web-search-suggestions .card h3{font-size:13px;margin-top:5px}
+.search-suggestions .cover{aspect-ratio:3/2}
+.search-suggestions .video-card-open{background:transparent}
+.h5-view #mobile-search-page{padding-top:0}
+.mobile-search-heading{min-height:46px;margin-bottom:10px;background:#15161c;border-radius:0 0 9px 9px}
+.mobile-search-heading button{display:grid;place-items:center;padding:0;min-height:40px;background:transparent}
+.mobile-search-heading h1{font-size:16px}
+#mobile-search-form{
+  width:100%;margin-bottom:14px;align-items:center;gap:8px;padding:0 12px;
+  border:0;border-radius:24px;background:#23242b;color:var(--muted);
+}
+#mobile-search-form svg{flex:none}
+#mobile-video-query{border:0;background:transparent;padding:10px 0;color:#f9f7fc;outline-offset:-2px}
+#mobile-search-form button{height:auto;padding:5px 0;background:transparent;color:var(--pink)}
+#mobile-search-suggestions .search-trending{padding:10px 12px;background:#1b1c24;border-radius:10px}
+#mobile-search-suggestions .search-trending h2{margin:0 0 6px}
+#mobile-search-suggestions ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#mobile-search-suggestions ol button{width:100%;display:flex;align-items:center;padding:8px 0;background:transparent;text-align:left}
+#mobile-search-suggestions .search-keyword{color:inherit}
+#mobile-search-suggestions li:nth-child(n+4) .search-rank{color:var(--muted)}
+.search-rank-arrow{margin-left:auto;width:6px;height:6px;border-block-start:1.5px solid currentColor;border-inline-end:1.5px solid currentColor;transform:rotate(45deg)}
+@media(max-width:850px){#web-search-suggestions{left:0;width:min(580px,calc(100vw - 70px))}}
+.search-results-banner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.h5-view .search-results-banner{grid-template-columns:1fr}
+#web-search-suggestions ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+#web-search-suggestions ol button{display:flex;flex-direction:row;align-items:center;min-width:0;gap:5px;padding-inline:7px}
+#web-search-suggestions .search-keyword{display:block}
+#web-search-suggestions .search-history{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+#web-search-suggestions .search-history button{max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#web-search-suggestions button.search-clear{width:auto;padding:0 8px;font-size:12px;color:var(--muted);border-radius:6px}
+#web-search-suggestions .card h3,#web-search-suggestions .card p{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#web-search-suggestions .card p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+#playback-page{max-width:1280px}
+.playback-crumb{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:13px;font-size:13px;color:var(--muted)}
+.playback-crumb a{color:inherit;text-decoration:none;flex:none}
+.playback-crumb a:hover{color:var(--pink)}
+#playback-crumb-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.playback-layout{grid-template-columns:minmax(0,3fr) minmax(210px,1fr)}
+#playback-title{font-size:18px;margin:12px 0 20px}
+.playback-player{border-radius:3px}
+.playback-player img{object-fit:cover}
+.playback-player>button{width:42px;height:42px;background:#171719c9}
+.playback-preview{position:absolute;inset:auto 0 0;padding:36px 18px 8px;background:linear-gradient(transparent,#060608 75%);font-size:13px}
+.playback-preview small{display:block;color:#c2c2c6}
+.playback-timeline,.playback-toolbar,.playback-toolbar-controls{display:flex;align-items:center;gap:9px}
+.playback-timeline{margin-top:6px;font-variant-numeric:tabular-nums}
+.playback-timeline span{height:3px;background:#ffffff4f;flex:1}
+.playback-toolbar{justify-content:space-between}
+.playback-toolbar button{border:0;color:inherit;background:transparent;padding:3px;cursor:pointer}
+.playback-toolbar>button{padding-inline:12px;border-radius:14px;background:#ffffff19;color:#d0d0d3}
+.playback-official-hint{font-size:11px;color:var(--pink);border:1px solid #ff477c55;border-radius:12px;padding:3px 8px}
+.playback-actions{justify-content:center;gap:clamp(9px,3vw,35px);margin-block:22px}
+.playback-actions button,.playback-tabs button{background:none}
+.playback-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--pink);border-radius:0}
+.playback-views{font-size:13px;color:var(--muted)}
+#playback-comments{scroll-margin-top:100px}
+#playback-comment-form{position:relative;width:100%;max-width:none;gap:4px;background:none;border:0;border-radius:0}
+#playback-comment-form button{background:var(--pink);border-radius:24px;color:white;padding:8px 18px}
+.playback-related .card,.playback-side-ad{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr);gap:13px;align-items:center;margin-bottom:17px}
+.playback-side-ad img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:5px;background:#242530}
+#site-content .playback-related .card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.playback-duration{position:absolute;right:5px;bottom:5px;background:#111b;color:#fff;border-radius:10px;padding:2px 6px;font-size:11px}
+
+#playback-comment-list{list-style:none;padding:0;margin:0}
+#playback-comment-list li{display:grid;grid-template-columns:36px 1fr auto;align-items:start;gap:9px;margin-block:12px}
+.playback-comment-avatar{display:grid;place-items:center;width:34px;height:34px;background:var(--pink);color:#fff;border-radius:50%;font-weight:800}
+#playback-comment-list small{display:block;color:var(--muted);font-size:11px}
+#playback-comment-list p{margin:2px 0 0;color:#fff}
+#playback-comment-list button,#playback-comments-more{border:0;background:none;color:var(--pink);cursor:pointer}
+#playback-comments-more:not([hidden]){display:block;margin:8px auto 12px}
+.h5-view.video-view #site-content>#notices{display:block}
+.h5-view.video-view #notices{background:#222532}
+.h5-view.video-view #notices .notice-icon{display:none}
+.h5-view.video-view #playback-page{width:calc(100% - 22px);padding-top:22px}
+.h5-view.video-view .playback-crumb{display:none}
+.h5-view.video-view .playback-player{aspect-ratio:16/9;border-radius:2px}
+.h5-view.video-view .playback-player>button{width:36px;height:36px}
+.h5-view.video-view .playback-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:6px 12px;background:linear-gradient(180deg,#07070c90,transparent 24%,transparent 63%,#07070cf5);pointer-events:none}
+.h5-view.video-view .playback-preview strong{position:absolute;top:7px;left:12px;right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.h5-view.video-view .playback-preview small{display:none}
+.h5-view.video-view .playback-timeline{font-size:11px;gap:6px}
+.h5-view.video-view .playback-timeline span{position:relative}
+.h5-view.video-view .playback-timeline span::before{content:"";position:absolute;top:50%;left:0;width:8px;height:8px;background:var(--pink);border-radius:50%;transform:translateY(-50%)}
+.h5-view.video-view .playback-toolbar,.h5-view.video-view .playback-toolbar-controls{gap:4px}
+.h5-view.video-view .playback-toolbar button{pointer-events:auto;font-size:11px;white-space:nowrap}
+.h5-view.video-view .playback-toolbar>button{border:1px solid #fff6;border-radius:4px;padding:1px 4px}
+.h5-view.video-view #playback-title{font-size:17px;line-height:1.14;margin:18px 0 22px}
+.h5-view.video-view .playback-official{padding:13px 15px 7px;background:#171923}
+.h5-view.video-view .playback-official strong{font-size:17px}
+.h5-view.video-view .playback-official strong span{color:var(--pink);font-size:11px}
+.h5-view.video-view .playback-official dl{display:block;margin-top:6px}
+.h5-view.video-view .playback-official dl>div{padding:9px 0;border-bottom:1px solid #ffffff1b}
+.h5-view.video-view .playback-official dl>div:last-child{border:0;padding-bottom:0}
+.h5-view.video-view .playback-official dd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.playback-copy-address{display:none}
+.h5-view.video-view .playback-copy-address{display:grid;place-items:center;width:30px;height:30px;background:transparent;border:1px solid #ffffff24;border-radius:4px;color:#e1e2eb;cursor:pointer}
+.h5-view.video-view .playback-actions{margin:15px 0 6px;gap:12px}
+.h5-view.video-view .playback-actions button{padding:5px 2px;font-size:12px}
+.h5-view.video-view .playback-tabs{margin:0 0 16px;gap:14px}
+.h5-view.video-view .playback-tabs button{border-radius:0;padding:8px 9px;color:var(--muted)}
+.h5-view.video-view .playback-tabs button[aria-pressed=true]{color:var(--pink)}
+.h5-view.video-view .playback-copy{font-size:15px;line-height:1.6}
+.h5-view .playback-related{display:none}
+#playback-page #recommendations{width:100%;margin-top:24px}
+.pc-version-2 #playback-page #rec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pc-version-2 #playback-page #rec-grid>.card:nth-child(n+5){display:none}
+.h5-view .playback-banners{grid-template-columns:minmax(0,1fr)}
+#search:focus-within{border-color:#3b3c4e}
+#query:focus,#mobile-video-query:focus{outline:none;box-shadow:none}
+#site-content #category-ads{margin-top:16px}
+#site-content #category-ads[hidden]{display:none}
+.prd-checklists table{width:100%;border-collapse:collapse;text-align:left}
+.prd-checklists table+h2{margin-top:24px}
+.prd-checklists th,.prd-checklists td{padding:9px 10px;border-bottom:1px solid #ffffff15;vertical-align:top}
+.prd-checklists thead{background:#242634}
+.prd-checklists :is(th,td):first-child,.prd-checklists tbody th{white-space:nowrap}
+</style><meta name="search-popular-videos-endpoint" content=""></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
   <button type="button" id="view-pc2">Web</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
@@ -512,7 +705,7 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
   <span class="brand-mark">51<span class="brand-accent">AV</span></span>
   <span class="brand-copy"><strong>成人网站免费观看</strong><span>日本AV、无码影片与热门女优</span></span>
 </a>
-<button class="h5-search-toggle" id="h5-search-toggle" type="button" aria-label="打开搜索" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/></svg></button>
+<button class="h5-search-toggle" id="h5-search-toggle" type="button" aria-label="打开搜索" aria-expanded="false" aria-controls="mobile-search-page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/></svg></button>
 <form id="search" role="search"><input id="query" type="search" aria-label="搜索内容" placeholder="搜索番号、片名、分类"><button aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/></svg></button></form>
 <button class="apps" id="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 17.5h4" stroke-linecap="round"/></svg>精品 App</button>
 
@@ -540,7 +733,9 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
   <button type="button" id="h5-category-more" aria-label="展开更多分类" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="h5-category-more-text">展开</span></button>
   <button type="button" class="h5-category-menu" id="h5-menu" aria-label="打开站点菜单" aria-controls="h5-drawer" aria-expanded="false" hidden></button>
 </div>
+<div class="wrap search-results-banner" id="search-results-banner" aria-label="搜索结果顶部广告" hidden></div>
 <section class="wrap section" id="content">
+<h2 id="search-results-heading" tabindex="-1" hidden><span id="search-results-query"></span> 搜索结果</h2>
 <div class="section-head" id="list-head"><div class="list-title"><h2 id="heading" tabindex="-1">最近更新</h2><span id="list-count" hidden></span></div>
 <button id="more-recent">查看更多 ›</button>
 <div class="list-sort" id="list-sort" hidden><span id="sort-caption">排序</span><details id="sort-menu"><summary aria-labelledby="sort-caption sort-value"><span id="sort-value">最近更新</span></summary><div class="menu sort-options" id="sort-options"></div></details></div>
@@ -548,9 +743,10 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 <nav class="pagination" id="pagination" aria-label="列表分页" hidden>
   <div class="page-buttons" id="page-buttons"></div>
   <form id="page-jump"><button type="submit">跳转至</button><input id="page-number" aria-label="目标页码" type="number" min="1" step="1" required><span class="page-unit">页</span></form>
-</nav></section>
+</nav>
+<div class="ads" id="category-ads" aria-label="分类分页下方广告" hidden></div>
+</section>
 <div class="wrap ads" id="recent-ads" aria-label="最近更新下方广告"></div>
-<div class="wrap ads" id="category-ads" aria-label="分类分页下方广告" hidden></div>
 <section class="wrap section" id="popular"><div class="section-head"><h2>本周热门</h2><button id="more-popular">查看更多 ›</button></div><div class="grid" id="popular-grid"></div></section>
 <div class="wrap ads" id="popular-ads" aria-label="本周热门下方广告"></div>
 <section class="wrap section recommendations" id="recommendations" aria-labelledby="rec-heading">
@@ -562,6 +758,48 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 </section>
 <div class="wrap ads" id="rec-ads" aria-label="推荐下方广告"></div>
 <div id="home-channel-sections"></div>
+<section class="wrap" id="playback-page" aria-labelledby="playback-title" hidden>
+  <nav class="playback-crumb" aria-label="面包屑">
+    <a id="playback-home-link" href="#">首页</a><span aria-hidden="true">›</span>
+    <a id="playback-category-link" href="#"></a><span aria-hidden="true">›</span>
+    <span id="playback-crumb-title" aria-current="page"></span>
+  </nav>
+  <div class="playback-layout">
+    <div>
+      <div class="playback-player" id="playback-player"></div>
+      <h1 id="playback-title" tabindex="-1"></h1>
+      <section class="playback-official" aria-label="官方地址信息">
+        <strong><span aria-hidden="true">◀</span> 官方地址信息</strong> <span class="playback-official-hint">建议收藏保存</span>
+        <dl><div><dt>最新域名</dt><dd>51av31.com</dd></div><div><dt>永久入口</dt><dd>51avhd.com</dd></div><div><dt>官方邮箱</dt><dd>51avwang@gmail.com</dd></div></dl>
+      </section>
+      <div class="playback-actions">
+        <button type="button" id="playback-save">♡ 收藏</button><button type="button" id="playback-queue">＋ 片单</button><button type="button" id="playback-share">↗ 分享</button><span class="playback-views" aria-label="观看数">◉ <span id="playback-view-count">0</span></span>
+      </div>
+      <div class="playback-tabs" role="group" aria-label="视频信息">
+        <button type="button" id="playback-details-tab" aria-controls="playback-details">▦ 详情</button><button type="button" id="playback-comments-tab" aria-controls="playback-comments">评论留言</button>
+      </div>
+      <div id="playback-details" class="playback-copy"></div>
+      <section id="playback-comments" aria-labelledby="playback-comments-title">
+        <h2 id="playback-comments-title">留言（0）</h2>
+        <ul id="playback-comment-list"></ul>
+        <button type="button" id="playback-comments-more" hidden>加载更多评论 ⌄</button>
+        <form class="playback-comment" id="playback-comment-form">
+          <input name="nickname" aria-label="昵称" placeholder="输入昵称" maxlength="32" required>
+          <textarea name="comment" aria-label="评论" placeholder="在这里输入您的评论…" rows="4" maxlength="500" required></textarea>
+          <button type="submit">发表评论</button>
+        </form>
+      </section>
+    </div>
+    <aside class="playback-related" aria-label="相关推荐"><div id="playback-related"></div></aside>
+  </div>
+  <div class="playback-banners" id="playback-banners" aria-label="播放详情底部广告"></div>
+</section>
+<section class="wrap" id="mobile-search-page" aria-labelledby="mobile-search-title" hidden>
+  <div class="mobile-search-heading"><button type="button" id="mobile-search-back" aria-label="返回"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="mobile-search-title" tabindex="-1">搜索</h1></div>
+  <form id="mobile-search-form" role="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="mobile-video-query" aria-label="搜索内容" placeholder="搜索你感兴趣的内容"><button type="submit">搜索</button></form>
+  <div id="mobile-search-suggestions" class="search-suggestions"></div>
+</section>
+
 </main>
 <section class="wrap section webmaster" id="app-directory" aria-labelledby="webmaster-title" hidden><h1 id="webmaster-title" tabindex="-1">精品 App</h1><div class="webmaster-grid" id="webmaster-grid">
 <button type="button"><img src="data:image/webp;base64,UklGRvQFAABXRUJQVlA4IOgFAAAQHACdASo0ADQAPj0aikOiIaEWDAU0IAPEoAtCPS8bbo305vfQteYDzbrvS9kGsb/iN5x+GT0p7WccfnHzD/i325/W/lD+TPPnthf4D8o/5j+1XI1AA+ovfBaqd5//tuPf8V9gT8zf8D0xP9r/Keej6R/6vuC/zD+rf6/85P8R4F/RQ/Zdhf/tfRjAB9tzKv0Sx95Yypop+g8Qs7dNsgbqbKkobR+NdQUQeTT0ShsTH6/fCexVZsBE5+5vnNlf9Ko5ej0a80PkKzJqm0qU9RxfEnEv7q5aP4E2R5aKijgFDaPJ58UOm3FZYAD+/8XtYofiZ0lBO62NwBZzggw/rMz+VsSbK86A1+0wh+X7M2bXHWlosa1JEb8L+UFmatjwrYuiBY31HAQ1Sc/D+xyycX89xk9A0WfygP0HABUxMHmkqOOzyT25lqiKFLOJRSRkK3PIbQnB2MRpmHHkl18PpKjdUnzhLT7r6hDYqPDeePFga8GyAZw81TENEWlNTFswoo7oHCz/ii5DTlllIhal8nPFZ59nB1TvnEH8PChvTxiV2U9lZwHcJmb9vb8FOCfieaA+PupxNVnxJKvl8Cks7vv78Pc/66G6AI/Tvt4Wj43/jBDEh2r+N/cNzWoycZuRDwt6UZ0AR8BdEVU5fysrrDPTCkW6IPTdlJ7qqS5pgnisjAYvQVokfCkAXO2wXkoBIx+zdLNYYWp0KwKLTcvmK9lDkB/vu+Ea2t73bpbX+wjgBTYnO0MomKrjtuvneJET4yxdrY+LPwjf8CAVhm/G5ZpyA//+XFvrge2Tut30snPwza1MgWmwOW19BEuxkiwxZxibyoLnc2Ni3M12z9clLPoJKQJzLQdcoexmmrBFRafkqEQRyStRqh9hRu57MeIQcTjhuuiN5dVRsJMZ4MxrGIUTjxOlmzX4x7zc/LQgIWw9f2+rHIMA0HKmwlDnE69NnF9trmJgAJLYlUV3bdQPrj/NfTEIbNwTjsMhUQRIp/fDFBZ+ohIKmEYjp4+O6yi61smfYOj2Lcn90YaQhnacug+BXHFY/eHcdeLFLkZ/DFkX2T176qQYMIQ3XKhXIcKj4ys9/7LrWB0a153N44sO0Sq4m5wC6YqgucZzRVXQdBEw1QJhooMeV6JGaYqYwNa1nDL2RLr/T0a6CoXJ7UmGNL/5GDnvK9ku9JfBuWEZZ0IOu9WJU7+HRnjVpGivS/f0mvULT0jlCjx2Xi3YxKp4rfnpe1FVvYl9Vv5SGa5bf40qLCOnz8gN94MD901od9OGmX4CE+/3GeLmRbU743QL6NgG4DcN0iHE4DyVwrkD1v+P0VF2pPreV16q1w3cY564BjnkJHQ1fBZzFVhY7Rn7LNa68y+S2n+RU16sU6lEvTQPR1yY43rDux3oefb4F7Fk0+R1dOXPPr64od4emv5AS1lE06XsYllvGk33onXqFrG2+AlSI6SRLVAaQKVK06laD2sQ9kLbNcRbufu4O+wT0gz6UqSTRBCe9k9zawYpHDVOYJj+gLBKzRQH1jinpBmIC1xJXTPaIlae5tnXH+/n/usQqwb9diTEVeCpuf4fbAm49MO2xa53b3dI7cVWTImPm0xH9gNZsP3rrpYppMmk3y9KIa43DxDGsO7mMuG4UcffaXx1MUtxhIAM0yf3eRRY0jzo6tA1OduMj0P5KquKJHKFkuXMePBZx94A/7N4tcjK0CAwvVRp8aed57L3YL++4YzWBnz3dfvZugKjM4VWXkkTs1FLW6lxiGZ/b4EuRv8xn16pPqKHwNa72/SgczDX71YsNv5TkLIb5NlijFNOiXelmk+AV3PWOkY4f3oFdKijdSGJ7M2mv3w5nCkf62h7dJcrSN3bMD9RgeHf/arTPn9epPKShgW0mtga37FXQgQVxYXLQpaGtC0atNZ9B4K8dtAJaLM1Q+/090X6/rn17WKDiiqsgkfJBkkglS9zftUH92Ghn5n7Tx+1yZu9bSS8+5ILHg4Z/UloS4poSf969AuMA1iTgqgAAAA=" alt="" loading="lazy"><span>33直播</span></button>
@@ -587,15 +825,42 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 </div></section>
 <section class="wrap prd-panel" id="prd-panel" aria-labelledby="prd-title" hidden>
   <h1 id="prd-title">51AV 首页优化 PRD</h1>
+  <article class="prd-checklists" aria-label="Web、H5 迭代清单">
+    <h2>Web 迭代清单</h2>
+    <table>
+      <thead><tr><th scope="col">序号</th><th scope="col">模块</th><th scope="col">描述</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><th scope="row">首页导航栏</th><td>Logo 返回首页，顶栏提供搜索、精品 App、官方信息、语种和注册／登录。</td></tr>
+        <tr><td>02</td><th scope="row">首页内容</th><td>配置模块每行 5 部、展示两行，列表标题统一常规字重。</td></tr>
+        <tr><td>03</td><th scope="row">分类列表</th><td>常规分类每行 5 部、每页四行，横幅广告紧接分页下方。</td></tr>
+        <tr><td>04</td><th scope="row">搜索</th><td>聚焦显示搜索记录、热词与热门视频。热词和视频均为每行 4 个。热门视频取 GA4 近 7 天播放量前 8，结果页顶部横幅广告每行两张。</td></tr>
+        <tr><td>05</td><th scope="row">播放详情</th><td>左侧评论表单下方复用首页「为你推荐」，展示一行 4 部视频，底部横幅广告每行两张。</td></tr>
+      </tbody>
+    </table>
+    <h2>H5 迭代清单</h2>
+    <table>
+      <thead><tr><th scope="col">序号</th><th scope="col">模块</th><th scope="col">描述</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><th scope="row">首页导航栏</th><td>顶部保留站点入口，首页分类默认两排，支持展开和收起。</td></tr>
+        <tr><td>02</td><th scope="row">分类列表</th><td>横幅广告放在分页下方，每行一张。</td></tr>
+        <tr><td>03</td><th scope="row">搜索</th><td>搜索页保留公共顶栏，热搜每行两个，搜索视频沿用 GA4 近 7 天榜单。结果页保留分类导航、顶部横幅广告、结果标题与排序。</td></tr>
+        <tr><td>04</td><th scope="row">播放详情</th><td>「为你推荐」展示 6 部视频。广告位置：挪动至底部，横幅广告每行一张。</td></tr>
+      </tbody>
+    </table>
+  </article>
   <article><h2>顶部导航</h2>
-  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标展开输入框。向下滚动后，右下角显示「返回顶部」。</p>
+  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标进入保留公共顶栏的搜索页。向下滚动后，右下角显示「返回顶部」。</p>
   <p><strong>验收</strong> 切换语种显示对应名称，点击分类后可看到对应列表标题，首页和分类页均可通过 Logo 返回「首页」。</p></article>
   <article><h2>全局列表标题</h2>
   <p>Web 首页每个配置模块展示两行视频卡片，每行 5 个，共 10 个。内容卡片标题沿用首页列表的常规字重。</p>
   <p><strong>验收</strong> Web 首页各配置模块按每行 5 个、两行展示，卡片标题样式统一。</p></article>
   <article><h2>全局播放详情</h2>
-  <p>Web 和 H5 播放详情页的「相关推荐」视频卡片标题，分别沿用同端首页视频卡片的字号、字重、行高和长标题截断规则。播放详情页的横幅广告每行并排展示 2 张。</p>
-  <p><strong>验收</strong> 同一端对比首页和播放详情的卡片标题样式一致，横幅广告每行两张。</p></article>
+  <p>Web 和 H5 播放详情页的「相关推荐」视频卡片标题，分别沿用同端首页视频卡片的字号、字重、行高和长标题截断规则。播放详情页横幅广告 Web 每行两张，H5 每行一张。双端播放详情复用首页「为你推荐」，包括卡片规格、推荐偏好和换一批。</p>
+  <p><strong>验收</strong> 同一端对比首页和播放详情的卡片标题样式一致，横幅广告按对应端列数展示。</p></article>
+  <article><h2>搜索推荐</h2>
+  <p>Web 搜索框聚焦时展开推荐面板，展示可清空的搜索记录、两行热门关键词（每行 4 个）及两行热门视频（每行 4 个）。搜索记录最多两行，右侧提供「清空记录」。热门视频展示单行标题及番号·分类。Web 搜索结果列表上方的横幅广告每行两张。点击关键词进入搜索结果，点击热门视频进入播放详情。H5 点击顶部搜索图标打开独立搜索页，保留公共顶栏及返回入口。</p>
+  <p><strong>热门视频数据</strong> Web 和 H5 共用近 7 个完整自然日的 GA4 播放榜单，按 GA4 媒体资源时区计算。按视频标识汇总播放开始事件次数，降序取当前可展示的视频前 8 部。榜单由服务端返回，前端按返回顺序展示。原型未配置榜单接口时展示示例视频。</p>
+  <p><strong>验收</strong> Web 聚焦搜索框可见推荐面板，点击外部或按 Esc 可关闭。H5 热搜榜每行两个，支持提交搜索、点击热门视频和返回原页面。双端搜索框聚焦时保持默认样式。</p></article>
   <article><h2>精品 App</h2>
   <p>点击顶栏「精品 App」进入独立页面。页面沿用原站长推荐的应用网格，图标在上、名称在下，Web 每行 10 个，H5 每行 5 个，超出自动换行。应用入口统一在该页展示。</p>
   <p><strong>验收</strong> Web 和 H5 都可从顶栏进入，地址可直接定位该页。从页面点击 Logo 可回到首页「首页」。正式应用链接由运营提供，原型点击展示待配置提示。</p></article>
@@ -605,7 +870,7 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
   <article><h2>首页模块配置</h2>
   <ul>
     <li><strong>首页模块</strong> 「最近更新」「本周热门」「为你推荐」均支持后台配置。可设置展示名称、启停、排序、内容来源、展示数量及适用端。</li>
-    <li><strong>模块广告位</strong> 每个模块独立配置下方横幅，可设置素材、跳转地址、顺序、启用状态、投放时段及适用端。Web 每行两张，最多两行；H5 每行一张，最多四行。没有有效素材时不占位。</li>
+    <li><strong>模块广告位</strong> 每个模块独立配置下方横幅广告，可设置素材、跳转地址、顺序、启用状态、投放时段及适用端。Web 每行两张，最多两行；H5 每行一张，最多四行。没有有效素材时不占位。</li>
     <li><strong>分类</strong> 后台支持新增和编辑分类，配置展示名称、关联的内容分类、顺序、启停及适用端。分类 Tab 与点击后的列表使用同一分类配置。</li>
   </ul>
   <p><strong>验收</strong> 发布后，模块和分类按对应端的启停及排序展示；广告只出现在所属模块下方，分类导航下方无首页广告。</p></article>
@@ -793,6 +1058,8 @@ const homeAdImages=adImages.concat(["data:image/webp;base64,UklGRj5DAABXRUJQVlA4
     byId(id).append(image);
   });
 });
+const videoCatalog=new Map();
+let activeVideo=null;
 function frameCover(image){
   const frame=document.createElement('div');
   frame.className='card-cover-frame';
@@ -805,7 +1072,9 @@ function card(entry){
   const title=document.createElement('h3'); title.textContent=entry.title;
   title.title=[entry.code,entry.title].filter(Boolean).join(' ');
   const meta=document.createElement('p'); meta.textContent=[entry.code,entry.category].filter(Boolean).join(' · ');
-  article.append(frameCover(cover),title,meta); return article;
+  article.append(frameCover(cover),title,meta);
+  linkVideo(article,entry);
+  return article;
 }
 function normalize(value){return value.toLowerCase().replace(/[\s-]+/g,'')}
 const pageSize=8;
@@ -869,8 +1138,14 @@ function render(){
   const pageCount=Math.max(1,Math.ceil(total/limit));
   state.page=Math.min(state.page,pageCount);
   const offset=(state.page-1)*limit;
-  byId('heading').textContent=state.query?'搜索结果':listing?state.category:'最近更新';
-  byId('list-count').textContent=total+(state.category==='AV影评'?'篇影评':state.query?'项结果':'部');
+  const heading=byId('heading');
+  const resultHeading=byId('search-results-heading');
+  resultHeading.hidden=!state.query;
+  heading.hidden=Boolean(state.query);
+  heading.textContent=listing?state.category:'最近更新';
+  byId('search-results-query').textContent=state.query;
+  byId('search-results-banner').hidden=!state.query;
+  byId('list-count').textContent=total+(state.category==='AV影评'?'篇影评':state.query?' 部影片':'部');
   byId('list-count').hidden=!listing;
   byId('list-head').classList.toggle('category-head',listing);
   byId('list-sort').hidden=!listing;
@@ -883,8 +1158,10 @@ function render(){
   byId('empty').hidden=total>0;
   byId('pagination').hidden=!listing||!total;
   if(!byId('pagination').hidden) renderPagination(pageCount);
-  ['homepage-hero','recent-ads','popular','popular-ads','recommendations','rec-ads','home-channel-sections'].forEach(id=>{byId(id).hidden=listing});
-  byId('category-ads').hidden=!listing;
+  ['homepage-hero','recent-ads','popular','popular-ads','rec-ads','home-channel-sections'].forEach(id=>{byId(id).hidden=listing});
+  const recommendations=byId('recommendations');
+  recommendations.hidden=listing&&!byId('playback-page').contains(recommendations);
+  byId('category-ads').hidden=!listing||Boolean(state.query);
   byId('more-recent').hidden=listing;
   [...byId('rail').children].forEach(el=>el.setAttribute('aria-pressed',!state.query&&el.textContent===state.category));
 }
@@ -893,10 +1170,7 @@ function resetList(){
   byId('sort-menu').open=false;
 }
 function selectCategory(category){
-  if(location.hash==='#apps'){
-    history.pushState(null,'',location.pathname+location.search);
-    setPreview();
-  }
+  showListing();
   state.category=category; state.query=''; byId('query').value=''; resetList(); render();
 }
 const sortOptions=[
@@ -932,8 +1206,8 @@ byId('home-brand').onclick=event=>{
   window.scrollTo({top:0,behavior:'instant'});
 };
 function jump(){
-  byId('heading').focus({preventScroll:true});
-  byId('content').scrollIntoView({block:'start'});
+  byId(state.query?'search-results-heading':'heading').focus({preventScroll:true});
+  byId(state.query?'search-results-banner':'content').scrollIntoView({block:'start'});
 }
 const categoryIconPaths=["M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z", "M3 4h18v16H3z M6 12h5m2 0h5M6 16h8", "M3 4h18v16H3z M10 8l5 4-5 4z", "M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2 M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0", "M7 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M4 20v-2a6 6 0 0 1 12 0v2 M19 8v6m-3-3h6", "M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.2l5.9-.9z", "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6", "M3 5h13v14H3z M16 10l5-3v10l-5-3z", "M3 5h18v15H3z M3 9h18m-12 3 5 3-5 3z", "M5 3v18M5 4h15l-3 4 3 4H5", "M12 2v5m0 10v5M2 12h5m10 0h5M8 8l8 8m0-8-8 8", "M4 5h16v12H9l-5 4z M8 9h8m-8 4h6"];
 categories.forEach((category,index)=>{
@@ -1016,8 +1290,7 @@ byId('more-recent').onclick=()=>{selectCategory('最近更新');jump()};
 byId('more-popular').onclick=()=>{selectCategory('本周热门');jump()};
 byId('search').onsubmit=event=>{
   event.preventDefault();
-  if(location.hash==='#apps'){history.pushState(null,'',location.pathname+location.search);setPreview()}
-  state.category='首页'; state.query=byId('query').value.trim(); resetList(); render(); jump();
+  submitSearch(byId('query').value);
 };
 const menus=[...document.querySelectorAll('details:not(.footer-groups details)')];
 menus.forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)menus.filter(other=>other!==menu).forEach(other=>other.open=false)}));
@@ -1145,8 +1418,11 @@ const recommendations=[
   ['MIAB-472','剧情影片精选'],
   ['DLDSS-545','为了保护优等生']
 ].map(([code,title],index)=>({key:code,image:recommendationImages[index],label:code+' '+title}));
+const recommendationVideos=new Map(recommendations.map(item=>[item.key,{
+  code:item.key,title:item.label,image:item.image,category:'为你推荐'
+}]));
 const recPool=recommendations.concat(entries.map((entry,index)=>({
-  key:'entry-'+index,image:entry.image,label:[entry.code,entry.title].filter(Boolean).join(' ')
+  entry,key:'entry-'+index,image:entry.image,label:[entry.code,entry.title].filter(Boolean).join(' ')
 })));
 const liked=new Set();
 const dismissed=new Set();
@@ -1188,6 +1464,7 @@ function renderRecommendations(message=''){
       (next||byId('rec-refresh')).focus({preventScroll:true});
     }));
     article.append(frameCover(image),title,feedback);
+    linkVideo(article,item.entry||recommendationVideos.get(item.key));
     return article;
   }));
   if(!ordered.length){
@@ -1199,7 +1476,8 @@ function renderRecommendations(message=''){
 }
 byId('rec-refresh').onclick=()=>{
   const available=recPool.length-dismissed.size;
-  const visible=document.body.classList.contains('h5-view')?6:homeModuleSize;
+  const webPlayback=document.body.matches('.pc-version-2.video-view');
+  const visible=webPlayback?4:document.body.classList.contains('h5-view')?6:homeModuleSize;
   batch+=available>visible?visible:1;
   renderRecommendations('已换一批推荐。');
 };
@@ -1265,6 +1543,24 @@ function setPreview(){
   const appsPage=location.hash==='#apps';
   const h5=selectedPreview?selectedPreview==='h5':mobileViewport.matches;
   const pc2=!h5&&!prd;
+  const video=videoForRoute();
+  const mobileSearch=h5&&location.hash==='#search';
+  document.body.classList.toggle('video-view',Boolean(video)&&!prd);
+  document.body.classList.toggle('mobile-search-view',mobileSearch&&!prd);
+  byId('playback-page').hidden=prd||!video;
+  const recommendations=byId('recommendations');
+  if(video&&pc2){
+    const comments=byId('playback-comments');
+    if(comments.nextElementSibling!==recommendations) comments.after(recommendations);
+  }else{
+    const recommendationAnchor=byId(video?'playback-banners':'rec-ads');
+    if(recommendations.nextElementSibling!==recommendationAnchor) recommendationAnchor.before(recommendations);
+  }
+  byId('mobile-search-page').hidden=prd||!mobileSearch;
+  byId('h5-search-toggle').setAttribute('aria-expanded',mobileSearch);
+  if(byId('web-search-suggestions')) byId('web-search-suggestions').hidden=true;
+  if(video&&!prd&&activeVideo!==video) renderPlayback(video);
+  if(!video) activeVideo=null;
   if(!h5&&drawer.open) drawer.close();
   document.body.classList.toggle('h5-view',h5);
   if(!prd){
@@ -1350,7 +1646,6 @@ officialItems.forEach((item,index)=>{
     byId('official-menu').children[index].click();
   }));
 });
-setPreview();
 byId('webmaster-grid').addEventListener('click',event=>{
   const item=event.target.closest('button');
   if(item) showDialog(item.textContent.trim(),'正式跳转链接待配置。');
@@ -1361,14 +1656,6 @@ window.addEventListener('hashchange',()=>{
   window.scrollTo(0,0);
   if(!byId('app-directory').hidden) byId('webmaster-title').focus({preventScroll:true});
 });
-const searchToggle=byId('h5-search-toggle');
-function setMobileSearch(open){
-  byId('site-header').classList.toggle('mobile-search-open',open);
-  searchToggle.setAttribute('aria-expanded',open);
-  if(open) byId('query').focus();
-}
-searchToggle.onclick=()=>setMobileSearch(searchToggle.getAttribute('aria-expanded')!=='true');
-byId('search').addEventListener('submit',()=>setMobileSearch(false));
 byId('site-footer').addEventListener('click',event=>{
   const control=event.target.closest('button');
   if(!control) return;
@@ -1409,5 +1696,410 @@ function syncBackTop(){h5BackTop.hidden=window.scrollY<180}
 window.addEventListener('scroll',syncBackTop,{passive:true});
 h5BackTop.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
 syncBackTop();
+function videoKey(entry){
+  return entry.code || [entry.category,entry.title].join('-');
+}
+function linkVideo(article,entry){
+  const key=videoKey(entry);
+  if(!videoCatalog.has(key)) videoCatalog.set(key,entry);
+  const open=button('',()=>{location.hash='video/'+encodeURIComponent(key)},'video-card-open');
+  open.setAttribute('aria-label','打开视频：'+entry.title);
+  article.append(open);
+}
+function videoForRoute(){
+  if(!location.hash.startsWith('#video/')) return null;
+  try{
+    return videoCatalog.get(decodeURIComponent(location.hash.slice(7)))||null;
+  }catch{
+    return null;
+  }
+}
+function showListing(){
+  if(!location.hash) return;
+  history.pushState(null,'',location.pathname+location.search);
+  setPreview();
+}
+function submitSearch(value){
+  const query=value.trim();
+  if(!query) return;
+  recordSearch(query);
+  showListing();
+  state.category='首页';
+  state.query=query;
+  byId('query').value=query;
+  resetList();
+  byId('web-search-suggestions').hidden=true;
+  render();
+  jump();
+}
+const playbackSaved=new Set();
+const playbackQueue=new Set();
+const playbackComments=new Map();
+const samplePlaybackComments=[
+  ['温柔的小满','情节比想象中完整'],
+  ['甜甜的橘子','第二遍还是好看'],
+  ['俊逸的晚星','开头有点慢，后面好起来了'],
+  ['冷静的柠檬','看完想看下一部'],
+  ['鲜艳的南风','字幕清楚，省事'],
+  ['午后的云','收藏了'],
+  ['小木','画面挺清晰']
+].map(([name,message])=>({name,message,sample:true}));
+let playbackCommentLimit=5;
+
+function renderPlayback(entry){
+  activeVideo=entry;
+  const title=byId('playback-title');
+  title.textContent=entry.code&&!entry.title.startsWith(entry.code)?entry.code+' '+entry.title:entry.title;
+  byId('playback-view-count').textContent=entry.views??0;
+  byId('playback-crumb-title').textContent=title.textContent;
+  const categoryLink=byId('playback-category-link');
+  const category=entry.category==='无码高清'?'无码影片':entry.category;
+  categoryLink.textContent=categories.includes(category)?category:'影片';
+  categoryLink.onclick=event=>{
+    event.preventDefault();
+    selectCategory(categories.includes(category)?category:'首页');
+    jump();
+  };
+  const player=byId('playback-player');
+  if(entry.videoUrl){
+    const video=document.createElement('video');
+    video.controls=true;
+    video.playsInline=true;
+    video.poster=entry.image;
+    video.src=entry.videoUrl;
+    player.replaceChildren(video);
+  }else{
+    const poster=new Image();
+    poster.src=entry.image;
+    poster.alt='';
+    const play=button('▶',()=>showDialog('播放提示','该示例影片暂无播放源。'));
+    play.setAttribute('aria-label','播放视频');
+    const preview=document.createElement('div');
+    preview.className='playback-preview';
+    const caption=document.createElement('strong');
+    caption.textContent=title.textContent;
+    const categoryLabel=document.createElement('small');
+    categoryLabel.textContent=entry.category;
+    const timeline=document.createElement('div');
+    timeline.className='playback-timeline';
+    const track=document.createElement('span');
+    timeline.append('00:00',track,entry.duration||'--:--');
+    const toolbar=document.createElement('div');
+    toolbar.className='playback-toolbar';
+    const comment=button('去评论…',()=>selectPlaybackTab(true));
+    const controls=document.createElement('div');
+    controls.className='playback-toolbar-controls';
+    controls.append(...['倍数','主线路','反馈','⛶'].map(label=>button(label,()=>{
+      if(label==='⛶'&&player.requestFullscreen){
+        player.requestFullscreen().catch(()=>showDialog('播放提示','当前环境无法进入全屏。'));
+      }else showDialog(label,'示例影片暂无播放源。');
+    })));
+    toolbar.append(comment,controls);
+    preview.append(caption,categoryLabel,timeline,toolbar);
+    player.replaceChildren(poster,play,preview);
+  }
+  const details=byId('playback-details');
+  details.replaceChildren();
+  [['简介',entry.description],['番号',entry.code],['分类',entry.category],['时长',entry.duration],['发行日期',entry.releaseDate]]
+    .filter(([,value])=>value).forEach(([label,value])=>{
+      const row=document.createElement('p');
+      row.textContent=label+'：'+value;
+      details.append(row);
+    });
+  byId('playback-comment-form').reset();
+  playbackCommentLimit=5;
+  selectPlaybackTab(false);
+  const key=videoKey(entry);
+  renderPlaybackComments();
+  [[playbackSaved,'playback-save','♡ 收藏','♥ 已收藏'],[playbackQueue,'playback-queue','＋ 片单','✓ 已加入片单']]
+    .forEach(([collection,id,off,on])=>{
+      const control=byId(id);
+      const update=()=>{
+        control.textContent=collection.has(key)?on:off;
+        control.setAttribute('aria-pressed',collection.has(key));
+      };
+      control.onclick=()=>{
+        if(collection.has(key)) collection.delete(key); else collection.add(key);
+        update();
+      };
+      update();
+    });
+  const candidates=[...videoCatalog.values()].filter(video=>videoKey(video)!==key&&video.code&&video.category!=='AV影评');
+  const same=candidates.filter(video=>video.category===entry.category);
+  const other=candidates.filter(video=>video.category!==entry.category);
+  const related=same.concat(other);
+  const sidebar=related.slice(0,12).map(video=>{
+    const preview=card(video);
+    if(video.duration){
+      const badge=document.createElement('span');
+      badge.className='playback-duration';
+      badge.textContent=video.duration;
+      preview.querySelector('.card-cover-frame').append(badge);
+    }
+    return preview;
+  });
+  const sideAd=document.createElement('div');
+  sideAd.className='playback-side-ad';
+  const adImage=new Image();
+  adImage.src=adImages[0];
+  adImage.alt='';
+  sideAd.append(adImage,'推广');
+  byId('playback-related').replaceChildren(sideAd,...sidebar);
+}
+function selectPlaybackTab(comments){
+  if(comments) byId('playback-comments').scrollIntoView({block:'start'});
+  else if(byId('playback-details-tab').matches(':focus')) byId('playback-details').scrollIntoView({block:'nearest'});
+  byId('playback-comments-tab').setAttribute('aria-pressed',comments);
+  byId('playback-details-tab').setAttribute('aria-pressed',!comments);
+}
+function renderPlaybackComments(){
+  const comments=(playbackComments.get(videoKey(activeVideo))||[]).concat(samplePlaybackComments);
+  byId('playback-comments-tab').textContent='● 评论留言（'+comments.length+'）';
+  byId('playback-comments-title').textContent='留言（'+comments.length+'）';
+  byId('playback-comments-more').hidden=comments.length<=playbackCommentLimit;
+  byId('playback-comment-list').replaceChildren(...comments.slice(0,playbackCommentLimit).map(({name,message,sample})=>{
+    const item=document.createElement('li');
+    const avatar=document.createElement('span');
+    avatar.className='playback-comment-avatar';
+    avatar.setAttribute('aria-hidden','true');
+    avatar.textContent='51';
+    const content=document.createElement('div');
+    const author=document.createElement('strong');
+    author.textContent=name;
+    const time=document.createElement('small');
+    time.textContent=sample?'示例留言':'刚刚';
+    const body=document.createElement('p');
+    body.textContent=message;
+    content.append(author,time,body);
+    const reply=button('回复',()=>{
+      const field=byId('playback-comment-form').elements.comment;
+      field.value='@'+name+' ';
+      field.focus();
+    });
+    item.append(avatar,content,reply);
+    return item;
+  }));
+}
+byId('playback-comments-more').onclick=()=>{
+  playbackCommentLimit+=5;
+  renderPlaybackComments();
+};
+document.querySelectorAll('.playback-official dd').forEach(row=>{
+  const value=row.textContent.trim();
+  const copy=button('▢',async()=>{
+    try{
+      await navigator.clipboard.writeText(value);
+      copy.textContent='✓';
+      setTimeout(()=>{copy.textContent='▢'},1300);
+    }catch{
+      showDialog('复制官方信息',value);
+    }
+  },'playback-copy-address');
+  copy.setAttribute('aria-label','复制 '+value);
+  row.append(copy);
+});
+byId('playback-home-link').onclick=event=>{
+  event.preventDefault();
+  byId('home-brand').click();
+};
+byId('playback-details-tab').onclick=()=>selectPlaybackTab(false);
+byId('playback-comments-tab').onclick=()=>selectPlaybackTab(true);
+byId('playback-comment-form').onsubmit=event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const name=form.elements.nickname.value.trim();
+  const message=form.elements.comment.value.trim();
+  if(!name||!message||!activeVideo) return;
+  const key=videoKey(activeVideo);
+  playbackComments.set(key,[{name,message},...(playbackComments.get(key)||[])]);
+  renderPlaybackComments();
+  form.reset();
+};
+byId('playback-share').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(location.href);
+    showDialog('分享视频','已复制当前页面链接。');
+  }catch{
+    showDialog('分享视频',location.href);
+  }
+};
+adImages.forEach((source,index)=>{
+  const image=new Image();
+  image.src=source;
+  image.alt='广告 '+(index+1);
+  image.loading='lazy';
+  byId('playback-banners').append(image);
+});
+
+const webSuggestions=document.createElement('div');
+webSuggestions.id='web-search-suggestions';
+webSuggestions.className='search-suggestions';
+webSuggestions.hidden=true;
+byId('search').append(webSuggestions);
+const searchHistory=['中文字幕','日本女优','AI精品'];
+const hotKeywords=categories.slice(1,9);
+adImages.slice(0,2).forEach(source=>{
+  const banner=new Image();
+  banner.src=source;
+  banner.alt='横幅广告';
+  byId('search-results-banner').append(banner);
+});
+function recordSearch(query){
+  const index=searchHistory.indexOf(query);
+  if(index>=0) searchHistory.splice(index,1);
+  searchHistory.unshift(query);
+  searchHistory.splice(8);
+}
+function fillSearchSuggestions(panel){
+  const mobile=panel.id==='mobile-search-suggestions';
+  const historyBlock=document.createElement('section');
+  historyBlock.className='search-history-block';
+  const historyTitle=document.createElement('h2');
+  historyTitle.textContent='搜索记录';
+  historyBlock.append(historyTitle);
+  const historyItems=document.createElement('div');
+  historyItems.className='search-history';
+  if(searchHistory.length){
+    const clear=button('清空记录',()=>{
+      searchHistory.length=0;
+      fillSearchSuggestions(panel);
+      byId(mobile?'mobile-video-query':'query').focus();
+    },'search-clear');
+    clear.setAttribute('aria-label','清空搜索记录');
+    historyBlock.append(clear);
+    historyItems.append(...searchHistory.map(query=>button(query,()=>submitSearch(query))));
+  }else historyItems.textContent='暂无搜索记录';
+  historyBlock.append(historyItems);
+  const hotBlock=document.createElement('section');
+  hotBlock.className='search-trending';
+  const hotTitle=document.createElement('h2');
+  hotTitle.textContent=mobile?'热搜榜':'热门关键词';
+  const keywords=document.createElement('ol');
+  hotKeywords.slice(0,mobile?6:8).forEach((query,index)=>{
+    const item=document.createElement('li');
+    const rank=document.createElement('span');
+    rank.className='search-rank';
+    rank.textContent=mobile?String(index+1).padStart(2,'0'):index+1;
+    rank.setAttribute('aria-hidden','true');
+    const label=document.createElement('span');
+    label.className='search-keyword';
+    label.textContent=query;
+    const control=button('',()=>submitSearch(query));
+    control.append(rank,label);
+    if(mobile){
+      const arrow=document.createElement('span');
+      arrow.className='search-rank-arrow';
+      arrow.setAttribute('aria-hidden','true');
+      control.append(arrow);
+    }
+    item.append(control);
+    keywords.append(item);
+  });
+  hotBlock.append(hotTitle,keywords);
+  const videoTitle=document.createElement('h2');
+  videoTitle.textContent=mobile?'猜你喜欢':'热门视频';
+  const videos=document.createElement('div');
+  videos.className='search-video-grid';
+  renderSearchVideos(videos,mobile);
+  panel.replaceChildren(...(mobile?[]:[historyBlock]),hotBlock,videoTitle,videos);
+}
+// The optional backend endpoint returns { codes: ["VIDEO-CODE", ...] } in GA4 rank order.
+const searchPopularEndpoint=document.querySelector('meta[name="search-popular-videos-endpoint"]').content.trim();
+const searchPopularCatalog=new Map(categoryEntries.filter(entry=>entry.code&&entry.category!=='AV影评')
+  .map(entry=>[entry.code,entry]));
+let searchPopularCodes=null;
+let searchPopularPending=false;
+function renderSearchVideos(grid,mobile){
+  const ranked=searchPopularEndpoint
+    ?[...new Set(searchPopularCodes||[])].map(code=>searchPopularCatalog.get(code)).filter(Boolean)
+    :[...searchPopularCatalog.values()];
+  const cards=ranked.slice(0,8).map(entry=>{
+    const preview=card(entry);
+    if(!mobile) preview.querySelector('p').textContent=[entry.code,entry.category].filter(Boolean).join('·');
+    return preview;
+  });
+  if(!cards.length){
+    const empty=document.createElement('p');
+    empty.setAttribute('role','status');
+    empty.textContent=searchPopularPending?'正在加载热门视频…':'暂无热门视频';
+    cards.push(empty);
+  }
+  grid.replaceChildren(...cards);
+}
+async function loadSearchPopularVideos(){
+  if(!searchPopularEndpoint||searchPopularPending||searchPopularCodes!==null) return;
+  searchPopularPending=true;
+  try{
+    const response=await fetch(searchPopularEndpoint);
+    if(!response.ok) throw new Error('Popular videos request failed');
+    const result=await response.json();
+    if(!Array.isArray(result.codes)) throw new Error('Invalid popular videos response');
+    searchPopularCodes=result.codes;
+  }catch{
+    // Keep the request retryable when the search panel is opened again.
+  }finally{
+    searchPopularPending=false;
+    document.querySelectorAll('.search-suggestions .search-video-grid').forEach(grid=>{
+      renderSearchVideos(grid,Boolean(grid.closest('#mobile-search-suggestions')));
+    });
+  }
+}
+function openWebSuggestions(){
+  if(document.body.classList.contains('h5-view')) return;
+  if(webSuggestions.hidden){
+    loadSearchPopularVideos();
+    fillSearchSuggestions(webSuggestions);
+  }
+  webSuggestions.hidden=false;
+}
+byId('query').addEventListener('focus',openWebSuggestions);
+byId('query').addEventListener('click',openWebSuggestions);
+document.addEventListener('pointerdown',event=>{
+  if(!byId('search').contains(event.target)) webSuggestions.hidden=true;
+});
+byId('search').addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!byId('search').contains(event.relatedTarget)) webSuggestions.hidden=true;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!webSuggestions.hidden){
+    byId('query').focus();
+    webSuggestions.hidden=true;
+  }
+});
+let beforeMobileSearch='';
+function leaveMobileSearch(){
+  history.replaceState(null,'',location.pathname+location.search+beforeMobileSearch);
+  setPreview();
+  byId('h5-search-toggle').focus();
+}
+byId('h5-search-toggle').onclick=()=>{
+  if(location.hash==='#search'){
+    leaveMobileSearch();
+    return;
+  }
+  beforeMobileSearch=location.hash;
+  location.hash='search';
+};
+byId('mobile-search-back').onclick=leaveMobileSearch;
+byId('mobile-search-form').onsubmit=event=>{
+  event.preventDefault();
+  submitSearch(byId('mobile-video-query').value);
+};
+window.addEventListener('hashchange',()=>{
+  if(!byId('mobile-search-page').hidden){
+    loadSearchPopularVideos();
+    fillSearchSuggestions(byId('mobile-search-suggestions'));
+    byId('mobile-video-query').value=state.query;
+    byId('mobile-search-title').focus({preventScroll:true});
+  }else if(!byId('playback-page').hidden){
+    byId('playback-title').focus({preventScroll:true});
+  }
+});
+[...categoryEntries,...entries,...recommendationVideos.values()].forEach(entry=>{
+  if(!videoCatalog.has(videoKey(entry))) videoCatalog.set(videoKey(entry),entry);
+});
+fillSearchSuggestions(byId('mobile-search-suggestions'));
+
+setPreview();
 </script>
 </body></html>
