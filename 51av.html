@@ -188,7 +188,6 @@ body.web-version-2 .notice-icon{display:none}
 .footer-brand{font-size:30px;font-weight:950;font-style:italic;color:#fff;text-decoration:none}
 .footer-brand b,.footer-contact b,.footer-contact dd a{color:var(--pink)}
 .footer-contact p{margin:5px 0 16px}.footer-contact dl{margin:0}.footer-contact dd{margin:0 0 3px}.footer-contact a{text-decoration:none}
-.footer-groups{display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));gap:14px}.footer-groups summary{font-weight:750;padding:6px 0}.footer-groups ul{list-style:none;padding:0;margin:4px 0}
 .footer-groups li button{border:0;background:none;padding:3px 0;color:#b0b3c3;font-size:13px;text-align:left}
 .footer-social{display:flex;justify-content:space-between;gap:7px;margin-top:16px}.footer-social a,.footer-social button{display:grid;justify-items:center;gap:5px;font-size:11px;color:#bfc1cf;background:none;border:0;text-decoration:none;padding:0}
 .footer-social span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#343744;color:#fff;font-size:15px}
@@ -203,7 +202,6 @@ body.web-version-2 .notice-icon{display:none}
 .footer-copyright{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid #272936;text-align:center;color:#d6d8e3;font-size:13px}
 .footer-copyright b{color:var(--pink)}
 
-body:not(.h5-view) .footer-groups summary{display:none}
 .h5-view .site-footer .footer-layout{width:calc(100% - 24px);gap:15px}
 .h5-view .footer-contact{padding:14px;border:1px solid #3a2c3d;border-radius:14px;background:radial-gradient(ellipse at top left,#402237 0,transparent 58%),#191b26}
 .h5-view .footer-brand{display:inline-block;padding:1px 8px 2px 0;font-size:29px;line-height:1.1}
@@ -212,10 +210,6 @@ body:not(.h5-view) .footer-groups summary{display:none}
 .h5-view .footer-contact dd{margin:0;min-width:0;font-weight:650}
 .h5-view .footer-contact dd a{overflow-wrap:anywhere;color:#ffa2c1}
 .h5-view .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;column-gap:8px}
-.h5-view .footer-groups summary{padding:9px 10px;white-space:nowrap}
-.h5-view .footer-groups summary::after{float:right;content:'';width:7px;height:7px;margin:6px 2px 0 5px;border-right:1.5px solid #b7b6c5;border-bottom:1.5px solid #b7b6c5;transform:rotate(45deg)}
-.h5-view .footer-groups details[open] summary::after{transform:translateY(3px) rotate(225deg)}
-.h5-view .footer-groups ul{padding:0 11px 8px}
 
 body.pc-version-2{--pc-sidebar:clamp(176px,17vw,238px);--pc-preview-bar:36px}
 .pc-version-2 .preview-switch{position:sticky;top:0;z-index:8;min-height:var(--pc-preview-bar);align-items:center}
@@ -385,9 +379,6 @@ body:is(.web-version-2,.pc-version-2) #site-content .card:is(:hover,:focus-withi
     width:min(100%,410px);align-self:flex-end;
   }
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-items:center}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups details:first-child{justify-self:start}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups details:last-child{justify-self:end}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups ul{margin:0;text-align:right}
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups li button{text-align:right}
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-social{
     display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin-top:auto;padding-top:12px;
@@ -415,9 +406,6 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-brand-intro{display:b
     grid-column:3;grid-row:1;padding:6px clamp(8px,1.5vw,24px) 6px 0;
   }
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups{gap:6px;justify-items:center}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups details:first-child{justify-self:start}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups details:last-child{justify-self:end}
-  body:is(.web-version-2,.pc-version-2) #site-footer .footer-groups :is(ul,button){text-align:left}
   body:is(.web-version-2,.pc-version-2) #site-footer :is(.footer-groups,.footer-social){width:100%;max-width:320px;align-self:flex-end}
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-social{gap:6px;justify-content:space-between}
   body:is(.web-version-2,.pc-version-2) #site-footer .footer-social span{background:#252639;color:#ffdce9}
@@ -649,11 +637,10 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 #playback-comment-list p{margin:2px 0 0;color:#fff}
 #playback-comment-list button,#playback-comments-more{border:0;background:none;color:var(--pink);cursor:pointer}
 #playback-comments-more:not([hidden]){display:block;margin:8px auto 12px}
-.h5-view.video-view #site-content>#notices{display:block}
 .h5-view.video-view #notices{background:#222532}
 .h5-view.video-view #notices .notice-icon{display:none}
 .h5-view.video-view #playback-page{width:calc(100% - 22px);padding-top:22px}
-.h5-view.video-view .playback-crumb{display:none}
+.h5-view.video-view #playback-page .playback-crumb{margin-bottom:12px}
 .h5-view.video-view .playback-player{aspect-ratio:16/9;border-radius:2px}
 .h5-view.video-view .playback-player>button{width:36px;height:36px}
 .h5-view.video-view .playback-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:6px 12px;background:linear-gradient(180deg,#07070c90,transparent 24%,transparent 63%,#07070cf5);pointer-events:none}
@@ -684,7 +671,7 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 .h5-view .playback-related{display:none}
 #playback-page #recommendations{width:100%;margin-top:24px}
 .pc-version-2 #playback-page #rec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pc-version-2 #playback-page #rec-grid>.card:nth-child(n+5){display:none}
+.pc-version-2 #playback-page #rec-grid>.card:nth-child(n+9){display:none}
 .h5-view .playback-banners{grid-template-columns:minmax(0,1fr)}
 #search:focus-within{border-color:#3b3c4e}
 #query:focus,#mobile-video-query:focus{outline:none;box-shadow:none}
@@ -695,10 +682,140 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 .prd-checklists th,.prd-checklists td{padding:9px 10px;border-bottom:1px solid #ffffff15;vertical-align:top}
 .prd-checklists thead{background:#242634}
 .prd-checklists :is(th,td):first-child,.prd-checklists tbody th{white-space:nowrap}
-</style><meta name="search-popular-videos-endpoint" content=""></head>
+#site-footer #footer-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;
+  list-style:none;margin:0;padding:0;position:static;justify-items:start;
+}
+#site-footer #footer-links li button{display:block;text-align:left;padding:3px 0;color:#bdc5d6;white-space:nowrap}
+#site-footer #footer-links li button:hover{color:var(--pink)}
+#site-footer #footer-links+.footer-social{margin-top:24px}
+.h5-view #site-footer #footer-links{gap:5px 8px}
+.h5-view #site-footer #footer-links li button{font-size:13px}
+.h5-view #site-footer #footer-links+.footer-social{margin-top:20px}
+#playback-details{color:#b8c5d6;font-size:15px;line-height:1.58;overflow-wrap:anywhere}
+#playback-details .playback-description{margin:0 0 12px}
+.playback-metadata{display:grid;gap:8px;margin:0 0 18px}
+.playback-metadata dt,.playback-metadata dd{display:inline;margin:0}
+.playback-metadata-stacked dd{display:block;color:#ffce77}
+.search-results-crumb{padding-top:12px;margin-bottom:0;scroll-margin-top:calc(var(--pc-preview-bar,0px) + 62px)}
+#search-results-crumb[hidden],.h5-view #search-results-crumb{display:none}
+#playback-details{font-size:16px;line-height:1.5}
+#playback-details .playback-description{margin-bottom:13px}
+.playback-metadata{gap:10px}
+.playback-metadata-stacked dd{line-height:1.5}
+#notices[hidden],#h5-results-search[hidden]{display:none}
+.pc-version-2>#notices{margin-left:var(--pc-sidebar)}
+#h5-results-search,#h5-results-summary{display:none}
+.h5-view.search-results-view #site-content .categories,
+.h5-view.search-results-view #site-content #list-count,
+.h5-view.search-results-view .desktop-results-title{display:none}
+.h5-view.search-results-view #h5-results-search,.h5-view #h5-results-summary{display:block}
+.h5-view.search-results-view #search-results-heading{font-size:16px;line-height:1.4;text-align:left;margin:9px 0 2px}
+.h5-view.search-results-view #list-head{margin-top:0}
+#h5-results-form{display:flex;width:100%;align-items:center;gap:8px;padding-inline:13px;border:0;border-radius:24px;background:#23242b}
+#h5-results-query{min-width:0;flex:1;padding:10px 0;border:0;background:transparent;color:inherit}
+#h5-results-query:focus{outline:none;box-shadow:none}
+#h5-results-form button{padding:5px 0;background:transparent;color:var(--pink)}
+#site-footer .h5-footer-folders,.h5-view #site-footer #footer-links{display:none}
+.h5-view #site-footer .h5-footer-folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.h5-footer-folders summary{display:flex;align-items:center;justify-content:space-between;gap:4px;cursor:pointer;padding:6px 2px;font-weight:650;list-style:none}
+.h5-footer-folders summary::-webkit-details-marker{display:none}
+.h5-footer-folders summary::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-inline-end:5px}
+.h5-footer-folders details[open] summary::after{transform:rotate(225deg)}
+.h5-footer-folders ul{list-style:none;margin:5px 0 0;padding:0 2px}
+.h5-footer-folders li button{white-space:nowrap}
+.h5-view #site-footer .h5-footer-folders+.footer-social{margin-top:20px}
+.h5-view.search-results-view #h5-results-search{
+  position:sticky;top:var(--h5-header-height,54px);z-index:4;
+  padding-block:4px 8px;background:var(--bg);
+  scroll-margin-top:var(--h5-header-height,54px);
+}
+.detail-v2-related-title{display:none}
+.detail-v2 #playback-page{max-width:1460px;--detail-v2-panel:#181d29;--detail-v2-accent:#79c9ff}
+.detail-v2 .playback-layout{grid-template-columns:minmax(0,1fr) clamp(232px,25%,320px);gap:16px;align-items:start}
+.detail-v2 .playback-layout>div{min-width:0}
+.detail-v2 .playback-player{border:1px solid #292e3d;border-radius:14px;background:#090b10}
+.detail-v2 .playback-player img{object-fit:contain}
+.detail-v2 .playback-player>button{width:58px;height:58px;border:0;background:#162236df;color:#b3e1ff}
+.detail-v2 .playback-player>button:hover{background:#294868}
+.detail-v2 #playback-title{font-size:clamp(19px,2vw,27px);line-height:1.3;margin:16px 0}
+.detail-v2 .playback-official,.detail-v2 .playback-related{background:var(--detail-v2-panel);border:1px solid #2a3040;border-radius:14px}
+.detail-v2 .playback-actions{justify-content:flex-start;margin-block:16px;gap:10px}
+.detail-v2 .playback-actions button{background:var(--detail-v2-panel);border-radius:18px;padding:6px 12px}
+.detail-v2 .playback-tabs button[aria-pressed=true]{color:var(--detail-v2-accent);box-shadow:inset 0 -2px var(--detail-v2-accent)}
+.detail-v2 .playback-related{display:block;padding:13px}
+.detail-v2 .detail-v2-related-title{display:block;margin:0 0 11px}
+.detail-v2 #playback-info{
+  min-width:0;background:var(--detail-v2-panel);border:1px solid #2a3040;
+  border-radius:14px;padding:12px;max-height:clamp(320px,46vw,690px);overflow:auto;scrollbar-width:thin;
+}
+.detail-v2 #playback-info .playback-tabs{margin:0 0 12px}
+.detail-v2 #playback-info [hidden]{display:none}
+.detail-v2 #playback-details{font-size:14px}
+.detail-v2 .playback-related{margin-top:20px}
+.detail-v2 #playback-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.detail-v2 .playback-related .card,.detail-v2 .playback-side-ad{display:block;min-width:0;margin:0;padding:7px;background:#202635;border-radius:9px}
+.detail-v2 .playback-related .card:hover{background:#29364a}
+.detail-v2 .playback-related .cover{aspect-ratio:3/2}
+.detail-v2 #site-content .playback-related .card h3{margin-top:5px;-webkit-line-clamp:2}
+.h5-view.detail-v2 .playback-layout{display:flex;flex-direction:column}
+.h5-view.detail-v2 #playback-layout>div:first-child{display:contents}
+.h5-view.detail-v2 #playback-info{width:100%;order:1;max-height:none}
+@media(max-width:760px){
+  .detail-v2:not(.h5-view) .playback-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+  .detail-v2:not(.h5-view) #playback-layout>div:first-child{display:contents}
+  .detail-v2:not(.h5-view) #playback-info{grid-row:5;max-height:none}
+  .detail-v2 #playback-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.detail-v2 .playback-layout{container-type:inline-size}
+.detail-v2 .playback-player{border-radius:2px;border:0;background:#090a0f}
+.detail-v2 .playback-player img{object-fit:cover;filter:brightness(.78)}
+.detail-v2 .playback-player>button{
+  width:42px;height:42px;border:1px solid #ffffff66;
+  background:#202125b8;color:#fff;font-size:18px
+}
+.detail-v2 .playback-player>button:hover{background:#32333be0}
+.detail-v2 .playback-preview{
+  position:absolute;inset:auto 0 0;padding:28px 14px 5px;
+  background:linear-gradient(transparent,#08090ded 70%);color:#fff;font-size:13px;pointer-events:none
+}
+.detail-v2 .playback-preview strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-v2 .playback-preview small{margin:3px 0 7px;color:#c1c3ce}
+.detail-v2 .playback-timeline{font-size:11px}
+.detail-v2 .playback-timeline span{height:3px;background:#ffffff45}
+.detail-v2 .playback-toolbar-controls{min-width:0;gap:clamp(2px,.55vw,10px)}
+.detail-v2 .playback-toolbar button{pointer-events:auto;white-space:nowrap;background:transparent}
+.detail-v2 .playback-control-icon{font-size:15px;line-height:1}
+.detail-v2 .playback-comment-shortcut{
+  min-width:clamp(46px,14vw,132px);border:1px solid #ffffff40;border-radius:20px;
+  padding:3px 8px;text-align:left;color:#c4c6cf;font-size:11px
+}
+.detail-v2 #playback-info{
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  height:max(310px,calc((100cqw - clamp(232px,25cqw,320px) - 16px)*.5625));
+  max-height:none
+}
+.detail-v2 #playback-info .playback-tabs{flex:none}
+.detail-v2 #playback-details,.detail-v2 .playback-comment-feed{min-height:0;overflow:auto;scrollbar-width:none}
+.detail-v2 #playback-details::-webkit-scrollbar,.detail-v2 .playback-comment-feed::-webkit-scrollbar{display:none}
+.detail-v2 #playback-comments:not([hidden]){display:flex;min-height:0;flex:1;flex-direction:column}
+.detail-v2 .playback-comment-feed{flex:1}
+.detail-v2 #playback-comment-form{flex:none;margin-top:8px}
+.detail-v2 #playback-comment-form textarea{height:clamp(65px,12cqw,112px);resize:none}
+@media(max-width:760px){
+  .detail-v2 #playback-info{height:360px}
+  .detail-v2 .playback-preview{padding-inline:8px}
+  .detail-v2 .playback-toolbar button{font-size:10px}
+  .detail-v2 .playback-toolbar .playback-control-icon{font-size:12px}
+}
+.h5-view.detail-v2 .playback-preview strong{position:static}
+.h5-view.detail-v2 .playback-preview small{display:block}
+.h5-view.detail-v2 .playback-toolbar-controls{gap:2px}
+#view-detail2[hidden],.prd-panel article[hidden]{display:none}
+</style><meta name="search-popular-videos-endpoint" content=""><meta name="player-promo-image" content=""></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
-  <button type="button" id="view-pc2">Web</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
+  <button type="button" id="view-pc2">Web</button><button type="button" id="view-h5">H5</button><button type="button" id="view-detail2" aria-controls="playback-page" hidden>详情版本2</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
 </div>
 <header id="site-header"><div class="wrap bar">
 <a class="brand" id="home-brand" href="./51av-homepage.html" aria-label="51AV 首页，返回首页">
@@ -712,6 +829,7 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 <details id="official"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1" stroke-linecap="round"/></svg>官方信息</summary><div class="menu" id="official-menu"></div></details><details class="language"><summary id="language"><span id="lang-flag">🇨🇳</span> <span id="lang-label">简体中文</span></summary><div class="menu" id="languages"></div></details><div class="auth"><button id="login" aria-label="注册/登录"><svg class="pc-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" stroke-linecap="round"/></svg><span class="auth-label">注册/登录</span><svg class="h5-account" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffe8f0"/><circle cx="16" cy="12" r="5" fill="#bd4874"/><path d="M7 25a9 9 0 0 1 18 0" fill="#bd4874"/></svg></button></div>
 </div></header>
 <div class="pc-utility" id="pc-utility" role="group" aria-label="搜索和站点工具" hidden></div>
+<div class="notice" id="notices"><div class="wrap"><span class="notice-icon" role="img" aria-label="公告"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="m8 17 4 10 5-2-3-9" fill="#b73267"/><path d="M4 12a3 3 0 0 1 3-3h7l10-5v21l-10-5H7a3 3 0 0 1-3-3z" fill="#ff639a"/><path d="M7 10h7v9H7z" fill="#ffc6db"/><path d="m26 9 3-2m-3 8h4m-4 6 3 2" stroke="#ffbf65" stroke-width="2" stroke-linecap="round"/></svg></span><div class="notice-clip"><div id="notice-track" class="notice-track"></div></div></div></div>
 <main id="site-content">
 <section class="hero" id="homepage-hero" aria-label="首页推荐">
   <div class="hero-visuals" id="hero-visuals" aria-hidden="true"></div>
@@ -727,15 +845,32 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
     <button type="button" id="banner-next" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
 </section>
-<div class="notice" id="notices"><div class="wrap"><span class="notice-icon" role="img" aria-label="公告"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="m8 17 4 10 5-2-3-9" fill="#b73267"/><path d="M4 12a3 3 0 0 1 3-3h7l10-5v21l-10-5H7a3 3 0 0 1-3-3z" fill="#ff639a"/><path d="M7 10h7v9H7z" fill="#ffc6db"/><path d="m26 9 3-2m-3 8h4m-4 6 3 2" stroke="#ffbf65" stroke-width="2" stroke-linecap="round"/></svg></span><div class="notice-clip"><div id="notice-track" class="notice-track"></div></div></div></div>
 <div class="wrap categories" aria-label="频道分类">
   <div class="rail" id="rail" tabindex="0" aria-label="内容分类"></div>
   <button type="button" id="h5-category-more" aria-label="展开更多分类" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="h5-category-more-text">展开</span></button>
   <button type="button" class="h5-category-menu" id="h5-menu" aria-label="打开站点菜单" aria-controls="h5-drawer" aria-expanded="false" hidden></button>
 </div>
+<nav class="wrap playback-crumb search-results-crumb" id="search-results-crumb" aria-label="面包屑" hidden>
+  <a id="search-results-home-link" href="#">首页</a>
+  <span aria-hidden="true">›</span>
+  <span aria-current="page">搜索结果</span>
+</nav>
+<div class="wrap" id="h5-results-search" hidden>
+  <div class="mobile-search-heading">
+    <button type="button" id="h5-results-back" aria-label="返回搜索"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <strong>搜索</strong>
+  </div>
+  <form id="h5-results-form" role="search">
+    <input type="search" id="h5-results-query" aria-label="搜索内容" placeholder="搜索你感兴趣的内容">
+    <button type="submit">搜索</button>
+  </form>
+</div>
 <div class="wrap search-results-banner" id="search-results-banner" aria-label="搜索结果顶部广告" hidden></div>
 <section class="wrap section" id="content">
-<h2 id="search-results-heading" tabindex="-1" hidden><span id="search-results-query"></span> 搜索结果</h2>
+<h2 id="search-results-heading" tabindex="-1" hidden>
+  <span class="desktop-results-title"><span id="search-results-query"></span> 搜索结果</span>
+  <span id="h5-results-summary"></span>
+</h2>
 <div class="section-head" id="list-head"><div class="list-title"><h2 id="heading" tabindex="-1">最近更新</h2><span id="list-count" hidden></span></div>
 <button id="more-recent">查看更多 ›</button>
 <div class="list-sort" id="list-sort" hidden><span id="sort-caption">排序</span><details id="sort-menu"><summary aria-labelledby="sort-caption sort-value"><span id="sort-value">最近更新</span></summary><div class="menu sort-options" id="sort-options"></div></details></div>
@@ -764,7 +899,7 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
     <a id="playback-category-link" href="#"></a><span aria-hidden="true">›</span>
     <span id="playback-crumb-title" aria-current="page"></span>
   </nav>
-  <div class="playback-layout">
+  <div class="playback-layout" id="playback-layout">
     <div>
       <div class="playback-player" id="playback-player"></div>
       <h1 id="playback-title" tabindex="-1"></h1>
@@ -772,25 +907,29 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
         <strong><span aria-hidden="true">◀</span> 官方地址信息</strong> <span class="playback-official-hint">建议收藏保存</span>
         <dl><div><dt>最新域名</dt><dd>51av31.com</dd></div><div><dt>永久入口</dt><dd>51avhd.com</dd></div><div><dt>官方邮箱</dt><dd>51avwang@gmail.com</dd></div></dl>
       </section>
-      <div class="playback-actions">
+      <div class="playback-actions" id="playback-actions">
         <button type="button" id="playback-save">♡ 收藏</button><button type="button" id="playback-queue">＋ 片单</button><button type="button" id="playback-share">↗ 分享</button><span class="playback-views" aria-label="观看数">◉ <span id="playback-view-count">0</span></span>
       </div>
+      <div id="playback-info">
       <div class="playback-tabs" role="group" aria-label="视频信息">
         <button type="button" id="playback-details-tab" aria-controls="playback-details">▦ 详情</button><button type="button" id="playback-comments-tab" aria-controls="playback-comments">评论留言</button>
       </div>
       <div id="playback-details" class="playback-copy"></div>
       <section id="playback-comments" aria-labelledby="playback-comments-title">
-        <h2 id="playback-comments-title">留言（0）</h2>
-        <ul id="playback-comment-list"></ul>
-        <button type="button" id="playback-comments-more" hidden>加载更多评论 ⌄</button>
+        <div class="playback-comment-feed">
+          <h2 id="playback-comments-title">留言（0）</h2>
+          <ul id="playback-comment-list"></ul>
+          <button type="button" id="playback-comments-more" hidden>加载更多评论 ⌄</button>
+        </div>
         <form class="playback-comment" id="playback-comment-form">
           <input name="nickname" aria-label="昵称" placeholder="输入昵称" maxlength="32" required>
           <textarea name="comment" aria-label="评论" placeholder="在这里输入您的评论…" rows="4" maxlength="500" required></textarea>
           <button type="submit">发表评论</button>
         </form>
       </section>
+      </div>
     </div>
-    <aside class="playback-related" aria-label="相关推荐"><div id="playback-related"></div></aside>
+    <aside id="playback-related-section" class="playback-related" aria-label="相关推荐"><h2 class="detail-v2-related-title">相关推荐</h2><div id="playback-related"></div></aside>
   </div>
   <div class="playback-banners" id="playback-banners" aria-label="播放详情底部广告"></div>
 </section>
@@ -833,8 +972,10 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
         <tr><td>01</td><th scope="row">首页导航栏</th><td>Logo 返回首页，顶栏提供搜索、精品 App、官方信息、语种和注册／登录。</td></tr>
         <tr><td>02</td><th scope="row">首页内容</th><td>配置模块每行 5 部、展示两行，列表标题统一常规字重。</td></tr>
         <tr><td>03</td><th scope="row">分类列表</th><td>常规分类每行 5 部、每页四行，横幅广告紧接分页下方。</td></tr>
-        <tr><td>04</td><th scope="row">搜索</th><td>聚焦显示搜索记录、热词与热门视频。热词和视频均为每行 4 个。热门视频取 GA4 近 7 天播放量前 8，结果页顶部横幅广告每行两张。</td></tr>
-        <tr><td>05</td><th scope="row">播放详情</th><td>左侧评论表单下方复用首页「为你推荐」，展示一行 4 部视频，底部横幅广告每行两张。</td></tr>
+        <tr><td>04</td><th scope="row">搜索</th><td>聚焦显示搜索记录、热词与热门视频。热词和视频均为每行 4 个。热门视频取 GA4 近 7 天播放量前 8，结果页顶部展示面包屑，横幅广告每行两张。</td></tr>
+        <tr><td>05</td><th scope="row">播放详情</th><td>左侧评论表单下方复用首页「为你推荐」，展示两行视频，每行 4 部。详情顶部展示站内公告，底部横幅广告每行两张。</td></tr>
+        <tr><td>06</td><th scope="row">播放器宣传图</th><td>播放前默认显示一张可配置宣传图。播放开始后显示视频画面，宣传图缺省时使用影片封面。</td></tr>
+        <tr><td>07</td><th scope="row">注册规则</th><td>注册规则校验</td></tr>
       </tbody>
     </table>
     <h2>H5 迭代清单</h2>
@@ -843,30 +984,34 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
       <tbody>
         <tr><td>01</td><th scope="row">首页导航栏</th><td>顶部保留站点入口，首页分类默认两排，支持展开和收起。</td></tr>
         <tr><td>02</td><th scope="row">分类列表</th><td>横幅广告放在分页下方，每行一张。</td></tr>
-        <tr><td>03</td><th scope="row">搜索</th><td>搜索页保留公共顶栏，热搜每行两个，搜索视频沿用 GA4 近 7 天榜单。结果页保留分类导航、顶部横幅广告、结果标题与排序。</td></tr>
-        <tr><td>04</td><th scope="row">播放详情</th><td>「为你推荐」展示 6 部视频。广告位置：挪动至底部，横幅广告每行一张。</td></tr>
+        <tr><td>03</td><th scope="row">搜索</th><td>搜索页保留公共顶栏，热搜共 8 个，每行两个，搜索视频沿用 GA4 近 7 天榜单。结果页搜索栏固定在横幅广告上方，展示匹配数量与排序。</td></tr>
+        <tr><td>04</td><th scope="row">播放详情</th><td>顶部展示站内公告与面包屑，「为你推荐」展示 6 部视频。广告位置：挪动至底部，横幅广告每行一张。</td></tr>
+        <tr><td>05</td><th scope="row">播放器宣传图</th><td>播放前默认显示一张可配置宣传图。播放开始后显示视频画面，宣传图缺省时使用影片封面。</td></tr>
+        <tr><td>06</td><th scope="row">注册规则</th><td>注册规则校验</td></tr>
       </tbody>
     </table>
   </article>
   <article><h2>顶部导航</h2>
-  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标进入保留公共顶栏的搜索页。向下滚动后，右下角显示「返回顶部」。</p>
+  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标进入保留公共顶栏的搜索页。向下滚动后，右下角显示「返回顶部」。Web 与 H5 的所有站点页面在公共顶栏下方展示公告。</p>
   <p><strong>验收</strong> 切换语种显示对应名称，点击分类后可看到对应列表标题，首页和分类页均可通过 Logo 返回「首页」。</p></article>
   <article><h2>全局列表标题</h2>
   <p>Web 首页每个配置模块展示两行视频卡片，每行 5 个，共 10 个。内容卡片标题沿用首页列表的常规字重。</p>
   <p><strong>验收</strong> Web 首页各配置模块按每行 5 个、两行展示，卡片标题样式统一。</p></article>
+  <article hidden><h2>详情版本2预览</h2>
+  <p>顶栏新增「详情版本2」入口。预览将详情和评论放在播放器右侧，可切换查看。相关推荐移到「为你推荐」下方。右栏隐藏滚动条，评论列表可滚动，发布表单固定在右栏底部。窄屏时详情与评论区排列在播放器下方。</p></article>
   <article><h2>全局播放详情</h2>
   <p>Web 和 H5 播放详情页的「相关推荐」视频卡片标题，分别沿用同端首页视频卡片的字号、字重、行高和长标题截断规则。播放详情页横幅广告 Web 每行两张，H5 每行一张。双端播放详情复用首页「为你推荐」，包括卡片规格、推荐偏好和换一批。</p>
   <p><strong>验收</strong> 同一端对比首页和播放详情的卡片标题样式一致，横幅广告按对应端列数展示。</p></article>
   <article><h2>搜索推荐</h2>
   <p>Web 搜索框聚焦时展开推荐面板，展示可清空的搜索记录、两行热门关键词（每行 4 个）及两行热门视频（每行 4 个）。搜索记录最多两行，右侧提供「清空记录」。热门视频展示单行标题及番号·分类。Web 搜索结果列表上方的横幅广告每行两张。点击关键词进入搜索结果，点击热门视频进入播放详情。H5 点击顶部搜索图标打开独立搜索页，保留公共顶栏及返回入口。</p>
   <p><strong>热门视频数据</strong> Web 和 H5 共用近 7 个完整自然日的 GA4 播放榜单，按 GA4 媒体资源时区计算。按视频标识汇总播放开始事件次数，降序取当前可展示的视频前 8 部。榜单由服务端返回，前端按返回顺序展示。原型未配置榜单接口时展示示例视频。</p>
-  <p><strong>验收</strong> Web 聚焦搜索框可见推荐面板，点击外部或按 Esc 可关闭。H5 热搜榜每行两个，支持提交搜索、点击热门视频和返回原页面。双端搜索框聚焦时保持默认样式。</p></article>
+  <p><strong>验收</strong> Web 聚焦搜索框可见推荐面板，点击外部或按 Esc 可关闭。H5 热搜榜共 8 个，每行两个，支持提交搜索、点击热门视频和返回原页面。双端搜索框聚焦时保持默认样式。</p></article>
   <article><h2>精品 App</h2>
   <p>点击顶栏「精品 App」进入独立页面。页面沿用原站长推荐的应用网格，图标在上、名称在下，Web 每行 10 个，H5 每行 5 个，超出自动换行。应用入口统一在该页展示。</p>
   <p><strong>验收</strong> Web 和 H5 都可从顶栏进入，地址可直接定位该页。从页面点击 Logo 可回到首页「首页」。正式应用链接由运营提供，原型点击展示待配置提示。</p></article>
   <article><h2>页脚优化</h2>
-  <p>沿用 51AV Logo、最新地址、永久入口、官方邮箱和社交入口。Web 直接展示次级链接。H5 将 Logo 和联系方式收纳在品牌卡片内，「关于」「隐私」「其他」同排展示，默认收起，展开一栏时自动收起其他栏。</p>
-  <p><strong>验收</strong> H5 各栏可独立展开或收起。Web 和 H5 的版权文案在页脚最底部独占一行并居中，51AV 字样加粗。</p></article>
+  <p>沿用 51AV Logo、最新地址、永久入口、官方邮箱和社交入口。Web 次级链接按三列三行展示。H5 将 Logo 和联系方式收纳在品牌卡片内，「关于」「隐私」「其他」同排默认折叠，同一时间仅展开一组。双端链接区与社交图标之间留出间距。</p>
+  <p><strong>验收</strong> H5 页脚三组标题同排，默认收起，点击可展开。Web 和 H5 的版权文案在页脚最底部独占一行并居中，51AV 字样加粗。</p></article>
   <article><h2>首页模块配置</h2>
   <ul>
     <li><strong>首页模块</strong> 「最近更新」「本周热门」「为你推荐」均支持后台配置。可设置展示名称、启停、排序、内容来源、展示数量及适用端。</li>
@@ -875,7 +1020,7 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
   </ul>
   <p><strong>验收</strong> 发布后，模块和分类按对应端的启停及排序展示；广告只出现在所属模块下方，分类导航下方无首页广告。</p></article>
   <article><h2>注册与登录</h2>
-  <ul><li>用户名为 6–11 位英文字母或数字，纯字母、纯数字或混合均可。</li><li>密码至少 6 个字符，无字符组合要求。确认密码须与密码一致。</li><li>注册时校验用户名是否已存在。用户名已被使用时，提示「该用户名已被使用，请更换用户名」。</li></ul></article>
+  <ul><li>注册用户名正则为 <code>^[A-Za-z0-9]{6,11}$</code>，允许 6–11 位英文字母、数字或混合。该规则仅用于注册。</li><li>密码至少 6 个字符，无字符组合要求。确认密码须与密码一致。</li><li>注册时校验用户名是否已存在。用户名已被使用时，提示「该用户名已被使用，请更换用户名」。</li></ul></article>
 </section>
 <footer class="site-footer" id="site-footer"><div class="wrap footer-layout">
   <div class="footer-contact">
@@ -890,10 +1035,21 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
     <dl><dt>51AV最新地址:</dt><dd><a href="https://51av31.com">https://51av31.com</a></dd><dt>51AV永久入口:</dt><dd><a href="https://51avhd.com">https://51avhd.com</a></dd><dt>51AV官方邮箱:</dt><dd><a href="mailto:51avwang@gmail.com">51avwang@gmail.com</a></dd></dl>
   </div>
   <div class="footer-right">
-    <div class="footer-groups" id="footer-links">
-      <details open><summary>关于</summary><ul><li><button>商务合作</button></li><li><button>回家的路</button></li></ul></details>
-      <details open><summary>隐私</summary><ul><li><button>关于我们</button></li><li><button>特别声明</button></li></ul></details>
-      <details open><summary>其他</summary><ul><li><button>常见问题</button></li><li><button>联系我们</button></li></ul></details>
+    <ul class="footer-groups" id="footer-links" aria-label="页脚链接">
+      <li><button type="button">商务合作</button></li>
+      <li><button type="button">回家的路</button></li>
+      <li><button type="button">联系我们</button></li>
+      <li><button type="button">常见问题</button></li>
+      <li><button type="button">使用条款</button></li>
+      <li><button type="button">关于我们</button></li>
+      <li><button type="button">特别声明</button></li>
+      <li><button type="button">报告捐赠</button></li>
+      <li><button type="button">2257A</button></li>
+    </ul>
+    <div class="footer-groups h5-footer-folders" aria-label="页脚链接">
+      <details name="h5-footer-sections"><summary>关于</summary><ul><li><button type="button">商务合作</button></li><li><button type="button">回家的路</button></li><li><button type="button">2257A</button></li></ul></details>
+      <details name="h5-footer-sections"><summary>隐私</summary><ul><li><button type="button">关于我们</button></li><li><button type="button">特别声明</button></li><li><button type="button">报告捐赠</button></li></ul></details>
+      <details name="h5-footer-sections"><summary>其他</summary><ul><li><button type="button">常见问题</button></li><li><button type="button">联系我们</button></li><li><button type="button">使用条款</button></li></ul></details>
     </div>
     <div class="footer-social">
       <button type="button" data-topic="官方群组"><span aria-hidden="true">➤</span>官方群组</button>
@@ -1144,7 +1300,12 @@ function render(){
   heading.hidden=Boolean(state.query);
   heading.textContent=listing?state.category:'最近更新';
   byId('search-results-query').textContent=state.query;
+  document.body.classList.toggle('search-results-view',Boolean(state.query));
+  byId('h5-results-search').hidden=!state.query;
+  byId('h5-results-query').value=state.query;
+  byId('h5-results-summary').textContent='为您找到关键词“'+state.query+'”'+total+'部';
   byId('search-results-banner').hidden=!state.query;
+  byId('search-results-crumb').hidden=!state.query;
   byId('list-count').textContent=total+(state.category==='AV影评'?'篇影评':state.query?' 部影片':'部');
   byId('list-count').hidden=!listing;
   byId('list-head').classList.toggle('category-head',listing);
@@ -1207,7 +1368,8 @@ byId('home-brand').onclick=event=>{
 };
 function jump(){
   byId(state.query?'search-results-heading':'heading').focus({preventScroll:true});
-  byId(state.query?'search-results-banner':'content').scrollIntoView({block:'start'});
+  const target=state.query?(document.body.classList.contains('h5-view')?'h5-results-search':'search-results-crumb'):'content';
+  byId(target).scrollIntoView({block:'start'});
 }
 const categoryIconPaths=["M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z", "M3 4h18v16H3z M6 12h5m2 0h5M6 16h8", "M3 4h18v16H3z M10 8l5 4-5 4z", "M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2 M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0", "M7 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M4 20v-2a6 6 0 0 1 12 0v2 M19 8v6m-3-3h6", "M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.2l5.9-.9z", "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6", "M3 5h13v14H3z M16 10l5-3v10l-5-3z", "M3 5h18v15H3z M3 9h18m-12 3 5 3-5 3z", "M5 3v18M5 4h15l-3 4 3 4H5", "M12 2v5m0 10v5M2 12h5m10 0h5M8 8l8 8m0-8-8 8", "M4 5h16v12H9l-5 4z M8 9h8m-8 4h6"];
 categories.forEach((category,index)=>{
@@ -1292,7 +1454,7 @@ byId('search').onsubmit=event=>{
   event.preventDefault();
   submitSearch(byId('query').value);
 };
-const menus=[...document.querySelectorAll('details:not(.footer-groups details)')];
+const menus=[...document.querySelectorAll('details:not(.h5-footer-folders details)')];
 menus.forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)menus.filter(other=>other!==menu).forEach(other=>other.open=false)}));
 document.addEventListener('click',event=>menus.filter(menu=>!menu.contains(event.target)).forEach(menu=>menu.open=false));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')menus.filter(menu=>menu.open).forEach(menu=>{menu.open=false;menu.querySelector('summary').focus()})});
@@ -1477,7 +1639,7 @@ function renderRecommendations(message=''){
 byId('rec-refresh').onclick=()=>{
   const available=recPool.length-dismissed.size;
   const webPlayback=document.body.matches('.pc-version-2.video-view');
-  const visible=webPlayback?4:document.body.classList.contains('h5-view')?6:homeModuleSize;
+  const visible=webPlayback?8:document.body.classList.contains('h5-view')?6:homeModuleSize;
   batch+=available>visible?visible:1;
   renderRecommendations('已换一批推荐。');
 };
@@ -1540,44 +1702,48 @@ utilitySizeObserver.observe(pcUtility);
 let selectedPreview=null;
 function setPreview(){
   const prd=selectedPreview==='prd';
-  const appsPage=location.hash==='#apps';
-  const h5=selectedPreview?selectedPreview==='h5':mobileViewport.matches;
+  const detail2=selectedPreview==='detail2';
+  const appsPage=!detail2&&location.hash==='#apps';
+  const h5=selectedPreview&&!detail2?selectedPreview==='h5':mobileViewport.matches;
   const pc2=!h5&&!prd;
-  const video=videoForRoute();
-  const mobileSearch=h5&&location.hash==='#search';
+  const video=videoForRoute()||(detail2?categoryEntries.find(entry=>entry.code&&entry.category!=='AV影评'):null);
+  document.body.classList.toggle('detail-v2',detail2);
+  const info=byId('playback-info');
+  const relatedSection=byId('playback-related-section');
+  const layout=byId('playback-layout');
+  const infoInSidebar=info.parentElement===layout;
+  if(detail2!==infoInSidebar){
+    if(detail2){
+      layout.append(info);
+    }else{
+      byId('playback-actions').after(info);
+      layout.append(relatedSection);
+    }
+    selectPlaybackTab(false,false);
+  }
+  const mobileSearch=!detail2&&h5&&location.hash==='#search';
   document.body.classList.toggle('video-view',Boolean(video)&&!prd);
   document.body.classList.toggle('mobile-search-view',mobileSearch&&!prd);
   byId('playback-page').hidden=prd||!video;
   const recommendations=byId('recommendations');
   if(video&&pc2){
-    const comments=byId('playback-comments');
-    if(comments.nextElementSibling!==recommendations) comments.after(recommendations);
+    const anchor=detail2?byId('playback-actions'):info;
+    if(anchor.nextElementSibling!==recommendations) anchor.after(recommendations);
   }else{
     const recommendationAnchor=byId(video?'playback-banners':'rec-ads');
     if(recommendations.nextElementSibling!==recommendationAnchor) recommendationAnchor.before(recommendations);
   }
+  if(detail2&&recommendations.nextElementSibling!==relatedSection){
+    recommendations.after(relatedSection);
+  }
   byId('mobile-search-page').hidden=prd||!mobileSearch;
   byId('h5-search-toggle').setAttribute('aria-expanded',mobileSearch);
   if(byId('web-search-suggestions')) byId('web-search-suggestions').hidden=true;
-  if(video&&!prd&&activeVideo!==video) renderPlayback(video);
+  if(video&&!prd&&(activeVideo!==video||detail2!==infoInSidebar)) renderPlayback(video);
   if(!video) activeVideo=null;
   if(!h5&&drawer.open) drawer.close();
+  if(!h5) document.querySelectorAll('.h5-footer-folders details[open]').forEach(group=>{group.open=false});
   document.body.classList.toggle('h5-view',h5);
-  if(!prd){
-    const groups=byId('footer-links');
-    if(groups.dataset.layout!==(h5?'h5':'web')){
-      groups.dataset.layout=h5?'h5':'web';
-      [...groups.children].forEach(group=>{
-        if(h5){
-          group.open=false;
-          group.setAttribute('name','h5-footer-sections');
-        }else{
-          group.removeAttribute('name');
-          group.open=true;
-        }
-      });
-    }
-  }
   document.body.classList.toggle('pc-version-2',pc2);
   pcUtility.hidden=!pc2;
   pcUtilityControls.forEach(({control,originalPosition})=>{
@@ -1590,21 +1756,20 @@ function setPreview(){
     byId('content').before(h5Categories);
   }
   document.body.classList.toggle('home-list',!appsPage&&!state.query&&state.category==='首页');
-  const hero=byId('homepage-hero');
-  const notice=byId('notices');
-  if(hero.previousElementSibling!==notice) hero.before(notice);
+  byId('notices').hidden=prd;
   byId('site-header').hidden=prd;
   byId('site-content').hidden=prd||appsPage;
   byId('app-directory').hidden=prd||!appsPage;
   byId('site-footer').hidden=prd;
   byId('prd-panel').hidden=!prd;
   if(h5) updateStickyHeights();
-  byId('view-pc2').setAttribute('aria-pressed',pc2);
-  byId('view-h5').setAttribute('aria-pressed',h5);
+  byId('view-pc2').setAttribute('aria-pressed',pc2&&!detail2);
+  byId('view-h5').setAttribute('aria-pressed',h5&&!detail2);
+  byId('view-detail2').setAttribute('aria-pressed',detail2);
   byId('view-prd').setAttribute('aria-pressed',prd);
   if(!prd){render();renderTicker()}
 }
-['pc2','h5','prd'].forEach(mode=>{
+['pc2','h5','detail2','prd'].forEach(mode=>{
   byId('view-'+mode).onclick=()=>{selectedPreview=mode;setPreview();window.scrollTo(0,0)};
 });
 mobileViewport.addEventListener('change',setPreview);
@@ -1715,8 +1880,10 @@ function videoForRoute(){
   }
 }
 function showListing(){
-  if(!location.hash) return;
-  history.pushState(null,'',location.pathname+location.search);
+  const leavingDetail2=selectedPreview==='detail2';
+  if(leavingDetail2) selectedPreview=mobileViewport.matches?'h5':'pc2';
+  if(location.hash) history.pushState(null,'',location.pathname+location.search);
+  else if(!leavingDetail2) return;
   setPreview();
 }
 function submitSearch(value){
@@ -1761,16 +1928,19 @@ function renderPlayback(entry){
     jump();
   };
   const player=byId('playback-player');
+  const promoImage=document.querySelector('meta[name="player-promo-image"]').content.trim();
+  const posterSource=promoImage||entry.image;
   if(entry.videoUrl){
     const video=document.createElement('video');
     video.controls=true;
     video.playsInline=true;
-    video.poster=entry.image;
+    video.poster=posterSource;
     video.src=entry.videoUrl;
     player.replaceChildren(video);
   }else{
     const poster=new Image();
-    poster.src=entry.image;
+    poster.src=posterSource;
+    if(promoImage) poster.addEventListener('error',()=>{poster.src=entry.image},{once:true});
     poster.alt='';
     const play=button('▶',()=>showDialog('播放提示','该示例影片暂无播放源。'));
     play.setAttribute('aria-label','播放视频');
@@ -1783,7 +1953,7 @@ function renderPlayback(entry){
     const timeline=document.createElement('div');
     timeline.className='playback-timeline';
     const track=document.createElement('span');
-    timeline.append('00:00',track,entry.duration||'--:--');
+    timeline.append('00:00',track,entry.duration||'00:00');
     const toolbar=document.createElement('div');
     toolbar.className='playback-toolbar';
     const comment=button('去评论…',()=>selectPlaybackTab(true));
@@ -1794,18 +1964,59 @@ function renderPlayback(entry){
         player.requestFullscreen().catch(()=>showDialog('播放提示','当前环境无法进入全屏。'));
       }else showDialog(label,'示例影片暂无播放源。');
     })));
-    toolbar.append(comment,controls);
+    if(document.body.classList.contains('detail-v2')){
+      const playbackTools=document.createElement('div');
+      playbackTools.className='playback-toolbar-controls playback-transport';
+      const unavailable=label=>showDialog(label,'示例影片暂无播放源。');
+      const iconButton=(icon,label,handler=()=>unavailable(label))=>{
+        const control=button(icon,handler,'playback-control-icon');
+        control.setAttribute('aria-label',label);
+        control.title=label;
+        return control;
+      };
+      playbackTools.append(
+        iconButton('↶','后退 10 秒'),
+        iconButton('↷','快进 10 秒'),
+        iconButton('◖))','音量'),
+        iconButton('弹','弹幕'),
+        comment
+      );
+      comment.classList.add('playback-comment-shortcut');
+      const fullscreen=controls.lastElementChild;
+      fullscreen.setAttribute('aria-label','全屏');
+      controls.insertBefore(iconButton('⚙','设置'),fullscreen);
+      controls.insertBefore(iconButton('▣','画中画'),fullscreen);
+      controls.insertBefore(iconButton('▭','宽屏'),fullscreen);
+      toolbar.append(playbackTools,controls);
+    }else{
+      toolbar.append(comment,controls);
+    }
     preview.append(caption,categoryLabel,timeline,toolbar);
     player.replaceChildren(poster,play,preview);
   }
   const details=byId('playback-details');
-  details.replaceChildren();
-  [['简介',entry.description],['番号',entry.code],['分类',entry.category],['时长',entry.duration],['发行日期',entry.releaseDate]]
-    .filter(([,value])=>value).forEach(([label,value])=>{
-      const row=document.createElement('p');
-      row.textContent=label+'：'+value;
-      details.append(row);
-    });
+  const description=document.createElement('p');
+  description.className='playback-description';
+  description.textContent=entry.description||'暂无影片简介。';
+  const metadata=document.createElement('dl');
+  metadata.className='playback-metadata';
+  [
+    ['发行日期',entry.releaseDate],
+    ['番号',entry.code],
+    ['标题',title.textContent],
+    ['类型',entry.types||entry.category,true],
+    ['标签',entry.tags,true]
+  ].forEach(([label,value,stacked])=>{
+    const row=document.createElement('div');
+    if(stacked) row.className='playback-metadata-stacked';
+    const term=document.createElement('dt');
+    term.textContent=label+':';
+    const data=document.createElement('dd');
+    data.textContent=(Array.isArray(value)?value.join(' / '):value)||'—';
+    row.append(term,data);
+    metadata.append(row);
+  });
+  details.replaceChildren(description,metadata);
   byId('playback-comment-form').reset();
   playbackCommentLimit=5;
   selectPlaybackTab(false);
@@ -1846,9 +2057,16 @@ function renderPlayback(entry){
   sideAd.append(adImage,'推广');
   byId('playback-related').replaceChildren(sideAd,...sidebar);
 }
-function selectPlaybackTab(comments){
-  if(comments) byId('playback-comments').scrollIntoView({block:'start'});
-  else if(byId('playback-details-tab').matches(':focus')) byId('playback-details').scrollIntoView({block:'nearest'});
+function selectPlaybackTab(comments,scroll=true){
+  const detail2=document.body.classList.contains('detail-v2');
+  const details=byId('playback-details');
+  const commentsSection=byId('playback-comments');
+  details.hidden=detail2&&comments;
+  commentsSection.hidden=detail2&&!comments;
+  if(scroll&&!detail2){
+    if(comments) commentsSection.scrollIntoView({block:'start'});
+    else if(byId('playback-details-tab').matches(':focus')) details.scrollIntoView({block:'nearest'});
+  }
   byId('playback-comments-tab').setAttribute('aria-pressed',comments);
   byId('playback-details-tab').setAttribute('aria-pressed',!comments);
 }
@@ -1898,7 +2116,7 @@ document.querySelectorAll('.playback-official dd').forEach(row=>{
   copy.setAttribute('aria-label','复制 '+value);
   row.append(copy);
 });
-byId('playback-home-link').onclick=event=>{
+byId('search-results-home-link').onclick=byId('playback-home-link').onclick=event=>{
   event.preventDefault();
   byId('home-brand').click();
 };
@@ -1916,11 +2134,14 @@ byId('playback-comment-form').onsubmit=event=>{
   form.reset();
 };
 byId('playback-share').onclick=async()=>{
+  if(!activeVideo) return;
+  const link=new URL(location.href);
+  link.hash='video/'+encodeURIComponent(videoKey(activeVideo));
   try{
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(link.href);
     showDialog('分享视频','已复制当前页面链接。');
   }catch{
-    showDialog('分享视频',location.href);
+    showDialog('分享视频',link.href);
   }
 };
 adImages.forEach((source,index)=>{
@@ -1975,7 +2196,7 @@ function fillSearchSuggestions(panel){
   const hotTitle=document.createElement('h2');
   hotTitle.textContent=mobile?'热搜榜':'热门关键词';
   const keywords=document.createElement('ol');
-  hotKeywords.slice(0,mobile?6:8).forEach((query,index)=>{
+  hotKeywords.forEach((query,index)=>{
     const item=document.createElement('li');
     const rank=document.createElement('span');
     rank.className='search-rank';
@@ -2081,6 +2302,11 @@ byId('h5-search-toggle').onclick=()=>{
   location.hash='search';
 };
 byId('mobile-search-back').onclick=leaveMobileSearch;
+byId('h5-results-back').onclick=()=>byId('h5-search-toggle').click();
+byId('h5-results-form').onsubmit=event=>{
+  event.preventDefault();
+  submitSearch(byId('h5-results-query').value);
+};
 byId('mobile-search-form').onsubmit=event=>{
   event.preventDefault();
   submitSearch(byId('mobile-video-query').value);
