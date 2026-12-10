@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>51AV 首页改版原型</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0e15;--panel:#1b1d29;--pink:#ff477c;--muted:#b3b4c4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f9f7fc;font:15px/1.55 system-ui,sans-serif}button,input{font:inherit}button,summary{cursor:pointer}button{color:inherit}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ff78a0;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1360px,calc(100% - 64px));margin:auto}header{background:#171822;position:relative;z-index:2}.bar{min-height:68px;display:flex;gap:20px;align-items:center}.brand{font-size:32px;font-weight:950;font-style:italic;color:white;text-decoration:none;white-space:nowrap}.brand span{color:var(--pink)}.home{font-weight:700;color:var(--pink);border:0;background:none;padding:10px 0}.spacer{flex:1}form{display:flex;min-width:0;background:#242635;border:1px solid #3b3c4e;border-radius:8px;overflow:hidden;width:min(375px,100%)}input{border:0;background:none;width:100%;min-width:0;padding:9px 12px;color:white}form button{border:0;background:#36384a;padding:0 14px;white-space:nowrap}details{position:relative;white-space:nowrap}summary{list-style:none;padding:10px 0}summary::-webkit-details-marker{display:none}summary::after{content:' ▾';color:var(--muted)}.menu{position:absolute;right:0;top:100%;min-width:145px;padding:5px;background:#232531;border-top:2px solid var(--pink);border-radius:0 0 8px 8px;box-shadow:0 12px 32px #0009}.menu button{display:block;text-align:left;width:100%;border:0;background:none;padding:7px 10px}.menu button:hover{background:#383a49}.hero{min-height:clamp(490px,68svh,750px);display:flex;align-items:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 79% 36%,var(--glow),transparent 49%),linear-gradient(115deg,#10101b 26%,var(--tone));transition:background .25s}.hero::before{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(0deg,#10111a 1%,transparent 48%),repeating-linear-gradient(116deg,transparent 0 68px,#ffffff09 70px 71px,transparent 73px 116px)}.hero-inner{display:grid;grid-template-columns:1fr minmax(250px,460px);gap:22px;align-items:center;padding:60px 0}.feature{padding:24px 0}.feature small{color:#ff9dbc;font-weight:750;letter-spacing:.15em}.feature h1{font-size:clamp(46px,7vw,108px);line-height:1.04;margin:14px 0;letter-spacing:-.065em}.feature p{color:#e2d9e7;font-size:17px}.primary{background:var(--pink);color:#170a11;border:0;border-radius:8px;padding:11px 22px;font-weight:800}.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.thumb{border:1px solid #ffffff32;border-radius:10px;padding:14px;min-height:110px;display:flex;align-items:end;text-align:left;font-weight:750;background:linear-gradient(140deg,#16162070,var(--tile));box-shadow:inset 0 -30px 40px #12121b70}.thumb[aria-pressed=true]{border:2px solid #ff6e9b;background:linear-gradient(140deg,#391f36,var(--tile))}.notice{padding:13px 0;background:#191a25}.notice .wrap{display:flex;align-items:center;gap:12px}.notice strong{color:#ff90b1}.notice button{margin-left:auto;background:none;border:0;color:#ff9dbb;white-space:nowrap}.categories{display:flex;align-items:center;gap:8px;padding:20px 0}.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;min-width:0;flex:1;padding:5px 3px;scroll-behavior:smooth}.chip,.arrow{white-space:nowrap;border:1px solid #373848;background:#20212e;border-radius:8px;padding:8px 14px}.chip[aria-pressed=true]{background:#49243a;border-color:#c74d78}.section{padding:8px 0 36px;scroll-margin-top:16px}.section h2{margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.cover{aspect-ratio:16/9;border-radius:9px;background:radial-gradient(ellipse at 75% 20%,var(--tile),transparent 65%),#242337;display:grid;place-items:center;font-size:clamp(15px,2vw,28px);font-weight:800}.card h3{margin:8px 0 0;font-size:16px}.card p{margin:4px 0;color:var(--muted);font-size:13px}dialog{width:min(480px,calc(100% - 32px));border:1px solid #45465a;border-radius:12px;background:var(--panel);color:inherit;padding:22px}dialog::backdrop{background:#000a}dialog h2{margin-top:0}dialog p{white-space:pre-line}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;gap:12px;min-height:64px;padding:9px 0}.bar form{order:2;width:100%}.hero-inner{grid-template-columns:1fr;padding:28px 0}.thumb{min-height:70px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.notice .wrap{align-items:start}.feature h1{letter-spacing:-.04em}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0d0e15;--panel:#1b1d29;--pink:#ff477c;--muted:#b3b4c4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f9f7fc;font:15px/1.55 system-ui,sans-serif}button,input{font:inherit}button,summary{cursor:pointer}button{color:inherit}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ff78a0;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1360px,calc(100% - 64px));margin:auto}header{background:#171822;position:relative;z-index:2}.bar{min-height:68px;display:flex;gap:20px;align-items:center}.brand{font-size:32px;font-weight:950;font-style:italic;color:white;text-decoration:none;white-space:nowrap}.brand span{color:var(--pink)}.home{font-weight:700;color:var(--pink);border:0;background:none;padding:10px 0}.spacer{flex:1}form{display:flex;min-width:0;background:#242635;border:1px solid #3b3c4e;border-radius:8px;overflow:hidden;width:min(375px,100%)}input{border:0;background:none;width:100%;min-width:0;padding:9px 12px;color:white}form button{border:0;background:#36384a;padding:0 14px;white-space:nowrap}details{position:relative;white-space:nowrap}summary{list-style:none;padding:10px 0}summary::-webkit-details-marker{display:none}summary::after{content:' ▾';color:var(--muted)}.menu{position:absolute;right:0;top:100%;min-width:145px;padding:5px;background:#232531;border-top:2px solid var(--pink);border-radius:0 0 8px 8px;box-shadow:0 12px 32px #0009}.menu button{display:block;text-align:left;width:100%;border:0;background:none;padding:7px 10px}.menu button:hover{background:#383a49}.hero{min-height:clamp(490px,68svh,750px);display:flex;align-items:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 79% 36%,var(--glow),transparent 49%),linear-gradient(115deg,#10101b 26%,var(--tone));transition:background .25s}.hero::before{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(0deg,#10111a 1%,transparent 48%),repeating-linear-gradient(116deg,transparent 0 68px,#ffffff09 70px 71px,transparent 73px 116px)}.hero-inner{display:grid;grid-template-columns:1fr minmax(250px,460px);gap:22px;align-items:center;padding:60px 0}.feature{padding:24px 0}.feature small{color:#ff9dbc;font-weight:750;letter-spacing:.15em}.feature h1{font-size:clamp(46px,7vw,108px);line-height:1.04;margin:14px 0;letter-spacing:-.065em}.feature p{color:#e2d9e7;font-size:17px}.primary{background:var(--pink);color:#170a11;border:0;border-radius:8px;padding:11px 22px;font-weight:800}.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.thumb{border:1px solid #ffffff32;border-radius:10px;padding:14px;min-height:110px;display:flex;align-items:end;text-align:left;font-weight:750;background:linear-gradient(140deg,#16162070,var(--tile));box-shadow:inset 0 -30px 40px #12121b70}.thumb[aria-pressed=true]{border:2px solid #ff6e9b;background:linear-gradient(140deg,#391f36,var(--tile))}.notice{padding:13px 0;background:#191a25}.notice .wrap{display:flex;align-items:center;gap:12px}.notice strong{color:#ff90b1}.notice button{margin-left:auto;background:none;border:0;color:#ff9dbb;white-space:nowrap}.categories{display:flex;align-items:center;gap:8px;padding:20px 0}.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;min-width:0;flex:1;padding:5px 3px;scroll-behavior:smooth}.chip,.arrow{white-space:nowrap;border:1px solid #373848;background:#20212e;border-radius:8px;padding:8px 14px}.chip[aria-pressed=true]{background:#49243a;border-color:#c74d78}.section{padding:8px 0 36px;scroll-margin-top:16px}.section h2{margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.cover{aspect-ratio:3/2;border-radius:9px;background:radial-gradient(ellipse at 75% 20%,var(--tile),transparent 65%),#242337;display:grid;place-items:center;font-size:clamp(15px,2vw,28px);font-weight:800}.card h3{margin:8px 0 0;font-size:16px}.card p{margin:4px 0;color:var(--muted);font-size:13px}dialog{width:min(480px,calc(100% - 32px));border:1px solid #45465a;border-radius:12px;background:var(--panel);color:inherit;padding:22px}dialog::backdrop{background:#000a}dialog h2{margin-top:0}dialog p{white-space:pre-line}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;gap:12px;min-height:64px;padding:9px 0}.bar form{order:2;width:100%}.hero-inner{grid-template-columns:1fr;padding:28px 0}.thumb{min-height:70px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.notice .wrap{align-items:start}.feature h1{letter-spacing:-.04em}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Desktop homepage */
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
@@ -89,9 +89,9 @@ body.h5-view{max-width:393px;margin-inline:auto;box-shadow:0 0 0 1px #2b2c39;min
 
 .h5-category-menu,.h5-carousel-controls{display:none}
 .h5-view>header{position:sticky;top:0;z-index:5}
-.h5-view .categories{position:sticky;top:var(--h5-header-height,54px);z-index:4;width:100%;padding:6px 8px;background:#161824;border-bottom:1px solid #353747}
+.h5-view .categories{width:100%;padding:6px 8px;background:#161824;border-bottom:1px solid #353747}
 .h5-view .h5-category-menu{display:block;flex:none;padding:4px 7px;background:none;border:0;border-left:1px solid #3a3c4b;font-size:12px;color:#c6c7d2;white-space:nowrap}
-.h5-view .section{scroll-margin-top:calc(var(--h5-header-height,54px) + var(--h5-category-height,48px) + 12px)}
+.h5-view .section{scroll-margin-top:calc(var(--h5-header-height,54px) + 12px)}
 .h5-view .hero{position:relative;touch-action:pan-y}
 .h5-view .hero-controls{display:none}
 .h5-view .h5-carousel-controls{display:contents}
@@ -473,10 +473,29 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 .h5-view #site-footer .footer-brand-intro{
   display:block;margin:8px 0 0;color:#b7b6c5;font-size:12px;line-height:1.65;
 }
+
+#h5-category-more{display:none}
+.h5-view .categories{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:5px}
+.h5-view .categories .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 3px;overflow:visible;padding:0}
+.h5-view .categories .chip{min-width:0;white-space:nowrap;padding:5px 1px;font-size:clamp(9px,2.85vw,11px);text-align:center}
+.h5-view .categories:not(.categories-expanded) .chip:nth-child(n+11){display:none}
+.h5-view #h5-category-more{display:grid;justify-items:center;align-content:center;width:100%;min-height:34px;border:1px solid #3d3f51;border-radius:7px;background:#232435;color:#ffd2e4;padding:2px 0;font-size:11px;line-height:1}
+#h5-category-more svg{width:17px;height:17px}
+#h5-category-more[aria-expanded=true] svg{transform:rotate(180deg)}
+
+#h5-back-top{display:none}
+.h5-view #h5-back-top:not([hidden]){
+  display:grid;justify-items:center;gap:2px;position:fixed;z-index:6;
+  inset-inline-end:max(12px,calc((100vw - 393px)/2 + 12px));
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));min-width:52px;padding:6px;
+  border:1px solid #694057;border-radius:10px;background:#272034;color:#ffd0e3;
+  font-size:10px;line-height:1.2;box-shadow:0 4px 14px #09091188;
+}
+#h5-back-top svg{width:17px;height:17px}
 </style></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
-  <button type="button" id="view-web">Web</button><button type="button" id="view-pc2">PC 版本 2</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
+  <button type="button" id="view-pc2">Web</button><button type="button" id="view-h5">H5</button><button type="button" id="view-prd" aria-controls="prd-panel">PRD</button>
 </div>
 <header id="site-header"><div class="wrap bar">
 <a class="brand" id="home-brand" href="./51av-homepage.html" aria-label="51AV 首页，返回首页">
@@ -507,7 +526,8 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 </section>
 <div class="notice" id="notices"><div class="wrap"><span class="notice-icon" role="img" aria-label="公告"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="m8 17 4 10 5-2-3-9" fill="#b73267"/><path d="M4 12a3 3 0 0 1 3-3h7l10-5v21l-10-5H7a3 3 0 0 1-3-3z" fill="#ff639a"/><path d="M7 10h7v9H7z" fill="#ffc6db"/><path d="m26 9 3-2m-3 8h4m-4 6 3 2" stroke="#ffbf65" stroke-width="2" stroke-linecap="round"/></svg></span><div class="notice-clip"><div id="notice-track" class="notice-track"></div></div></div></div>
 <div class="wrap categories" aria-label="频道分类">
-  <div class="rail" id="rail" tabindex="0" aria-label="横向浏览全部分类"></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="内容分类"></div>
+  <button type="button" id="h5-category-more" aria-label="展开更多分类" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="h5-category-more-text">展开</span></button>
   <button type="button" class="h5-category-menu" id="h5-menu" aria-label="打开站点菜单" aria-controls="h5-drawer" aria-expanded="false" hidden></button>
 </div>
 <section class="wrap section" id="content">
@@ -558,7 +578,7 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 <section class="wrap prd-panel" id="prd-panel" aria-labelledby="prd-title" hidden>
   <h1 id="prd-title">51AV 首页优化 PRD</h1>
   <article><h2>顶部导航</h2>
-  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标展开输入框，滚动时顶栏与分类栏依次吸顶。</p>
+  <p>Web 顶栏依次展示 51AV 品牌标识、搜索框、精品 App、官方信息、语种和注册/登录。点击 Logo 回到「首页」Tab，并回到首页顶部。H5 顶栏展示 Logo、搜索图标、精品 App、官方信息、语种和账号入口。点击搜索图标展开输入框，滚动时顶栏吸顶，分类栏随页面滚动。向下滚动后，右下角显示「返回顶部」。</p>
   <p><strong>验收</strong> 切换语种显示对应名称，点击分类后标题避开吸顶栏，首页和分类页均可通过 Logo 返回「首页」。</p></article>
   <article><h2>全局列表标题</h2>
   <p>Web 和 H5 的首页列表区块标题、分类列表标题及内容卡片标题统一使用常规字重。标题字号与间距沿用现有样式。</p>
@@ -606,6 +626,10 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
   </div>
   <p class="footer-copyright">Copyright © 2026 <b>51AV</b> All rights reserved</p>
 </div></footer>
+<button type="button" id="h5-back-top" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5h14M6 14l6-6 6 6m-6-6v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  返回顶部
+</button>
 <dialog id="dialog"><h2 id="dialog-title"></h2><p id="dialog-text"></p><form method="dialog" style="display:block;width:auto;border:0;background:none"><button class="primary" style="background:var(--pink);padding:8px 16px">关闭</button></form></dialog>
 <dialog id="auth-dialog" aria-labelledby="auth-title">
   <button class="dialog-close" id="auth-close" type="button" aria-label="关闭">×</button>
@@ -1184,13 +1208,18 @@ renderRecommendations();
 
 const h5Header=document.querySelector('body > header');
 const h5Categories=document.querySelector('.categories');
+const h5CategoryMore=byId('h5-category-more');
+h5CategoryMore.onclick=()=>{
+  const expanded=h5Categories.classList.toggle('categories-expanded');
+  h5CategoryMore.setAttribute('aria-expanded',expanded);
+  byId('h5-category-more-text').textContent=expanded?'收起':'展开';
+  h5CategoryMore.setAttribute('aria-label',expanded?'收起分类':'展开更多分类');
+};
 function updateStickyHeights(){
   document.body.style.setProperty('--h5-header-height',h5Header.offsetHeight+'px');
-  document.body.style.setProperty('--h5-category-height',h5Categories.offsetHeight+'px');
 }
 const stickyObserver=new ResizeObserver(updateStickyHeights);
 stickyObserver.observe(h5Header);
-stickyObserver.observe(h5Categories);
 const mobileViewport=matchMedia('(max-width: 700px)');
 const drawer=byId('h5-drawer');
 const menuToggle=byId('h5-menu');
@@ -1208,9 +1237,9 @@ utilitySizeObserver.observe(pcUtility);
 let selectedPreview=null;
 function setPreview(){
   const prd=selectedPreview==='prd';
-  const pc2=selectedPreview==='pc2';
   const appsPage=location.hash==='#apps';
   const h5=selectedPreview?selectedPreview==='h5':mobileViewport.matches;
+  const pc2=!h5&&!prd;
   if(!h5&&drawer.open) drawer.close();
   document.body.classList.toggle('h5-view',h5);
   if(!prd){
@@ -1228,7 +1257,6 @@ function setPreview(){
       });
     }
   }
-  const web=!h5&&!prd&&!pc2;
   document.body.classList.toggle('pc-version-2',pc2);
   pcUtility.hidden=!pc2;
   pcUtilityControls.forEach(({control,originalPosition})=>{
@@ -1240,7 +1268,6 @@ function setPreview(){
   }else if(h5Categories.parentElement===h5Header){
     byId('content').before(h5Categories);
   }
-  document.body.classList.toggle('web-version-2',web);
   document.body.classList.toggle('home-list',!appsPage&&!state.query&&state.category==='首页');
   const hero=byId('homepage-hero');
   const notice=byId('notices');
@@ -1251,13 +1278,12 @@ function setPreview(){
   byId('site-footer').hidden=prd;
   byId('prd-panel').hidden=!prd;
   if(h5) updateStickyHeights();
-  byId('view-web').setAttribute('aria-pressed',web);
   byId('view-pc2').setAttribute('aria-pressed',pc2);
   byId('view-h5').setAttribute('aria-pressed',h5);
   byId('view-prd').setAttribute('aria-pressed',prd);
   if(!prd) renderTicker();
 }
-['web','pc2','h5','prd'].forEach(mode=>{
+['pc2','h5','prd'].forEach(mode=>{
   byId('view-'+mode).onclick=()=>{selectedPreview=mode;setPreview();window.scrollTo(0,0)};
 });
 mobileViewport.addEventListener('change',setPreview);
@@ -1352,5 +1378,11 @@ autoplayBanner.addEventListener('click',scheduleBanner);
 autoplayBanner.addEventListener('pointerup',scheduleBanner);
 document.addEventListener('visibilitychange',scheduleBanner);
 scheduleBanner();
+
+const h5BackTop=byId('h5-back-top');
+function syncBackTop(){h5BackTop.hidden=window.scrollY<180}
+window.addEventListener('scroll',syncBackTop,{passive:true});
+h5BackTop.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
+syncBackTop();
 </script>
 </body></html>
