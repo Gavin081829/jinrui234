@@ -122,8 +122,18 @@ body.h5-view #h5-drawer{width:min(300px,84vw);height:min(100dvh,852px);overscrol
 .list-filters label{display:flex;align-items:center;gap:6px;color:#b9bbca;font-size:13px}
 .list-filters select,.list-filters button,.page-buttons button,.pagination form button{background:#242632;color:#eee;border:1px solid #3b3d4c;border-radius:8px;padding:6px 10px}
 .pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;align-items:center;padding:24px 0 0}
-.page-buttons{display:flex;gap:5px;align-items:center}.page-buttons button{min-width:35px}.page-buttons button[aria-current=page]{background:var(--pink);border-color:var(--pink);color:#170d14;font-weight:750}.page-buttons button:disabled{opacity:.4;cursor:default}
-.pagination #page-jump{display:flex;align-items:center;gap:5px;background:none;border:0;width:auto;overflow:visible}.pagination label{font-size:13px;white-space:nowrap}.pagination input{width:64px;padding:5px;border:1px solid #3b3d4c;border-radius:7px;text-align:center}
+.page-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center}
+.page-buttons button,.page-buttons span{display:grid;place-items:center;min-width:36px;height:24px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#f7f2fa;font-size:13px}
+.page-buttons button[aria-current=page],.pagination form button{background:var(--pink);color:#fff;font-weight:700}
+.page-buttons button[aria-label]{min-width:30px;font-size:21px;line-height:1}
+.page-buttons button:disabled{opacity:.5;cursor:default}
+.page-buttons button:not(:disabled):not([aria-current]):hover{color:var(--pink);background:#232435}
+.pagination #page-jump{display:flex;align-items:center;gap:9px;background:none;border:0;width:auto;overflow:visible}
+.pagination form button{border:0;border-radius:4px;padding:3px 7px;font-size:13px;white-space:nowrap}
+.pagination input{width:42px;height:24px;padding:2px;color:#f7f2fa;background:transparent;border:1px solid #e2dce7;border-radius:4px;text-align:center;appearance:textfield}
+.pagination input::-webkit-inner-spin-button,.pagination input::-webkit-outer-spin-button{appearance:none;margin:0}
+.pagination .page-unit{font-size:13px;color:#a1a4b6}
+@media(min-width:771px){.pc-version-2 #site-content .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .h5-view .list-filters{justify-content:flex-start;gap:7px}.h5-view .list-filters select{padding:5px}.h5-view .pagination{gap:9px}
 
 .category-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:4px 0 14px;border-bottom:1px solid #282a37}
@@ -537,7 +547,7 @@ body:is(.web-version-2,.pc-version-2) #site-footer .footer-contact dl > :is(dt:f
 </div><div class="grid" id="grid"></div><p id="empty" hidden>暂无符合条件的内容。</p>
 <nav class="pagination" id="pagination" aria-label="列表分页" hidden>
   <div class="page-buttons" id="page-buttons"></div>
-  <form id="page-jump"><label for="page-number">跳转至</label><input id="page-number" aria-label="目标页码" type="number" min="1" step="1" required><button>前往</button></form>
+  <form id="page-jump"><button type="submit">跳转至</button><input id="page-number" aria-label="目标页码" type="number" min="1" step="1" required><span class="page-unit">页</span></form>
 </nav></section>
 <div class="wrap ads" id="recent-ads" aria-label="最近更新下方广告"></div>
 <div class="wrap ads" id="category-ads" aria-label="分类分页下方广告" hidden></div>
@@ -796,6 +806,23 @@ function card(entry){
 }
 function normalize(value){return value.toLowerCase().replace(/[\s-]+/g,'')}
 const pageSize=8;
+const homeModuleSize=10;
+function videoCardsWithSamples(items,title,limit,seed=0){
+  const featured=items.slice(0,limit);
+  const cards=featured.map(card);
+  const unusedCovers=entries.filter(entry=>!featured.includes(entry)&&entry.category!=='AV影评');
+  const sampleCovers=unusedCovers.length?unusedCovers:featured;
+  for(let slot=cards.length;slot<limit;slot++){
+    const sample=card({
+      title:title+' · 示例影片 '+String(slot+1).padStart(2,'0'),
+      category:'示例素材',
+      image:sampleCovers[(slot-featured.length+seed)%sampleCovers.length].image
+    });
+    sample.classList.add('web-sample-card');
+    cards.push(sample);
+  }
+  return cards;
+}
 function renderPagination(total){
   const buttons=byId('page-buttons');
   function add(label,page,ariaLabel,disabled=false){
@@ -807,7 +834,8 @@ function renderPagination(total){
   }
   buttons.replaceChildren();
   add('‹',state.page-1,'上一页',state.page===1);
-  const shown=[...new Set([1,state.page-1,state.page,state.page+1,total])].filter(page=>page>0&&page<=total).sort((a,b)=>a-b);
+  const nearby=state.page<=2?[1,2,3]:[state.page-1,state.page,state.page+1];
+  const shown=[...new Set([1,...nearby,total])].filter(page=>page>0&&page<=total).sort((a,b)=>a-b);
   shown.forEach((page,index)=>{
     if(index&&page-shown[index-1]>1){
       const ellipsis=document.createElement('span'); ellipsis.textContent='…'; buttons.append(ellipsis);
@@ -832,19 +860,25 @@ function render(){
   const ranking=demoRankings.get(state.order);
   if(ranking) matches.sort((a,b)=>ranking.get(b)-ranking.get(a));
   else if(state.category==='本周热门') matches.reverse();
-  const pageCount=Math.max(1,Math.ceil(matches.length/pageSize));
+  const desktopCategory=!state.query&&categories.includes(state.category)&&state.category!=='首页'&&document.body.classList.contains('pc-version-2');
+  const limit=desktopCategory?20:pageSize;
+  const total=desktopCategory?Math.max(matches.length,limit):matches.length;
+  const pageCount=Math.max(1,Math.ceil(total/limit));
   state.page=Math.min(state.page,pageCount);
-  const offset=(state.page-1)*pageSize;
+  const offset=(state.page-1)*limit;
   byId('heading').textContent=state.query?'搜索结果':listing?state.category:'最近更新';
-  byId('list-count').textContent=matches.length+(state.category==='AV影评'?'篇影评':state.query?'项结果':'部');
+  byId('list-count').textContent=total+(state.category==='AV影评'?'篇影评':state.query?'项结果':'部');
   byId('list-count').hidden=!listing;
   byId('list-head').classList.toggle('category-head',listing);
   byId('list-sort').hidden=!listing;
   byId('sort-value').textContent=sortOptions.find(([key])=>key===state.order)[1];
   [...byId('sort-options').children].forEach((el,index)=>el.setAttribute('aria-pressed',sortOptions[index][0]===state.order));
-  byId('grid').replaceChildren(...matches.slice(offset,offset+pageSize).map(card));
-  byId('empty').hidden=matches.length>0;
-  byId('pagination').hidden=!listing||!matches.length;
+  const page=matches.slice(offset,offset+limit);
+  const cards=desktopCategory?videoCardsWithSamples(page,state.category,limit,state.page-1)
+    :listing?page.map(card):videoCardsWithSamples(matches,'最近更新',homeModuleSize);
+  byId('grid').replaceChildren(...cards);
+  byId('empty').hidden=total>0;
+  byId('pagination').hidden=!listing||!total;
   if(!byId('pagination').hidden) renderPagination(pageCount);
   ['homepage-hero','recent-ads','popular','popular-ads','recommendations','rec-ads','home-channel-sections'].forEach(id=>{byId(id).hidden=listing});
   byId('category-ads').hidden=!listing;
@@ -915,7 +949,7 @@ categories.forEach((category,index)=>{
   chip.replaceChildren(icon,label);
   byId('rail').append(chip);
 });
-byId('popular-grid').replaceChildren(...entries.filter(entry=>entry.category!=='AV影评').reverse().slice(0,8).map(card));
+byId('popular-grid').replaceChildren(...videoCardsWithSamples(entries.filter(entry=>entry.category!=='AV影评').reverse(),'本周热门',homeModuleSize));
 const homeChannels=[
   ['中文字幕','中文字幕'],
   ['无码高清','无码影片'],
@@ -932,20 +966,7 @@ homeChannels.forEach(([title,category],index)=>{
   header.append(heading,button('查看更多 ›',()=>{selectCategory(category);jump()}));
   const grid=document.createElement('div');
   grid.className='grid';
-  const featured=categoryEntries.filter(entry=>matchesCategory(entry,category)).slice(0,8);
-  grid.append(...featured.map(card));
-  if(featured.length<8){
-    const sampleCovers=entries.filter(entry=>entry.category!==category&&entry.category!=='AV影评');
-    for(let slot=featured.length;slot<8;slot++){
-      const sample=card({
-        title:title+' · 示例影片 '+String(slot+1).padStart(2,'0'),
-        category:'示例素材',
-        image:sampleCovers[(slot-featured.length+index)%sampleCovers.length].image
-      });
-      sample.classList.add('web-sample-card');
-      grid.append(sample);
-    }
-  }
+  grid.append(...videoCardsWithSamples(categoryEntries.filter(entry=>matchesCategory(entry,category)),title,homeModuleSize,index));
   section.append(header,grid);
   const ads=document.createElement('div');
   ads.className='wrap ads home-channel-ads';
@@ -1137,7 +1158,7 @@ function renderRecommendations(message=''){
   const start=candidates.length?batch%candidates.length:0;
   const ordered=candidates.slice(start).concat(candidates.slice(0,start));
   ordered.sort((a,b)=>Number(liked.has(b.key))-Number(liked.has(a.key)));
-  recGrid.replaceChildren(...ordered.slice(0,8).map(item=>{
+  recGrid.replaceChildren(...ordered.slice(0,homeModuleSize).map(item=>{
     const article=document.createElement('article');
     article.className='card rec-card';
     const image=document.createElement('img');
@@ -1175,7 +1196,8 @@ function renderRecommendations(message=''){
 }
 byId('rec-refresh').onclick=()=>{
   const available=recPool.length-dismissed.size;
-  batch+=available>8?8:1;
+  const visible=document.body.classList.contains('h5-view')?6:homeModuleSize;
+  batch+=available>visible?visible:1;
   renderRecommendations('已换一批推荐。');
 };
 const interestDialog=byId('rec-dialog');
@@ -1281,7 +1303,7 @@ function setPreview(){
   byId('view-pc2').setAttribute('aria-pressed',pc2);
   byId('view-h5').setAttribute('aria-pressed',h5);
   byId('view-prd').setAttribute('aria-pressed',prd);
-  if(!prd) renderTicker();
+  if(!prd){render();renderTicker()}
 }
 ['pc2','h5','prd'].forEach(mode=>{
   byId('view-'+mode).onclick=()=>{selectedPreview=mode;setPreview();window.scrollTo(0,0)};
