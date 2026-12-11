@@ -859,6 +859,55 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 }
 .playback-sidebar-title-sample{display:none}
 .pc-version-2:not(.detail-v2) .playback-related .playback-sidebar-title-sample{display:inline}
+.playback-player .reference-player-play{
+  width:41px;height:41px;padding:7px;border:1px solid #ffffff57;
+  background:#151518c9;color:#fff;z-index:2
+}
+.reference-player-play[hidden]{display:none}
+.reference-player-play svg{display:block;width:100%;height:100%}
+.playback-player:has(.reference-player-overlay)>img{object-fit:cover;filter:brightness(.76)}
+.reference-player-overlay{
+  position:absolute;inset:auto 0 0;z-index:1;padding:38px 13px 4px;color:white;
+  background:linear-gradient(transparent,#09090be8 78%);font-size:12px
+}
+.reference-player-caption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.38;font-size:14px}
+.reference-player-overlay small{display:block;margin:4px 0 7px;color:#b9bac3}
+.reference-player-timeline,.reference-player-toolbar,.reference-player-toolbar>div{display:flex;align-items:center;gap:8px}
+.reference-player-timeline{font-variant-numeric:tabular-nums}
+.reference-player-timeline input{appearance:none;flex:1;width:0;min-width:0;height:3px;border:0;padding:0;cursor:pointer;background:linear-gradient(to right,var(--pink) var(--played,0%),#ffffff50 var(--played,0%))}
+.reference-player-timeline input::-webkit-slider-thumb{appearance:none;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.reference-player-timeline input:disabled::-webkit-slider-thumb{opacity:0}
+.reference-player-toolbar{justify-content:space-between;gap:4px}
+.reference-player-toolbar>div{gap:clamp(3px,.7vw,12px);min-width:0}
+.reference-player-toolbar button{display:grid;place-items:center;white-space:nowrap;border:0;background:transparent;color:inherit;padding:3px;cursor:pointer;font-weight:550}
+.reference-player-toolbar button:hover{color:var(--pink)}
+.reference-player-icon svg{width:17px;height:17px}
+.reference-player-icon[aria-pressed=false]{opacity:.62}
+.reference-player-toolbar .reference-player-comment{
+  display:block;width:clamp(56px,12vw,132px);padding:4px 10px;border-radius:16px;
+  border:1px solid #ffffff3f;background:#ffffff1c;color:#c1c2cb;text-align:left;font-size:11px
+}
+.reference-player-divider{height:14px;width:1px;background:#ffffff42}
+.reference-player-menu{position:relative}
+.reference-player-options:not([hidden]){display:grid}
+.reference-player-options{
+  position:absolute;bottom:calc(100% + 6px);right:0;z-index:3;width:max-content;
+  padding:4px;background:#191b25;border:1px solid #3d4051;border-radius:7px
+}
+.reference-player-options button{justify-items:start;padding:5px 8px}
+.pc-version-2 #playback-page.player-theater-page .playback-layout{grid-template-columns:minmax(0,1fr)}
+.player-theater-page .playback-related{display:none}
+#playback-feedback-dialog form{display:grid;width:100%;gap:8px;padding:0;background:none;border:0}
+#playback-feedback-dialog textarea{width:100%;padding:8px;background:var(--panel);color:inherit;border:1px solid #44475a;border-radius:6px;font:inherit}
+#playback-feedback-dialog .feedback-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:760px){
+  .reference-player-overlay{padding-inline:8px}
+  .reference-player-toolbar>div{gap:2px}
+  .reference-player-toolbar button{padding:2px;font-size:10px}
+  .reference-player-icon svg{width:13px;height:13px}
+  .reference-player-toolbar .reference-player-comment{width:auto;padding:3px 5px;font-size:10px}
+  .reference-player-caption{font-size:12px}
+}
 </style><meta name="search-popular-videos-endpoint" content=""><meta name="player-promo-image" content=""></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
@@ -1112,6 +1161,13 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
   返回顶部
 </button>
 <dialog id="dialog"><h2 id="dialog-title"></h2><p id="dialog-text"></p><form method="dialog" style="display:block;width:auto;border:0;background:none"><button class="primary" style="background:var(--pink);padding:8px 16px">关闭</button></form></dialog>
+<dialog id="playback-feedback-dialog" aria-labelledby="playback-feedback-title">
+  <h2 id="playback-feedback-title">播放反馈</h2>
+  <form id="playback-feedback-form" method="dialog">
+    <textarea name="feedback" aria-label="反馈内容" placeholder="请描述播放时遇到的问题" rows="4" required maxlength="500"></textarea>
+    <div class="feedback-actions"><button type="button" id="playback-feedback-cancel">取消</button><button type="submit">提交</button></div>
+  </form>
+</dialog>
 <dialog id="auth-dialog" aria-labelledby="auth-title">
   <button class="dialog-close" id="auth-close" type="button" aria-label="关闭">×</button>
   <span class="auth-logo" aria-label="51AV">51<span>AV</span></span>
@@ -1960,6 +2016,183 @@ const samplePlaybackComments=[
 ].map(([name,message])=>({name,message,sample:true}));
 let playbackCommentLimit=5;
 
+function renderPlaybackControls(player,entry,title,posterSource){
+  player.classList.remove('player-theater');
+  const media=document.createElement(entry.videoUrl?'video':'img');
+  const video=entry.videoUrl?media:null;
+  if(video){
+    video.playsInline=true;
+    video.preload='metadata';
+    video.poster=posterSource;
+  }else{
+    media.alt='';
+    media.addEventListener('error',()=>{if(media.getAttribute('src')!==entry.image) media.src=entry.image},{once:true});
+  }
+  media.src=video?entry.videoUrl:posterSource;
+  const message=label=>showDialog(label,'该示例影片暂无播放源。');
+  const icons={
+    play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+    back:'<path d="M4 10a8 8 0 1 1 0 5M4 5v5h5"/><text x="8" y="15" fill="currentColor" stroke="none" font-size="7">10</text>',
+    next:'<path d="M20 10a8 8 0 1 0 0 5m0-10v5h-5"/><text x="8" y="15" fill="currentColor" stroke="none" font-size="7">10</text>',
+    sound:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9q3 3 0 6m2-9q5 6 0 12"/>',
+    muted:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/>',
+    danmaku:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 3 2 2m6-2-2 2m2 11 2 2 4-5" stroke="#ff477c"/><text x="6" y="14" fill="currentColor" stroke="none" font-size="8">弹</text>',
+    settings:'<path d="M10 3h4l.8 2.6 2 .9 2.5-.9 2 3.5-1.8 1.9v2l1.8 2-2 3.5-2.5-.9-2 .9-.8 2.5h-4l-.8-2.5-2-.9-2.5.9-2-3.5 1.8-2v-2L2.7 9l2-3.5 2.5.9 2-.9z"/><circle cx="12" cy="12" r="3"/>',
+    pip:'<path d="M10 18H3V5h18v5"/><rect x="12" y="12" width="9" height="7" rx="1"/>',
+    wide:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10v6H7z"/>',
+    full:'<path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/>'
+  };
+  function putIcon(control,icon){
+    control.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[icon]+'</svg>';
+  }
+  function iconButton(icon,label,handler){
+    const control=button('',handler,'reference-player-icon');
+    control.setAttribute('aria-label',label);
+    control.title=label;
+    putIcon(control,icon);
+    return control;
+  }
+  const play=iconButton('play','播放',()=>{
+    if(!video) return message('播放提示');
+    if(video.paused) video.play().catch(()=>showDialog('播放提示','当前视频暂时无法播放。'));
+    else video.pause();
+  });
+  play.classList.add('reference-player-play');
+  if(video){
+    video.addEventListener('click',()=>play.click());
+    video.addEventListener('play',()=>{play.hidden=true});
+    video.addEventListener('pause',()=>{play.hidden=false});
+  }
+  const overlay=document.createElement('div');
+  overlay.className='reference-player-overlay';
+  const caption=document.createElement('strong');
+  caption.className='reference-player-caption';
+  caption.textContent=title;
+  const category=document.createElement('small');
+  category.textContent=entry.category;
+  const timeline=document.createElement('div');
+  timeline.className='reference-player-timeline';
+  const elapsed=document.createElement('span');
+  elapsed.textContent='00:00';
+  const duration=document.createElement('span');
+  duration.textContent=entry.duration||'00:00';
+  const seek=document.createElement('input');
+  seek.type='range';
+  seek.min='0';
+  seek.max='100';
+  seek.value='0';
+  seek.disabled=!video;
+  seek.setAttribute('aria-label','播放进度');
+  const timeLabel=seconds=>{
+    const total=Math.floor(seconds);
+    const parts=total>=3600?[Math.floor(total/3600),Math.floor(total/60)%60,total%60]:[Math.floor(total/60),total%60];
+    return parts.map(part=>String(part).padStart(2,'0')).join(':');
+  };
+  if(video){
+    const sync=()=>{
+      elapsed.textContent=timeLabel(video.currentTime);
+      if(Number.isFinite(video.duration)&&video.duration>0){
+        duration.textContent=timeLabel(video.duration);
+        seek.value=String(video.currentTime/video.duration*100);
+      }
+      seek.style.setProperty('--played',seek.value+'%');
+    };
+    video.addEventListener('loadedmetadata',sync);
+    video.addEventListener('timeupdate',sync);
+    seek.oninput=()=>{
+      if(Number.isFinite(video.duration)) video.currentTime=Number(seek.value)*video.duration/100;
+    };
+  }
+  timeline.append(elapsed,seek,duration);
+  const toolbar=document.createElement('div');
+  toolbar.className='reference-player-toolbar';
+  const left=document.createElement('div');
+  const right=document.createElement('div');
+  function skip(seconds){
+    if(!video) return message('播放进度');
+    if(Number.isFinite(video.duration)) video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+seconds));
+  }
+  let muted=false;
+  const sound=iconButton('sound','静音',()=>{
+    muted=!muted;
+    if(video) video.muted=muted;
+    putIcon(sound,muted?'muted':'sound');
+    sound.setAttribute('aria-pressed',muted);
+  });
+  let danmaku=true;
+  const bullets=iconButton('danmaku','弹幕',()=>{
+    danmaku=!danmaku;
+    bullets.setAttribute('aria-pressed',danmaku);
+  });
+  bullets.setAttribute('aria-pressed','true');
+  left.append(iconButton('back','后退 10 秒',()=>skip(-10)),iconButton('next','快进 10 秒',()=>skip(10)),sound,bullets,
+    button('去评论…',()=>{
+      selectPlaybackTab(true);
+      byId('playback-comment-form').elements.comment.focus({preventScroll:true});
+    },'reference-player-comment'));
+  function menu(label,options,onSelect,icon){
+    const wrapper=document.createElement('div');
+    wrapper.className='reference-player-menu';
+    const list=document.createElement('div');
+    list.className='reference-player-options';
+    list.hidden=true;
+    const toggle=()=>{
+      const open=list.hidden;
+      toolbar.querySelectorAll('.reference-player-options').forEach(other=>{
+        other.hidden=true;
+        other.previousElementSibling.setAttribute('aria-expanded','false');
+      });
+      list.hidden=!open;
+      trigger.setAttribute('aria-expanded',open);
+    };
+    const trigger=icon?iconButton(icon,label,toggle):button(label,toggle);
+    trigger.setAttribute('aria-expanded','false');
+    for(const option of options){
+      list.append(button(option,()=>{
+        onSelect(option,trigger);
+        list.hidden=true;
+        trigger.setAttribute('aria-expanded','false');
+        trigger.focus();
+      }));
+    }
+    wrapper.onkeydown=event=>{
+      if(event.key==='Escape'&&!list.hidden){toggle();trigger.focus()}
+    };
+    wrapper.append(trigger,list);
+    return wrapper;
+  }
+  right.append(menu('倍数',['0.5×','1×','1.25×','1.5×','2×'],(value,trigger)=>{
+    if(video) video.playbackRate=parseFloat(value);
+    trigger.textContent=value;
+  }),menu('主线路',['主线路'],()=>{}),button('反馈',()=>{
+    const dialog=byId('playback-feedback-dialog');
+    dialog.querySelector('form').reset();
+    dialog.showModal();
+  }));
+  const divider=document.createElement('span');
+  divider.className='reference-player-divider';
+  divider.setAttribute('aria-hidden','true');
+  right.append(divider,menu('设置',['自动播放下一部','关闭自动播放'],(value,trigger)=>{
+    trigger.title=value;
+    if(video) video.onended=value==='自动播放下一部'?()=>byId('playback-related').querySelector('.video-card-open')?.click():null;
+  },'settings'),iconButton('pip','画中画',()=>{
+    if(video?.requestPictureInPicture&&document.pictureInPictureEnabled){
+      const action=document.pictureInPictureElement?document.exitPictureInPicture():video.requestPictureInPicture();
+      action.catch(()=>showDialog('画中画','请先开始播放视频。'));
+    }else showDialog('画中画','当前视频或浏览器暂不支持画中画。');
+  }),iconButton('wide','宽屏模式',()=>{
+    const enabled=player.classList.toggle('player-theater');
+    byId('playback-page').classList.toggle('player-theater-page',enabled);
+  }),iconButton('full','全屏',()=>{
+    const action=document.fullscreenElement?document.exitFullscreen():player.requestFullscreen?.();
+    if(action) action.catch(()=>showDialog('全屏','当前环境无法进入全屏。'));
+    else showDialog('全屏','当前环境无法进入全屏。');
+  }));
+  toolbar.append(left,right);
+  overlay.append(caption,category,timeline,toolbar);
+  player.replaceChildren(media,play,overlay);
+}
+
 function renderPlayback(entry){
   activeVideo=entry;
   const title=byId('playback-title');
@@ -1977,70 +2210,8 @@ function renderPlayback(entry){
   const player=byId('playback-player');
   const promoImage=document.querySelector('meta[name="player-promo-image"]').content.trim();
   const posterSource=promoImage||entry.image;
-  if(entry.videoUrl){
-    const video=document.createElement('video');
-    video.controls=true;
-    video.playsInline=true;
-    video.poster=posterSource;
-    video.src=entry.videoUrl;
-    player.replaceChildren(video);
-  }else{
-    const poster=new Image();
-    poster.src=posterSource;
-    if(promoImage) poster.addEventListener('error',()=>{poster.src=entry.image},{once:true});
-    poster.alt='';
-    const play=button('▶',()=>showDialog('播放提示','该示例影片暂无播放源。'));
-    play.setAttribute('aria-label','播放视频');
-    const preview=document.createElement('div');
-    preview.className='playback-preview';
-    const caption=document.createElement('strong');
-    caption.textContent=title.textContent;
-    const categoryLabel=document.createElement('small');
-    categoryLabel.textContent=entry.category;
-    const timeline=document.createElement('div');
-    timeline.className='playback-timeline';
-    const track=document.createElement('span');
-    timeline.append('00:00',track,entry.duration||'00:00');
-    const toolbar=document.createElement('div');
-    toolbar.className='playback-toolbar';
-    const comment=button('去评论…',()=>selectPlaybackTab(true));
-    const controls=document.createElement('div');
-    controls.className='playback-toolbar-controls';
-    controls.append(...['倍数','主线路','反馈','⛶'].map(label=>button(label,()=>{
-      if(label==='⛶'&&player.requestFullscreen){
-        player.requestFullscreen().catch(()=>showDialog('播放提示','当前环境无法进入全屏。'));
-      }else showDialog(label,'示例影片暂无播放源。');
-    })));
-    if(document.body.classList.contains('detail-v2')){
-      const playbackTools=document.createElement('div');
-      playbackTools.className='playback-toolbar-controls playback-transport';
-      const unavailable=label=>showDialog(label,'示例影片暂无播放源。');
-      const iconButton=(icon,label,handler=()=>unavailable(label))=>{
-        const control=button(icon,handler,'playback-control-icon');
-        control.setAttribute('aria-label',label);
-        control.title=label;
-        return control;
-      };
-      playbackTools.append(
-        iconButton('↶','后退 10 秒'),
-        iconButton('↷','快进 10 秒'),
-        iconButton('◖))','音量'),
-        iconButton('弹','弹幕'),
-        comment
-      );
-      comment.classList.add('playback-comment-shortcut');
-      const fullscreen=controls.lastElementChild;
-      fullscreen.setAttribute('aria-label','全屏');
-      controls.insertBefore(iconButton('⚙','设置'),fullscreen);
-      controls.insertBefore(iconButton('▣','画中画'),fullscreen);
-      controls.insertBefore(iconButton('▭','宽屏'),fullscreen);
-      toolbar.append(playbackTools,controls);
-    }else{
-      toolbar.append(comment,controls);
-    }
-    preview.append(caption,categoryLabel,timeline,toolbar);
-    player.replaceChildren(poster,play,preview);
-  }
+  byId('playback-page').classList.remove('player-theater-page');
+  renderPlaybackControls(player,entry,title.textContent,posterSource);
   const details=byId('playback-details');
   const description=document.createElement('p');
   description.className='playback-description';
@@ -2188,6 +2359,13 @@ byId('playback-comment-form').onsubmit=event=>{
   playbackComments.set(key,[{name,message},...(playbackComments.get(key)||[])]);
   renderPlaybackComments();
   form.reset();
+};
+byId('playback-feedback-cancel').onclick=()=>byId('playback-feedback-dialog').close();
+byId('playback-feedback-form').onsubmit=event=>{
+  event.preventDefault();
+  if(!event.currentTarget.elements.feedback.value.trim()) return;
+  byId('playback-feedback-dialog').close();
+  showDialog('播放反馈','原型已完成反馈演示，正式提交待接入服务。');
 };
 byId('playback-share').onclick=async()=>{
   if(!activeVideo) return;
