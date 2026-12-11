@@ -205,6 +205,13 @@ function redeemGift(index){
  save();render();
  sheet('兑换成功','<p>'+gift.name+' · 已扣除 '+fmt(gift.coins)+' 金币</p><p class="muted">本次为原型模拟兑换。</p>'+btn('完成','close','','cta'),'gift');
 }
+function stakeSummary(id,count){
+ const freeUnits=Math.min(free(id),count), paidUnits=count-freeUnits;
+ const stake=free(id)>0?3:Number(coinPreview);
+ const valid=Number.isSafeInteger(stake)&&stake>=MIN_STAKE;
+ return {freeUnits,stake,total:paidUnits?(valid?stake*paidUnits:null):0};
+}
+const stakeText=total=>total===null?'—':fmt(total)+' 金币';
 function poolPage(){
  const id=nextPeriod(), g=games[game], last=lastPool(), codes=currentCodes(), choices=combinations();
  const locked=free(id)>0, amount=locked?'3':coinPreview;
@@ -218,7 +225,7 @@ function poolPage(){
  +(game==='single'?'<p class="muted spacer">个位 · 按开奖号码最后一位结算</p>':'')
  + (game==='sum'?'<p class="muted spacer">选择三个开奖号码相加的结果</p><div class="grid sum-grid">'+Array.from({length:28},(_,i)=>btn(i+'<small class="num-odds" aria-label="倍率 '+sumOdds(i)+'">'+sumOdds(i)+'</small>','pickSum',i,'soft '+(sumPicks.has(i)?'active':''))).join('')+'</div>':'<div class="grid">'+Array.from({length:10},(_,i)=>btn(i,'inlineDigit',i,'soft '+(customDigits.includes(i)?'active':''))).join('')+'</div>')
  +'<div class="coin-preview quick-stakes">'+quickStakes.map(n=>btn(n+'金币','coinPreview',n,'soft '+(Number(amount)===n?'active':''),locked&&n!==3)).join('')+'<input class="coin-input" id="coin-preview" type="text" inputmode="numeric" maxlength="4" aria-label="自定义演示金币" placeholder="最低 2 币" value="'+(locked||quickStakes.includes(Number(amount))?'':amount)+'"'+(locked?' disabled':'')+'></div>'
- +'<div class="order-line row spread"><strong>共 '+codes.length+' 注</strong>'+(codes.length?'<strong class="estimate-inline">预计中奖：<span id="projected-prize">'+fmt(projected)+'</span> 币<small>'+oddsLabel+'</small></strong>':'')+'</div>'
+ +'<div class="order-line row spread"><div><strong>共 '+codes.length+' 注</strong><p class="muted">投注金币：<span id="stake-total">'+stakeText(stakeSummary(id,codes.length).total)+'</span></p></div>'+(codes.length?'<strong class="estimate-inline">预计中奖：<span id="projected-prize">'+fmt(projected)+'</span> 币<small>'+oddsLabel+'</small></strong>':'')+'</div>'
  +(game==='three'&&choices.length?'<details><summary>查看组合 · 可取消单注</summary><div class="row">'+choices.map(code=>btn(code,'toggleCode',code,'soft '+(excludedCodes.has(code)?'':'active'))).join('')+'</div></details>':'')
  +'<p class="error" aria-live="polite">'+inlineError+'</p>'+(bettingClosed()?'<p class="closed-state">本期已于 20:30 截止 · 21:00 开奖</p>':'')+btn(bettingClosed()?'本期已截止':'立即投入','inlineSubmit','','cta wide',!codes.length||bettingClosed())+'</section>'
  +'<section class="panel"><div class="row spread"><div><h2>邀请好友</h2><p class="muted">成功邀请好友赠送 '+INVITE_REWARD+' 金币</p></div>'+btn('去邀请','invite','','soft')+'</div></section>';
@@ -320,7 +327,7 @@ function adminPage(){
  return '<section class="pc-panel">'+heading+'<div class="pc-body">'+body+(adminMessage?'<p class="pc-status" role="status">'+adminMessage+'</p>':'')+'</div></section>';
 }
 function interactionRules(){
- return '<div class="interaction-content"><section><h3>01 · 选3号与注数</h3><p>选择 n 个不同数字，自动生成 n × (n − 1) 注。每注为两位相同、一位不同，顺序不限。少于 2 个数字时生成 0 注。例：选择 0、1、2 生成 6 注，取消单个组合后按实际选中注数提交。</p></section><section><h3>02 · 金币与奖金</h3><p>每注最低 2 金币，总金额＝单注投入 × 注数。选3号 178 倍，选1号 5 倍，预计中奖＝命中单注投入 × 对应赔率。选1号取个位，选和值取三位数之和并按奖池规则结算。</p></section><section><h3>03 · 停止下注与开奖</h3><p>北京时间每日 20:30 截止（含该时刻），21:00 开奖。先用人工录入号码，未录入则系统随机开出三同号或三个不同号。系统自动开奖的两种形态均不会命中组三。21:00 后可参与下一期。</p></section><section><h3>04 · 异常与边界</h3><p>未选有效组合、单注金额无效、余额不足、同号超过 5 注，或已过截止时间时，拦截提交，不扣金币、不生成注单。余额不足提示本次所需金币。成功后清空选号，记录可在「我的参与注单」查询。</p></section><section><h3>05 · PRD｜兑换记录</h3><p>「我的参与注单」默认展示参与注单，可切换至兑换记录。兑换成功时，记录物品图片、名称、类型、扣减金币和兑换时间，按时间倒序展示。名称和扣减金币同一行，金币右对齐并显示为负数。实物记录右侧提供「联系客服」，携带兑换编号用于核对领取方式。</p><p>兑换成功后同步扣金币、减库存、生成一条记录。余额不足、库存不足或重复确认时不新增记录。无记录时显示空状态。</p></section></div>';
+ return '<div class="interaction-content"><section><h3>01 · 选3号与注数</h3><p>选择 n 个不同数字，自动生成 n × (n − 1) 注。每注为两位相同、一位不同，顺序不限。少于 2 个数字时生成 0 注。例：选择 0、1、2 生成 6 注，取消单个组合后按实际选中注数提交。</p></section><section><h3>02 · 金币与奖金</h3><p>每注最低 2 金币，「投注金币」显示扣除免费机会后本次应扣的金币，随注数和档位更新。选3号 178 倍，选1号 5 倍，预计中奖＝命中单注投入 × 对应赔率。选1号取个位，选和值取三位数之和并按奖池规则结算。</p></section><section><h3>03 · 停止下注与开奖</h3><p>北京时间每日 20:30 截止（含该时刻），21:00 开奖。先用人工录入号码，未录入则系统随机开出三同号或三个不同号。系统自动开奖的两种形态均不会命中组三。21:00 后可参与下一期。</p></section><section><h3>04 · 异常与边界</h3><p>未选有效组合、单注金额无效、余额不足，或已过截止时间时，拦截提交，不扣金币、不生成注单。余额不足提示本次所需金币。成功后清空选号，记录可在「我的参与注单」查询。</p></section><section><h3>05 · PRD｜兑换记录</h3><p>「我的参与注单」默认展示参与注单，可切换至兑换记录。兑换成功时，记录物品图片、名称、类型、扣减金币和兑换时间，按时间倒序展示。名称和扣减金币同一行，金币右对齐并显示为负数。实物记录右侧提供「联系客服」，携带兑换编号用于核对领取方式。</p><p>兑换成功后同步扣金币、减库存、生成一条记录。余额不足、库存不足或重复确认时不新增记录。无记录时显示空状态。</p></section></div>';
 }
 function render(){
  settle();
@@ -353,14 +360,10 @@ function submit(){
  const fail=message=>{inlineError=message;render()};
  if(now()>=cutoffAt(id))return fail('本期已截止，21:00 开奖后可参与下一期。');
  if(!codes.length)return fail('请先选择有效号码。');
- const freeUnits=Math.min(free(id),codes.length);
- const paidUnits=codes.length-freeUnits;
- const stake=freeUnits>0?3:Number(coinPreview);
- if(paidUnits&&(!Number.isSafeInteger(stake)||stake<MIN_STAKE))return fail('每注最低投入 2 金币。');
- const total=paidUnits?stake*paidUnits:0;
+ const {freeUnits,stake,total}=stakeSummary(id,codes.length);
+ if(total===null)return fail('每注最低投入 2 金币。');
  if(total>poolBalance())return fail('金币余额不足，本次需 '+fmt(total)+' 金币。');
  const matches=codes.map(code=>existing.find(ticket=>ticket.type===type&&ticket.code===code));
- if(matches.some(ticket=>ticket&&ticket.units>=5))return fail('同一组号码最多提交 5 注。');
  state.orders??=legacyReport();
  state.poolCoins=poolBalance()-total;
  codes.forEach((code,i)=>{
@@ -453,6 +456,8 @@ document.addEventListener('input',e=>{
  if(e.target.id!=='coin-preview'||free(nextPeriod())>0)return;
  coinPreview=e.target.value.replace(/[^0-9]/g,'').slice(0,4);
  e.target.value=coinPreview;
+ const total=$('stake-total');
+ if(total)total.textContent=stakeText(stakeSummary(nextPeriod(),currentCodes().length).total);
  const prize=$('projected-prize');
  if(prize&&game!=='sum')prize.textContent=fmt(Number(coinPreview)>=MIN_STAKE?Number(coinPreview)*modeOdds(game):0);
 });
