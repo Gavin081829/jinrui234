@@ -838,6 +838,27 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
 #web-search-suggestions .search-history-query{flex:1;min-width:0;white-space:nowrap;padding:4px 2px 4px 8px}
 #web-search-suggestions .search-history-remove{flex:none;padding:2px 7px;color:var(--muted);font-size:15px}
 #web-search-suggestions .search-history-remove:hover{color:var(--pink)}
+/* Keep the original desktop playback view aligned to the available content width. */
+.pc-version-2:not(.detail-v2) #playback-page{max-width:1440px}
+.pc-version-2:not(.detail-v2) .playback-layout{grid-template-columns:minmax(0,1fr) minmax(235px,24%);gap:24px}
+.pc-version-2:not(.detail-v2) .playback-related .card{
+  grid-template-columns:minmax(0,52%) minmax(0,1fr);
+  grid-template-rows:1fr 1fr;gap:4px 12px;
+}
+.pc-version-2:not(.detail-v2) .playback-related .card-cover-frame{grid-area:1/1/3/2}
+.pc-version-2:not(.detail-v2) .playback-related .cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pc-version-2:not(.detail-v2) #site-content .playback-related .card h3{
+  grid-area:1/2;align-self:end;min-width:0;line-height:1.35;-webkit-line-clamp:2;
+}
+.pc-version-2:not(.detail-v2) .playback-related .card p{
+  display:block;grid-area:2/2;align-self:start;min-width:0;margin:0;
+  color:var(--muted);font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:760px){
+  .pc-version-2:not(.detail-v2) .playback-related .card{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+}
+.playback-sidebar-title-sample{display:none}
+.pc-version-2:not(.detail-v2) .playback-related .playback-sidebar-title-sample{display:inline}
 </style><meta name="search-popular-videos-endpoint" content=""><meta name="player-promo-image" content=""></head>
 <body>
 <div class="preview-switch" role="group" aria-label="页面预览模式">
@@ -1026,8 +1047,8 @@ body.video-view #site-content>:not(#playback-page),body.mobile-search-view #site
   <article hidden><h2>详情版本2预览</h2>
   <p>顶栏新增「详情版本2」入口。预览将详情和评论放在播放器右侧，可切换查看。相关推荐移到「为你推荐」下方。右栏隐藏滚动条，评论列表可滚动，发布表单固定在右栏底部。窄屏时详情与评论区排列在播放器下方。</p></article>
   <article><h2>全局播放详情</h2>
-  <p>Web 和 H5 播放详情页的「相关推荐」视频卡片标题，分别沿用同端首页视频卡片的字号、字重、行高和长标题截断规则。播放详情页横幅广告 Web 每行两张，H5 每行一张。双端播放详情复用首页「为你推荐」，包括卡片规格、推荐偏好和换一批。</p>
-  <p><strong>验收</strong> 同一端对比首页和播放详情的卡片标题样式一致，横幅广告按对应端列数展示。</p></article>
+  <p>Web 和 H5 播放详情页的「相关推荐」视频卡片标题，分别沿用同端首页视频卡片的字号、字重、行高和长标题两行截断规则。播放详情页横幅广告 Web 每行两张，H5 每行一张。双端播放详情复用首页「为你推荐」，包括卡片规格、推荐偏好和换一批。</p>
+  <p><strong>验收</strong> 同一端对比首页和播放详情的卡片标题样式一致，长标题最多显示两行，超出以省略号截断。横幅广告按对应端列数展示。</p></article>
   <article><h2>搜索推荐</h2>
   <p>Web 搜索框聚焦时展开推荐面板，展示可清空的搜索记录、两行热搜关键词（每行 4 个）及两行热门视频（每行 4 个）。搜索记录最多两行，支持单条删除，右侧提供「清空记录」。热门视频展示单行标题及番号·分类。Web 搜索结果列表上方的横幅广告每行两张。点击关键词进入搜索结果，点击热门视频进入播放详情。H5 点击顶部搜索图标打开独立搜索页，保留公共顶栏及返回入口。</p>
   <p><strong>热门视频数据</strong> Web 和 H5 共用近 7 个完整自然日的 GA4 播放榜单，按 GA4 媒体资源时区计算。按视频标识汇总播放开始事件次数，降序取当前可展示的视频前 8 部。榜单由服务端返回，前端按返回顺序展示。原型未配置榜单接口时展示示例视频。</p>
@@ -2065,8 +2086,17 @@ function renderPlayback(entry){
   const same=candidates.filter(video=>video.category===entry.category);
   const other=candidates.filter(video=>video.category!==entry.category);
   const related=same.concat(other);
-  const sidebar=related.slice(0,12).map(video=>{
+  const sidebarTitleSamples=[
+    '，从意外相遇到难忘的一天，故事在一个出人意料的转折中展开',
+    '，一段平静的日常出现变化，后续故事由一场意外相遇揭开',
+    '，几个人的生活因一次偶然相遇发生变化，故事从这里开始'
+  ];
+  const sidebar=related.slice(0,12).map((video,index)=>{
     const preview=card(video);
+    const titleSample=document.createElement('span');
+    titleSample.className='playback-sidebar-title-sample';
+    titleSample.textContent=sidebarTitleSamples[index%sidebarTitleSamples.length];
+    preview.querySelector('h3').append(titleSample);
     if(video.duration){
       const badge=document.createElement('span');
       badge.className='playback-duration';
