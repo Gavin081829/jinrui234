@@ -1,7 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>51AV · App 交互原型</title><style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 32% 20%,#301c2e,transparent 55%),#090a10;color:#fff;display:flex;justify-content:center;align-items:center;height:100dvh;gap:0;font:14px/1.75 system-ui}
 iframe{width:393px;height:min(852px,94dvh);border:0;border-radius:32px;box-shadow:0 0 0 6px #32313d,0 22px 85px #0009}aside{width:350px;max-height:90dvh;overflow:auto}b,small{color:#ff477c}small{letter-spacing:3px}h1{font-size:34px;margin:10px 0 0}p{color:#aaa9b9;margin:5px 0 18px}section{border-top:1px solid #ffffff19;padding:14px 0 0}summary{cursor:pointer}a{color:#ffa0bd}@media(max-width:520px){aside{display:none}iframe{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
-</style><iframe title="51AV App" srcdoc="&lt;!doctype html&gt;
+#device{width:393px;height:min(852px,94dvh);overflow:hidden;border-radius:32px;background:#0d0e15;box-shadow:0 0 0 6px #32313d,0 22px 85px #0009}
+#device iframe{display:block;width:100%;height:calc(100% - 36px);border-radius:0;box-shadow:none}
+#status{display:flex;align-items:center;justify-content:space-between;padding:0 23px;height:36px;font:600 15px system-ui;font-variant-numeric:tabular-nums;color:white}
+@media(max-width:520px){#device{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
+</style><div id="device"><div id="status" aria-label="状态栏"><time id="clock"></time><svg width="74" height="16" viewBox="0 0 74 16" fill="currentColor" aria-label="信号、无线网络与电量"><rect x="0" y="10" width="3" height="4" rx=".8"/><rect x="4.5" y="8" width="3" height="6" rx=".8"/><rect x="9" y="5" width="3" height="9" rx=".8"/><rect x="13.5" y="2" width="3" height="12" rx=".8"/><path d="M23 5Q32 -2 41 5L39 7Q32 1.5 25 7ZM26 8.5Q32 3.5 38 8.5L36 10.5Q32 7.5 28 10.5ZM29 12Q32 9.5 35 12L32 15Z"/><rect x="47" y="2.5" width="23" height="11" rx="3" stroke="currentColor" fill="none" opacity=".65"/><rect x="49" y="4.5" width="17" height="7" rx="1.5"/><path d="M72 6q3 2 0 4Z"/></svg></div><script>function showClock(){document.getElementById('clock').textContent=new Date().toTimeString().slice(0,5)}showClock();setInterval(showClock,1000)</script><iframe title="51AV App" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-CN&quot;&gt;
 &lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;51AV App&lt;/title&gt;
 &lt;style&gt;
@@ -1213,7 +1217,12 @@ body.video-view #dock7 #playback-comment-form{display:flex;position:static;min-w
 .benefit14{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .benefit14 span{color:#ffabc5;background:#ff477c13;padding:8px;border-radius:9px;text-align:center}
 &lt;/style&gt;
-&lt;/head&gt;
+&lt;style&gt;
+body.h5-view #list-head.category-head .list-title{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:nowrap;gap:7px;grid-column:1/-1}
+#list-head.category-head #heading{font-size:clamp(15px,4.6vw,18px);line-height:1.5;margin:0;min-width:0}
+#list-head.category-head #list-count,#area .starHead8 small{font-size:13px;font-weight:400;color:#b0afbf;white-space:nowrap;flex:none}
+#area .starHead8{display:flex;align-items:baseline;gap:7px;font-size:clamp(14px,4.4vw,18px)}
+&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;preview-switch&quot; role=&quot;group&quot; aria-label=&quot;页面预览模式&quot;&gt;
   &lt;button type=&quot;button&quot; id=&quot;view-pc2&quot;&gt;Web&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;view-h5&quot;&gt;H5&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;view-prd&quot; aria-controls=&quot;prd-panel&quot;&gt;PRD&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;view-detail2&quot; aria-controls=&quot;playback-page&quot; hidden&gt;详情版本2&lt;/button&gt;
@@ -1790,7 +1799,7 @@ function render(){
   const resultHeading=byId(&#x27;search-results-heading&#x27;);
   resultHeading.hidden=!state.query;
   heading.hidden=Boolean(state.query);
-  heading.textContent=listing?state.category:&#x27;最近更新&#x27;;
+  heading.textContent=listing?state.category+(!state.query&amp;&amp;state.category===&#x27;最近更新&#x27;?&#x27; AV 在线观看&#x27;:&#x27;&#x27;):&#x27;最近更新&#x27;;
   byId(&#x27;search-results-query&#x27;).textContent=state.query;
   document.body.classList.toggle(&#x27;search-results-view&#x27;,Boolean(state.query));
   byId(&#x27;h5-results-search&#x27;).hidden=!state.query;
@@ -5612,13 +5621,13 @@ function catalog7(){
  input.value=starQuery8
  let b=button(&#x27;&#x27;,openFilter8);q.append(b)
  add2(&#x27;&lt;h3 class=&quot;starHead8&quot;&gt;作品最多的日本AV女优&lt;/h3&gt;&#x27;)
- let count=add2(&#x27;&lt;small&gt;&lt;/small&gt;&#x27;)
+ let count=document.createElement(&#x27;small&#x27;);area.querySelector(&#x27;.starHead8&#x27;).append(count)
  function refresh(){
  let n=filters7.filter(Boolean).length
  b.classList.toggle(&#x27;on&#x27;,!!n);b.innerHTML=glyph(&#x27;M3 5H21L14 13V19L10 21V13Z&#x27;,18)+&#x27;筛选&#x27;+(n?&#x27; · &#x27;+n:&#x27;&#x27;)
  area.querySelectorAll(&#x27;.people7,.blank6&#x27;).forEach(x=&gt;x.remove())
  let ids=names.map((_,i)=&gt;i).filter(i=&gt;names[i].includes(starQuery8.trim())&amp;&amp;filters7.every((v,j)=&gt;!v||String(bios7[i][j])===v)).sort((a,b)=&gt;films7(b).length-films7(a).length)
- count.textContent=&#x27;共 &#x27;+ids.length+&#x27; 位女优&#x27;;people7(ids)}
+ count.textContent=ids.length+&#x27; 位&#x27;;people7(ids)}
  input.oninput=()=&gt;{starQuery8=input.value;refresh()};refresh()
  function openFilter8(){
  let d=document.createElement(&#x27;dialog&#x27;);d.id=&#x27;filter8&#x27;;d.innerHTML=&#x27;&lt;strong&gt;筛选女优&lt;/strong&gt;&lt;div class=&quot;filters7&quot;&gt;&lt;/div&gt;&lt;div style=&quot;display:grid;grid-template-columns:1fr 2fr;gap:12px&quot;&gt;&lt;/div&gt;&#x27;
@@ -5978,4 +5987,4 @@ byId(&#x27;auth-title&#x27;).insertAdjacentHTML(&#x27;beforebegin&#x27;,&#x27;&l
 setup7();syncApp()
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;
-"></iframe></html>
+"></iframe></div></html>
