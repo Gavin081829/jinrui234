@@ -2753,7 +2753,7 @@ function selectPlaybackTab(comments,scroll=true){
   byId(&#x27;playback-details-tab&#x27;).setAttribute(&#x27;aria-pressed&#x27;,!comments);
 }
 function renderPlaybackComments(){
-  const comments=(playbackComments.get(videoKey(activeVideo))||[]).concat(samplePlaybackComments);
+  const comments=(playbackComments.get(videoKey(activeVideo))||[]).concat(activeVideo.code?.startsWith(&#x27;STUDIO-&#x27;)?[]:samplePlaybackComments);
   byId(&#x27;playback-comments-tab&#x27;).textContent=&#x27;● 评论留言（&#x27;+comments.length+&#x27;）&#x27;;
   byId(&#x27;playback-comments-title&#x27;).textContent=&#x27;留言（&#x27;+comments.length+&#x27;）&#x27;;
   byId(&#x27;playback-comments-more&#x27;).hidden=comments.length&lt;=playbackCommentLimit;
@@ -5499,13 +5499,57 @@ const preview5=[&#x27;粉色晴天｜一场临时起意的旅行，她带着一�
  videoCatalog.set(videoKey(e),e);return e
 })
 let interestShown6=false
-const rating6={},share6={}
+const share6={}
 function blank6(){return add2(&#x27;&lt;div class=&quot;blank6&quot;&gt;暂无数据&lt;/div&gt;&#x27;)}
 function sheet6(title,v){
  let d=document.createElement(&#x27;dialog&#x27;);d.id=&#x27;sheet6&#x27;;d.innerHTML=&#x27;&lt;strong&gt;&#x27;+title+&#x27;&lt;/strong&gt;&lt;br&gt;&#x27;
  let play=!v.paused;v.pause()
  document.body.append(d);d.onclose=()=&gt;{d.remove();if(play&amp;&amp;v.isConnected)v.play().catch(()=&gt;{})};d.showModal();return d
 }
+function openComments16(key,v,update){
+ const d=document.createElement(&#x27;dialog&#x27;),playing=!v.paused
+ v.pause();d.id=&#x27;comments16&#x27;
+ d.innerHTML=&#x27;&lt;header&gt;&lt;strong&gt;&lt;/strong&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;&lt;form&gt;&lt;i&gt;51&lt;/i&gt;&lt;input maxlength=&quot;500&quot; placeholder=&quot;一起来聊聊吧…&quot; aria-label=&quot;评论内容&quot; autocomplete=&quot;off&quot;&gt;&lt;button aria-label=&quot;发送评论&quot; type=&quot;submit&quot; disabled&gt;&#x27;+glyph(&#x27;M3 11L21 3L15 21L11 13L3 11ZM11 13L21 3&#x27;,18)+&#x27;&lt;/button&gt;&lt;/form&gt;&#x27;
+ let head=d.firstChild,list=head.nextSibling,form=d.lastChild,field=form.querySelector(&#x27;input&#x27;)
+ let close=button(&#x27;&#x27;,()=&gt;d.close());close.ariaLabel=&#x27;关闭&#x27;;close.innerHTML=glyph(&#x27;M5 5L19 19M5 19L19 5&#x27;,21);head.append(close)
+ function redraw(){
+ let rows=playbackComments.get(key)||[]
+ head.firstChild.textContent=&#x27;已有&#x27;+rows.length+&#x27;条评论&#x27;;list.replaceChildren()
+ if(!rows.length)list.innerHTML=&#x27;&lt;div class=&quot;blank6&quot;&gt;暂无数据&lt;small&gt;这里暂时没有内容&lt;/small&gt;&lt;/div&gt;&#x27;
+ rows.forEach(row=&gt;{let article=document.createElement(&#x27;article&#x27;);article.innerHTML=&#x27;&lt;i&gt;51&lt;/i&gt;&lt;div&gt;&lt;strong&gt;&lt;/strong&gt;&lt;p&gt;&lt;/p&gt;&lt;small&gt;刚刚&lt;/small&gt;&lt;/div&gt;&#x27;;article.querySelector(&#x27;strong&#x27;).textContent=row.name;article.querySelector(&#x27;p&#x27;).textContent=row.message;list.append(article)})
+ list.scrollTop=0;update()
+ }
+ field.oninput=()=&gt;form.lastChild.disabled=!field.value.trim()
+ form.onsubmit=e=&gt;{e.preventDefault();let message=field.value.trim();if(!message)return;playbackComments.set(key,[{name:nick===&#x27;1234&#x27;?&#x27;夜航星&#x27;:nick||&#x27;访客&#x27;,message},...(playbackComments.get(key)||[])]);field.value=&#x27;&#x27;;field.oninput();redraw()}
+ d.onclick=e=&gt;{if(e.target===d&amp;&amp;e.clientY&lt;d.getBoundingClientRect().top)d.close()}
+ d.onclose=()=&gt;{d.remove();if(playing&amp;&amp;v.isConnected&amp;&amp;!document.hidden)v.play().catch(()=&gt;{})}
+ document.body.append(d);redraw();d.showModal()
+}
+function faq16(){
+ const box=add2(&#x27;&lt;section class=&quot;help16&quot;&gt;&lt;h3&gt;官方访问指南&lt;/h3&gt;&lt;p&gt;建议收藏永久入口，换设备后也能找到 51AV。&lt;/p&gt;&lt;/section&gt;&#x27;)
+ for(let [label,value] of [[&#x27;永久入口&#x27;,&#x27;https://51avhd.com/&#x27;],[&#x27;备用网址&#x27;,&#x27;https://51av31.com/&#x27;],[&#x27;官方邮箱&#x27;,&#x27;51avwang@gmail.com&#x27;]]){
+ let row=document.createElement(&#x27;div&#x27;);row.className=&#x27;addr16&#x27;
+ row.innerHTML=&#x27;&lt;div&gt;&lt;small&gt;&#x27;+label+&#x27;&lt;/small&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;&#x27;+(value.includes(&#x27;@&#x27;)?&#x27;mailto:&#x27;:&#x27;&#x27;)+value+&#x27;&quot;&gt;&#x27;+value.replace(&#x27;https://&#x27;,&#x27;&#x27;).replace(/\/$/,&#x27;&#x27;)+&#x27; ↗&lt;/a&gt;&lt;/div&gt;&#x27;
+ row.append(button(&#x27;复制&#x27;,()=&gt;copy2(value)));box.append(row)}
+ const faq=add2(&#x27;&lt;section class=&quot;faq16&quot;&gt;&lt;/section&gt;&#x27;)
+ for(let [title,items] of [
+ [&#x27;访问与社群&#x27;,[
+ [&#x27;网址打不开，如何找到最新入口？&#x27;,&#x27;先检查网络，再尝试上方的永久入口或备用网址。如果都无法访问，点击官方邮箱，说明设备型号和访问异常，询问最新地址。&#x27;],
+ [&#x27;如何加入官方 QQ 群或 TG 群？&#x27;,&#x27;返回「我的」，选择「官方 QQ 群」或「官方 TG 群」。若暂未开放，可通过上方邮箱咨询。&#x27;],
+ [&#x27;Telegram 群内内容无法显示怎么办？&#x27;,&#x27;检查网络、群组权限和客户端的内容提示。若仍无法查看，请通过官方邮箱联系管理员。&#x27;],
+ [&#x27;如何投稿或洽谈合作？&#x27;,&#x27;点击「我的 → 商务合作」，或发送作品介绍和联系方式至 &lt;a href=&quot;mailto:51avwang@gmail.com&quot;&gt;51avwang@gmail.com&lt;/a&gt;。求职请查看「我的 → 加入我们」。&#x27;]]],
+ [&#x27;账号与使用&#x27;,[
+ [&#x27;忘记登录密码怎么办？&#x27;,&#x27;请先检查设备中保存的登录信息。仍无法登录时，可向官方邮箱提供账号 ID 咨询找回方式。请勿发送密码或验证码。&#x27;],
+ [&#x27;如何收藏影片或清空观看记录？&#x27;,&#x27;在视频详情中点「收藏」，可在「我的 → 影片收藏」查看。进入「我的 → 观看记录」，点击右上角「清空」并确认即可。&#x27;],
+ [&#x27;播放卡顿或无法播放怎么办？&#x27;,&#x27;尝试切换网络并重新播放。若问题持续，请在播放器中提交反馈，附上影片名称和故障时间。&#x27;]]],
+ [&#x27;安装与卸载&#x27;,[
+ [&#x27;如何在 iPhone 上删除 App？&#x27;,&#x27;长按主屏幕上的 App 图标，选择「移除 App」→「删除 App」。如果只是从主屏幕移除，可在 App 资源库中找到后删除。&#x27;],
+ [&#x27;删除后仍出现白色图标怎么办？&#x27;,&#x27;先重启设备，检查残留图标是否为网页快捷方式。长按快捷方式可选择删除书签。若仍有异常，请通过官方邮箱提交截图和系统版本。&#x27;]]]]){
+ let h=document.createElement(&#x27;h3&#x27;);h.textContent=title;faq.append(h)
+ for(let [q,a] of items){let item=document.createElement(&#x27;details&#x27;);item.innerHTML=&#x27;&lt;summary&gt;&#x27;+q+&#x27;&lt;/summary&gt;&lt;p&gt;&#x27;+a+&#x27;&lt;/p&gt;&#x27;;item.ontoggle=()=&gt;{if(item.open)faq.querySelectorAll(&#x27;details&#x27;).forEach(other=&gt;{if(other!==item)other.open=false})};faq.append(item)}
+ }
+}
+
 function mount6(sec,e,i,v){
  let key=videoKey(e),foot=sec.children[2],title=foot.querySelector(&#x27;h3&#x27;)
  let expand=button(&#x27;… 展开&#x27;,()=&gt;{let open=title.classList.toggle(&#x27;full6&#x27;);expand.textContent=open?&#x27;收起&#x27;:&#x27;… 展开&#x27;})
@@ -5514,15 +5558,13 @@ function mount6(sec,e,i,v){
  function item(label,path,fn){
  let b=button(&#x27;&#x27;,fn);b.ariaLabel=label;b.innerHTML=glyph(path,26)+&#x27;&lt;span&gt;&lt;/span&gt;&#x27;;panel.append(b);return b}
  let save=item(&#x27;收藏&#x27;,&#x27;M12 21C-7 9 7 -1 12 7C17 -1 31 9 12 21Z&#x27;,()=&gt;{playbackSaved.has(key)?playbackSaved.delete(key):playbackSaved.add(key);mark()})
- let rate=item(&#x27;评分&#x27;,&#x27;M12 2L15 9L22 9L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9L9 9Z&#x27;,()=&gt;{
- let d=sheet6(&#x27;给影片评分 · 10 分制&#x27;,v)
- for(let a=1;a&lt;=10;a++)d.append(button(a+&#x27; 分&#x27;,()=&gt;{rating6[key]=a;mark();d.close()},rating6[key]===a?&#x27;on&#x27;:&#x27;&#x27;))
- d.append(button(&#x27;取消&#x27;,()=&gt;d.close()))})
+ let comment=item(&#x27;评论&#x27;,&#x27;M12 2C6 2 2 6 2 11C2 16 6 20 12 20H14L19 22L18 18C21 16 22 14 22 11C22 6 18 2 12 2Z&#x27;,()=&gt;openComments16(key,v,mark))
+ comment.querySelector(&#x27;svg&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;g fill=&quot;#15151b&quot; stroke=&quot;none&quot;&gt;&lt;circle cx=&quot;7&quot; cy=&quot;11&quot; r=&quot;1.3&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;11&quot; r=&quot;1.3&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;11&quot; r=&quot;1.3&quot;/&gt;&lt;/g&gt;&#x27;)
  let share=item(&#x27;分享&#x27;,&#x27;M3 20Q4 8 14 8V3L22 11L14 18V13Q8 13 3 20Z&#x27;,()=&gt;{
  let d=sheet6(&#x27;分享影片&#x27;,v),x=document.createElement(&#x27;input&#x27;);x.readOnly=true;x.value=&#x27;https://51avhd.com/#video/&#x27;+encodeURIComponent(key)
  d.append(x,button(&#x27;复制链接&#x27;,async()=&gt;{try{await navigator.clipboard.writeText(x.value)}catch{x.select();if(!document.execCommand(&#x27;copy&#x27;))return}
  share6[key]=(share6[key]||0)+1;mark();d.close();notify2(&#x27;链接已复制&#x27;)} ,&#x27;on&#x27;),button(&#x27;取消&#x27;,()=&gt;d.close()))})
- function mark(){let saved=playbackSaved.has(key);save.classList.toggle(&#x27;on&#x27;,saved);save.lastChild.textContent=326+i*107+Number(saved);rate.lastChild.textContent=(rating6[key]||[9.5,9.3,9.1,9.6][i])+&#x27;分&#x27;;rate.classList.toggle(&#x27;on&#x27;,!!rating6[key]);share.lastChild.textContent=36+11*i+(share6[key]||0)}
+ function mark(){let saved=playbackSaved.has(key);save.classList.toggle(&#x27;on&#x27;,saved);save.lastChild.textContent=326+i*107+Number(saved);comment.lastChild.textContent=(playbackComments.get(key)||[]).length;share.lastChild.textContent=36+11*i+(share6[key]||0)}
  mark()
  v.onloadedmetadata=()=&gt;{if(v.videoWidth&lt;=v.videoHeight||sec.querySelector(&#x27;.rot6&#x27;))return
  let r=button(&#x27;&#x27;,()=&gt;{let wide=sec.classList.toggle(&#x27;wide6&#x27;);document.body.classList.toggle(&#x27;cinema6&#x27;,wide);sec.parentElement.style.overflowY=wide?&#x27;hidden&#x27;:&#x27;&#x27;;r.innerHTML=glyph(&#x27;M3 7H21V17H3ZM3 4L6 2M21 20L18 22&#x27;,18)+(wide?&#x27;退出旋转&#x27;:&#x27;旋转观看&#x27;);if(!wide)sec.parentElement.scrollTop=i*sec.parentElement.clientHeight},&#x27;rot6&#x27;)
@@ -5584,7 +5626,7 @@ function profilePage(grid,people){
  if(!data.length)return blank6()
  return grid(data.map(k=&gt;videoCatalog.get(k)).filter(Boolean))}
  nestedTitle(labels[sub]||&#x27;账号信息&#x27;,()=&gt;{sub=-1;paint()})
- if(sub===5){[[&#x27;如何收藏影片？&#x27;,&#x27;进入视频详情，点击收藏。在「我的 → 影片收藏」中查看。&#x27;],[&#x27;如何清除观看记录？&#x27;,&#x27;进入「我的 → 观看记录」，点清空记录。&#x27;],[&#x27;忘记访问地址怎么办？&#x27;,&#x27;请保存永久入口 51avhd.com。&#x27;],[&#x27;播放卡顿怎么办？&#x27;,&#x27;请先切换网络，再通过播放器内的反馈入口提交问题。&#x27;]].forEach(([q,a])=&gt;area.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;details&gt;&lt;summary&gt;&#x27;+q+&#x27;&lt;/summary&gt;&lt;p&gt;&#x27;+a+&#x27;&lt;/p&gt;&lt;/details&gt;&#x27;));return}
+ if(sub===5)return faq16()
  let v=sub===4?&#x27;51avwang@gmail.com&#x27;:&#x27;https://51avhd.com/&#x27;
  let box=document.createElement(&#x27;div&#x27;);box.className=&#x27;info&#x27;;box.textContent=sub===4?&#x27;广告投放及渠道合作，请发送合作需求、投放时间与联系方式至官方邮箱。&#x27;:sub===6?&#x27;请保存永久入口，方便下次访问。&#x27;:sub===7?announcement:&#x27;当前账号　&#x27;+nick;area.append(box)
  if([4,6].includes(sub)){box.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;&#x27;+v+&#x27;&lt;/p&gt;&#x27;);let b=button(sub===4?&#x27;复制邮箱&#x27;:&#x27;复制永久入口&#x27;,async()=&gt;{try{await navigator.clipboard.writeText(v);b.textContent=&#x27;已复制&#x27;}catch{let r=document.createRange();r.selectNodeContents(box.lastChild);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=&#x27;已选中，请手动复制&#x27;}},&#x27;cta&#x27;);area.append(b)}
@@ -5986,5 +6028,45 @@ byId(&#x27;auth-close&#x27;).innerHTML=glyph(arrow);byId(&#x27;auth-close&#x27;)
 byId(&#x27;auth-title&#x27;).insertAdjacentHTML(&#x27;beforebegin&#x27;,&#x27;&lt;div class=&quot;wordmark&quot;&gt;51&lt;b&gt;AV&lt;/b&gt;&lt;/div&gt;&#x27;)
 setup7();syncApp()
 &lt;/script&gt;
+&lt;style&gt;
+#start .copy .count{background:none;border:0;border-radius:0;padding:0;width:auto;height:auto;line-height:22px;right:23px;top:20px;font-size:15px;box-shadow:none;text-shadow:0 1px 5px #000;pointer-events:none}
+#area .identity7 .profile:after{display:none;content:none}
+#comments16{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;height:min(63dvh,540px);max-height:90dvh;padding:0;color:#fff;border:0;border-radius:18px 18px 0 0;background:#14151e;overflow:hidden}
+#comments16[open]{display:flex;flex-direction:column;animation:rise16 .2s ease-out}
+@keyframes rise16{from{transform:translateY(100%)}}
+#comments16::backdrop{background:#0006}
+#comments16 header,#comments16 form{display:flex;align-items:center;gap:9px;flex:none;padding:10px 14px;background:#191a24;width:100%;border:0;border-radius:0}
+#comments16 header{justify-content:space-between;background:none;padding:9px 10px 0 17px}
+#comments16 button{border:none;display:grid;place-items:center;background:none;color:#bbbcca;width:36px;height:36px;padding:0;flex:none}
+#comments16 main{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px;display:flex;flex-direction:column}
+#comments16 .blank6{margin:auto;color:#fff;font-size:17px;font-weight:600;gap:5px}
+#comments16 .blank6 small{font-size:12px;color:#aaa9b8;font-weight:400}
+#comments16 form{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#comments16 input{min-width:0;flex:1;background:#292b37;color:#fff;font-size:14px;padding:10px 14px;border:0;border-radius:24px}
+#comments16 form button{background:var(--pink);border-radius:50%;color:white;width:32px;height:32px}
+#comments16 form button:disabled{opacity:.5}
+#comments16 i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(130deg,#ff7199,#c72962);font:italic 800 14px Arial}
+#comments16 article{display:flex;gap:10px;padding:15px 0;border-bottom:1px solid #ffffff0d}
+#comments16 article strong{color:#ff95b3;font-size:13px}
+#comments16 article p{margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#comments16 article small{color:#9696aa}
+#area .help16{padding:17px;border:1px solid #ff82a52b;background:linear-gradient(125deg,#422036,#1d1b2b);border-radius:18px;margin:10px 0 18px}
+#area .help16 h3{margin:0;font-size:18px}
+#area .help16 p{font-size:12px;color:#d9c4d1;margin:5px 0 14px}
+#area .addr16{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff15;padding:12px 0;gap:5px}
+.addr16:last-child{padding-bottom:0!important}
+#area .addr16 small{color:#cbb6c4;font-size:11px;display:block}
+#area .addr16 a{color:white;text-decoration:none;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#area .addr16 button{background:#ff477c25;color:#ff9db9;font-size:13px;min-width:54px;border-radius:22px;padding:6px 10px}
+#area .faq16 h3{font-size:14px;color:#a2a4b9;margin:18px 0 7px}
+#area .faq16 details{padding:0 14px;margin:7px 0;background:#191b27}
+#area .faq16 summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:12px;cursor:pointer;padding:13px 0;line-height:1.5;font-weight:550}
+.faq16 summary::-webkit-details-marker{display:none}
+.faq16 summary:after{content:&#x27;&#x27;;width:7px;height:7px;border:solid #a2a3b3;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:4px;flex:none}
+.faq16 details[open] summary:after{transform:rotate(225deg);border-color:var(--pink)}
+#area .faq16 details[open] summary{color:#ff85a8}
+#area .faq16 details p{padding:0 0 14px;margin:0;font-size:13px;color:#c3c3d1;line-height:1.8}
+.faq16 a{color:#ff8bac}
+&lt;/style&gt;
 &lt;/body&gt;&lt;/html&gt;
 "></iframe></div></html>
